@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descargar imágenes desde un CSV o Google Sheets, por SKU</title>
+<meta name="description" content="Convierte una hoja con enlaces en imágenes con el nombre del SKU, un ZIP y el producto de cada enlace que falló. Ejemplo real, precio y límites.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/guides/download-images-from-csv.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/download-images-from-csv.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/download-images-from-csv.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/download-images-from-csv.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/guides/download-images-from-csv.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Descargar imágenes desde un CSV o Google Sheets, por SKU">
+<meta property="og:description" content="Convierte una hoja con enlaces en imágenes con el nombre del SKU, un ZIP y el producto de cada enlace que falló. Ejemplo real, precio y límites.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/guides/download-images-from-csv.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../es/index.html">Inicio</a></li>
+<li><a href="../../es/index.html#guides">Guías</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../guides/download-images-from-csv.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../pt/guides/download-images-from-csv.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="Ruta de navegación"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/index.html"><span itemprop="name">Inicio</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/actors/bulk-file-downloader/index.html"><span itemprop="name">Descarga de archivos en lote</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/guides/download-images-from-csv.html" aria-current="page"><span itemprop="name">Descargar imágenes desde un CSV y nombrarlas por SKU</span></a><meta itemprop="position" content="3"></li></ol></nav>
+<h1>Descargar imágenes desde un CSV y nombrarlas por SKU</h1>
+<p class="lead">Tienes una hoja con el SKU y uno o más enlaces de imágenes por producto. Este Actor de Apify descarga las imágenes, le pone a cada una el nombre de su SKU, las junta en un ZIP y te dice de qué producto es cada enlace que falló.</p>
+<p class="price-from">US$2,00 por 1.000 imágenes de hasta 2 MB</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/bulk-file-downloader">Probar en Apify<span class="visually-hidden">: Descarga de archivos en lote</span></a>
+<a class="button" href="../../es/actors/bulk-file-downloader/docs.html">Leer la documentación</a>
+<a class="button" href="../../es/actors/bulk-file-downloader/examples.html">API, n8n y Make</a>
+</div>
+<h2 id="example">Ejemplo real: tres productos y un enlace roto</h2>
+<p>El CSV tiene las columnas <code>sku</code>, <code>name</code> e <code>images</code>. El primer producto trae dos enlaces en la misma celda y el enlace del tercero no existe: <a href="../../samples/products.csv">products.csv</a>.</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "csvUrl": "https://inkset-labs.github.io/samples/products.csv",
+  "fileNameField": "sku",
+  "keepFields": ["sku", "name"],
+  "createZip": true
+}</code></pre>
+<h3>Resultado: dos de los cuatro resultados, sin algunos campos</h3>
+<pre class="sample" tabindex="0"><code>[
+  {
+    "rowNumber": 1,
+    "linkNumber": 2,
+    "rowFields": {"sku": "A-100", "name": "Desk lamp"},
+    "status": "ok",
+    "fileName": "A-100-2.jpg",
+    "sizeBytes": 12143,
+    "fileUrl": "https://api.apify.com/v2/key-value-stores/.../records/file-A-100-2.jpg"
+  },
+  {
+    "rowNumber": 3,
+    "linkNumber": 1,
+    "rowFields": {"sku": "C-300", "name": "Bookshelf"},
+    "status": "error",
+    "error": {"code": "not_found", "message": "The file does not exist (HTTP 404)."}
+  }
+]</code></pre>
+<h3>Archivos del ejemplo</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Archivos del ejemplo">
+<table>
+<thead><tr><th scope="col">Fila</th><th scope="col" class="num">Enlaces</th><th scope="col">Archivo</th></tr></thead>
+<tbody>
+<tr><th scope="row">A-100, Desk lamp</th><td class="num">2</td><td><a href="../../samples/product-lamp-front.jpg"><code>A-100-1.jpg</code></a><br><a href="../../samples/product-lamp-side.jpg"><code>A-100-2.jpg</code></a></td></tr>
+<tr><th scope="row">B-200, Office chair</th><td class="num">1</td><td><a href="../../samples/product-chair.jpg"><code>B-200.jpg</code></a></td></tr>
+<tr><th scope="row">C-300, Bookshelf</th><td class="num">1</td><td>ninguno: el enlace está roto</td></tr>
+</tbody>
+</table>
+</div>
+<p>El ZIP trae esos tres archivos. En eventos suma US$0,007: tres imágenes y el ZIP. El enlace roto no agregó ningún evento, y su resultado dice que el producto sin imagen es C-300.</p>
+<p><a href="https://apify.com/inkset-labs/bulk-file-downloader/examples/download-images-from-csv-by-sku">Ejecutar en Apify este mismo CSV de tres productos</a>. Necesitas una cuenta de Apify, y la ejecución se cobra en ella.</p>
+
+<h2 id="sheet">Prepara la hoja</h2>
+<ul>
+<li><strong>Encabezado:</strong> un CSV con varias columnas necesita una primera fila con sus nombres. Así dices cuál es el SKU y cuál tiene los enlaces.</li>
+<li><strong>Google Sheets:</strong> pega el enlace normal de la hoja en <code>csvUrl</code>. Cualquiera que tenga el enlace debe poder verla.</li>
+<li><strong>Excel:</strong> guarda la hoja como CSV y súbela.</li>
+<li><strong>Varias imágenes por producto:</strong> pon los enlaces en una celda, separados por comas o espacios. Si escribes el CSV a mano, pon esa celda entre comillas.</li>
+<li><strong>El SKU en cada fila:</strong> si un producto ocupa varias filas, repite su SKU en todas. Una fila sin SKU deja a su archivo el nombre original.</li>
+<li><strong>Enlaces en dos columnas:</strong> di cuál usar en <code>urlField</code>. Si no queda claro, la ejecución se detiene antes de descargar y las nombra.</li>
+</ul>
+<p>Si otro Actor ya reunió los productos, usa su dataset en <code>datasetId</code> en vez del CSV. Lo demás es igual.</p>
+
+<h2 id="pages">Si tienes páginas web y no enlaces a imágenes</h2>
+<p>Activa <code>imagesFromPages</code> y pon las páginas en <code>urls</code>, o en la columna de enlaces de la hoja. El Actor descarga las imágenes que están en el HTML de esas páginas, y <code>pageUrl</code> dice de qué página salió cada una. El ejemplo es la versión en inglés de esta misma página, con estos cuatro dibujos:</p>
+<p>
+<img src="../../samples/product-lamp-front.jpg" alt="Lámpara de escritorio, de frente" width="150" height="140">
+<img src="../../samples/product-lamp-side.jpg" alt="Lámpara de escritorio, de lado" width="150" height="140">
+<img src="../../samples/product-chair.jpg" alt="Silla de oficina" width="150" height="140">
+<img src="../../samples/product-bookcase.jpg" alt="Estantería" width="150" height="140">
+</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [{"url": "https://inkset-labs.github.io/guides/download-images-from-csv.html"}],
+  "imagesFromPages": true,
+  "maxImagesPerPage": 10
+}</code></pre>
+<h3>Resultado: dos de los cuatro resultados, sin algunos campos</h3>
+<pre class="sample" tabindex="0"><code>[
+  {
+    "url": "https://inkset-labs.github.io/samples/product-chair.jpg",
+    "pageUrl": "https://inkset-labs.github.io/guides/download-images-from-csv.html",
+    "status": "ok",
+    "fileName": "product-chair.jpg",
+    "sizeBytes": 10259,
+    "fileUrl": "https://api.apify.com/v2/key-value-stores/.../records/file-0003-product-chair.jpg"
+  },
+  {
+    "url": "https://inkset-labs.github.io/samples/product-bookcase.jpg",
+    "pageUrl": "https://inkset-labs.github.io/guides/download-images-from-csv.html",
+    "status": "ok",
+    "fileName": "product-bookcase.jpg",
+    "sizeBytes": 16117,
+    "fileUrl": "https://api.apify.com/v2/key-value-stores/.../records/file-0004-product-bookcase.jpg"
+  }
+]</code></pre>
+<p>En eventos suma US$0,008: un evento por imagen. Abrir la página no agrega ninguno.</p>
+<p><a href="https://apify.com/inkset-labs/bulk-file-downloader/examples/download-images-from-web-page">Descargar en Apify las imágenes de la versión en inglés de esta página</a>. Necesitas una cuenta de Apify, y la ejecución se cobra en ella.</p>
+<ul>
+<li><strong>Solo HTML estático:</strong> no usa un navegador, así que no encuentra las imágenes que agrega JavaScript ni los fondos de las hojas de estilo.</li>
+<li><strong>No recorre sitios:</strong> abre solo las páginas que indicas, hasta 100 enlaces por ejecución.</li>
+<li><strong>Costo por página:</strong> hasta 50 imágenes en cada una, salvo que cambies <code>maxImagesPerPage</code>. Prueba primero con una página.</li>
+<li><strong>Íconos:</strong> las imágenes de menos de 5 KB terminan en <code>too_small</code> y no agregan eventos. Ese tamaño se cambia con <code>minImageSizeKb</code>.</li>
+<li><strong>Derechos:</strong> que una página sea pública no significa que sus imágenes sean de uso libre.</li>
+</ul>
+
+<h2 id="cost">Cuánto cuesta</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Cuánto cuesta">
+<table>
+<thead><tr><th scope="col">Caso</th><th scope="col" class="num">Costo</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.000 imágenes de hasta 2 MB</th><td class="num">US$2,00</td></tr>
+<tr><th scope="row">Las mismas 1.000 imágenes y un ZIP con todas (200 MB)</th><td class="num">US$2,019</td></tr>
+</tbody>
+</table>
+</div>
+<p>Desde 5 archivos, los primeros 10 MB del ZIP están incluidos. Los ítems que terminan en error no suman eventos de este Actor. Apify cobra además su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado: US$0,00005 por ejecución con la memoria por defecto de este Actor. <a href="../../es/actors/bulk-file-downloader/pricing.html">Todos los precios</a>.</p>
+
+<h2 id="limits">Límites y alternativas</h2>
+<ul>
+<li>Los enlaces deben abrir la imagen misma, no una página que la muestra, salvo que actives <a href="#pages"><code>imagesFromPages</code></a>. No busca imágenes a partir del SKU.</li>
+<li>Las imágenes se guardan como vienen: no cambia su tamaño ni su formato.</li>
+<li>Hasta 5.000 enlaces por ejecución y 250 MB por ZIP. Si quedan filas, la ejecución dice cómo seguir.</li>
+<li>Si dos productos tienen el mismo enlace, se descarga una vez, con el nombre del primer SKU, y <code>alsoInRows</code> indica las otras filas. Si los enlaces son distintos pero la imagen es la misma, desactiva <code>skipDuplicates</code> para tener un archivo por SKU.</li>
+<li>Una fila sin enlace no da ningún resultado.</li>
+<li>Descarga solo imágenes que tengas derecho a usar.</li>
+</ul>
+<p>Para una sola lista en tu computador, un script corto hace lo mismo gratis. El Actor conviene cuando el trabajo se repite, cuando necesitas saber de qué producto es cada enlace que falló o cuando la hoja la usa alguien que no programa. Si tu lista es de PDF, mira <a href="download-pdfs-from-url-list.html">cómo descargar muchos PDF desde una lista de enlaces</a>.</p>
+
+<h2 id="try">Pruébalo</h2>
+<p>Abre el Actor en Apify, cambia el input a JSON, pega el de esta página e inicia la ejecución: las muestras son públicas, así que obtienes este mismo resultado antes de usar tus archivos. Para automatizarlo hay <a href="../../es/actors/bulk-file-downloader/examples.html">ejemplos listos para copiar</a> con la API, Python, JavaScript, MCP, n8n y Make.</p>
+<h2 id="related">Guías relacionadas</h2>
+<ul class="guide-list"><li><a href="../../es/guides/download-pdfs-from-url-list.html">Descargar muchos PDF desde una lista de enlaces</a>. De una columna de enlaces a los archivos y un ZIP, con el motivo de cada enlace que falló.</li><li><a href="../../es/guides/word-excel-to-markdown.html">Convertir Word y Excel a Markdown</a>. Una boleta de Word y una hoja de Excel convertidas de verdad, y la lista de lo que se pierde en el camino.</li></ul>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

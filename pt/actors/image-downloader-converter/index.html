@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download e conversão de imagens: fotos de produtos por SKU, WebP · Inkset Labs</title>
+<meta name="description" content="Actor da Apify que baixa imagens de URLs, páginas web, um CSV ou uma planilha do Google. Nomes por SKU, JPG, PNG ou WebP, largura e altura máximas e ZIP opcional. Pague por imagem; links com falha não somam imagens.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/image-downloader-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Download e conversão de imagens: fotos de produtos por SKU, WebP · Inkset Labs">
+<meta property="og:description" content="Actor da Apify que baixa imagens de URLs, páginas web, um CSV ou uma planilha do Google. Nomes por SKU, JPG, PNG ou WebP, largura e altura máximas e ZIP opcional. Pague por imagem; links com falha não somam imagens.">
+<meta property="og:url" content="https://inkset-labs.github.io/pt/actors/image-downloader-converter/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../pt/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../pt/index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Visão geral</a></li>
+<li><a href="docs.html">Documentação</a></li>
+<li><a href="pricing.html">Preços</a></li>
+<li><a href="examples.html">Exemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/image-downloader-converter/index.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><a href="../../../es/actors/image-downloader-converter/index.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><span aria-current="true" title="Português">PT</span></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="hero-title">
+<h1 id="hero-title">Download e conversão de imagens</h1>
+<p class="lead">Informe uma planilha com uma linha por produto, uma lista de links de imagens ou as páginas que as mostram. Receba cada imagem com o nome que você escolher, no formato e tamanho que a sua loja ou o seu dataset precisa, com as dimensões e um link.</p>
+<p class="price-from">A partir de US$ 0,001 por imagem</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/image-downloader-converter">Testar na Apify<span class="visually-hidden">: Download e conversão de imagens</span></a>
+<a class="button" href="docs.html">Ler a documentação</a>
+<a class="button" href="examples.html">Ver exemplos</a>
+<a class="button" href="pricing.html">Preços</a>
+</div>
+</section>
+<section aria-labelledby="example">
+<h2 id="example">De uma planilha de produtos a imagens prontas para publicar</h2>
+<p>Uma linha por produto, com o SKU e os links das fotos. Este input funciona como está, com uma planilha de amostra deste site:</p>
+<pre class="sample" tabindex="0"><code>{
+  "csvUrl": "https://inkset-labs.github.io/samples/products.csv",
+  "fileNameTemplate": "{sku}-{n}",
+  "keepFields": ["sku", "name"],
+  "convertTo": "webp",
+  "maxWidth": 400
+}</code></pre>
+<p>Duas das quatro linhas do resultado, com os campos principais: uma foto convertida para WebP e um link quebrado que mantém o seu SKU (hashes e link encurtados):</p>
+<pre class="sample soft-wrap" tabindex="0"><code>[
+  {
+    "rowNumber": 1,
+    "rowFields": {"sku": "A-100", "name": "Desk lamp"},
+    "url": "https://inkset-labs.github.io/samples/product-lamp-front.jpg",
+    "status": "ok",
+    "error": null,
+    "fileName": "A-100-1.webp",
+    "width": 400,
+    "height": 373,
+    "format": "webp",
+    "sizeBytes": 2270,
+    "sha256": "8809dc11...",
+    "original": {"width": 600, "height": 560, "format": "jpg", "sizeBytes": 9097, "sha256": "da6f1de7..."},
+    "fileUrl": "https://api.apify.com/v2/key-value-stores/.../records/file-A-100-1.webp"
+  },
+  {
+    "rowNumber": 3,
+    "rowFields": {"sku": "C-300", "name": "Bookshelf"},
+    "url": "https://inkset-labs.github.io/samples/product-missing.jpg",
+    "status": "error",
+    "error": {"code": "not_found", "message": "The file does not exist (HTTP 404)."}
+  }
+]</code></pre>
+<p>Esta execução soma US$ 0,003 em eventos: três imagens. O link quebrado não soma nada. Todos os campos estão na <a href="docs.html#output">referência de saída</a>.</p>
+<ul><li><a href="https://apify.com/inkset-labs/image-downloader-converter/examples/product-photos-from-google-sheet-by-sku">Executar na Apify esta planilha de produtos</a></li><li><a href="https://apify.com/inkset-labs/image-downloader-converter/examples/web-page-images-to-webp">Converter para WebP as imagens de uma página na Apify</a></li><li><a href="https://apify.com/inkset-labs/image-downloader-converter/examples/resize-images-from-urls-to-jpg">Reduzir quatro imagens e salvá-las em JPG na Apify</a></li></ul>
+<p>É preciso ter uma conta na Apify, e a execução é cobrada nela.</p>
+</section>
+
+<section aria-labelledby="why">
+<h2 id="why">O que ele faz por você</h2>
+<ul class="grid">
+<li class="card"><h3>Nomes que combinam com o seu catálogo</h3><p>Com <code>fileNameTemplate</code> você monta o nome com as colunas da linha: <code>{sku}-{n}</code> gera <code>A-100-1</code>, <code>A-100-2</code>.</p></li>
+<li class="card"><h3>Um formato e um tamanho máximo</h3><p>Converta para JPG, PNG ou WebP e defina a largura e a altura máximas, com as mesmas proporções. Está incluído no preço. Se você não pedir nada, recebe os arquivos originais.</p></li>
+<li class="card"><h3>Dados de cada imagem</h3><p>Largura, altura, formato, tamanho do arquivo e SHA-256, para conferir um catálogo ou descrever um dataset sem abrir os arquivos.</p></li>
+<li class="card"><h3>Links quebrados que você pode corrigir</h3><p>Cada link com falha é uma linha com um código claro (não existe, sem acesso, grande demais, não é uma imagem) e, se você usa uma planilha, com as colunas que escolher em <code>keepFields</code>, como o SKU. Não é cobrado como imagem.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">De onde vêm as imagens</h2>
+<ul>
+<li><strong>Um CSV ou uma planilha do Google</strong>, em <code>csvUrl</code>. Precisa de uma linha de cabeçalho, e qualquer pessoa com o link deve poder ver a planilha. <code>keepFields</code> copia para cada resultado as colunas que você escolher.</li>
+<li><strong>Links de imagens</strong>, em <code>urls</code>.</li>
+<li><strong>Páginas web</strong>, também em <code>urls</code> ou na planilha. Baixa as imagens citadas no HTML de cada página, as primeiras 50 por padrão, e ignora as de menos de 5 KB, como os ícones. Abre só as páginas que você informa.</li>
+<li><strong>Limites:</strong> até 5.000 links por execução. Os primeiros 100 sem extensão de imagem são abertos como páginas.</li>
+</ul>
+</section>
+
+<section aria-labelledby="which">
+<h2 id="which">Este Actor ou o de arquivos?</h2>
+<p>Temos dois Actors que baixam arquivos. Escolha pelo que você precisa:</p>
+<ul>
+<li><strong>Este</strong>, se você só quer imagens: custa menos por imagem, converte, limita o tamanho e informa as dimensões.</li>
+<li><a href="../../../pt/actors/bulk-file-downloader/index.html">Download de arquivos em lote</a>, se os seus links também levam a PDF, Office, ZIP, áudio ou outros arquivos, ou se estão em um dataset da Apify. Ele salva cada arquivo como é, sem converter.</li>
+</ul>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">O que ele não faz</h2>
+<ul>
+<li>Não percorre sites nem procura fotos de produtos: você informa os links ou as páginas.</li>
+<li>Não encontra as imagens que o JavaScript adiciona a uma página: não usa um navegador.</li>
+<li><strong>Não converte nem reduz imagens muito grandes.</strong> Uma foto de celular de 12 megapixels é convertida no tamanho completo, e um JPG de 48 só à metade da largura ou menos. O limite geral é de 25 megapixels, e é menor em alguns formatos: cerca de 8 se o original é WebP, 13 se é AVIF e 12,5 se o resultado é PNG ou WebP. Acima do limite você recebe uma linha de erro, sem custo de imagem, que diz como obtê-la sem alteração.</li>
+<li>Imagens animadas, SVG, ICO e HEIC são salvas sem alteração, com uma nota.</li>
+<li>Não amplia imagens, não recorta, não remove fundos nem coloca marcas-d'água.</li>
+<li>Links de compartilhamento do Google Drive e do Dropbox não funcionam, nem para as imagens nem para o CSV. Use links que abram a própria imagem. Uma planilha do Google compartilhada funciona.</li>
+<li>Sem redes sociais, logins, cookies, paywalls nem proxies.</li>
+</ul>
+<p>Respeita o <code>robots.txt</code> por padrão. É sua responsabilidade ter o direito de usar as imagens: uma página ser pública não significa que as imagens dela sejam de uso livre.</p>
+</section>
+
+<section aria-labelledby="price-teaser">
+<h2 id="price-teaser">Você paga por imagem salva, não por tentativa</h2>
+<p>US$ 0,001 por imagem, com os primeiros 2 MB e a conversão incluídos, e US$ 0,0007 por bloco iniciado de 5 MB adicional, conforme a maior entre a imagem baixada e a salva. O ZIP é opcional: US$ 0,001 por bloco iniciado de 10 MB. A partir de 5 imagens, os primeiros 10 MB do ZIP estão incluídos. Os itens que terminam em erro não somam eventos deste Actor. A Apify cobra também o evento padrão de início (<code>apify-actor-start</code>), US$ 0,00005 por GB de memória iniciado: US$ 0,00005 por execução com a memória padrão deste Actor.</p>
+<p>Por exemplo, 1.000 imagens de até 2 MB custam US$ 1,00. <a href="pricing.html">Todos os preços</a>.</p>
+</section>
+
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Ferramentas para agentes de IA: documentos difíceis e dados públicos da América Latina e da Península Ibérica, prontos para LLM. Sem rastreadores nem cookies.</p>
+<nav aria-label="Jurídico e contato">
+<ul class="footer-links">
+<li><a href="../../../pt/privacy.html">Privacidade</a></li>
+<li><a href="../../../pt/terms.html">Termos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contato</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

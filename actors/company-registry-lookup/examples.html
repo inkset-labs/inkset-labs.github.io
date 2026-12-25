@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples: API, MCP, n8n and Make · Company Verification · Inkset Labs</title>
+<meta name="description" content="Copy-paste examples for Company Verification: Apify API with curl, Python and JavaScript, MCP for AI agents, n8n and Make. Check a company by its official id in the UK (Companies House), Colombia (RUES) or Argentina (Registro Nacional de Sociedades), or worldwide by LEI (GLEIF): validated check digits, legal name, normalized status (Argentina does not publish it), activity codes and source license in one JSON schema. It has no fields for partners, officers, emails or phones; a company name or address can still include a person&#x27;s name.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/actors/company-registry-lookup/examples.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/examples.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/examples.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/examples.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/company-registry-lookup/examples.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Examples: API, MCP, n8n and Make · Company Verification · Inkset Labs">
+<meta property="og:description" content="Copy-paste examples for Company Verification: Apify API with curl, Python and JavaScript, MCP for AI agents, n8n and Make. Check a company by its official id in the UK (Companies House), Colombia (RUES) or Argentina (Registro Nacional de Sociedades), or worldwide by LEI (GLEIF): validated check digits, legal name, normalized status (Argentina does not publish it), activity codes and source license in one JSON schema. It has no fields for partners, officers, emails or phones; a company name or address can still include a person&#x27;s name.">
+<meta property="og:url" content="https://inkset-labs.github.io/actors/company-registry-lookup/examples.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../index.html">Inkset Labs</a>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="../../index.html">Home</a></li>
+<li><a href="index.html">Overview</a></li>
+<li><a href="docs.html">Docs</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="examples.html" aria-current="page">Examples</a></li>
+</ul>
+</nav>
+<nav aria-label="Language">
+<ul class="langs">
+<li><span aria-current="true" title="English">EN</span></li>
+<li><a href="../../es/actors/company-registry-lookup/examples.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><a href="../../pt/actors/company-registry-lookup/examples.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Examples: Company Verification</h1>
+<p class="lead">Every example reads the token from the <code>APIFY_TOKEN</code> environment variable or from your tool's credential store. Never commit a real token.</p>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#input">Example input</a></li>
+<li><a href="#api">curl: run and get results in one call</a></li>
+<li><a href="#python">Python (<code>apify-client</code> 3.x)</a></li>
+<li><a href="#javascript">JavaScript (<code>apify-client</code> 3.x)</a></li>
+<li><a href="#mcp">MCP for AI agents</a></li>
+<li><a href="#n8n">n8n</a></li>
+<li><a href="#make">Make</a></li>
+</ul>
+</nav>
+<h2 id="input">Example input</h2>
+<p><a href="../../actors/company-registry-lookup/examples/input-example.json">Download input-example.json</a></p>
+<pre tabindex="0"><code>{
+  "ids": [
+    "GB:00445790",
+    "CO:899999068-1",
+    "AR:30-54668997-9",
+    "LEI:529900W18LQJJN6SJ336"
+  ]
+}
+</code></pre>
+
+<h2 id="api">curl: run and get results in one call</h2>
+<p><a href="../../actors/company-registry-lookup/examples/api-run-sync.sh">Download api-run-sync.sh</a></p>
+<pre tabindex="0"><code>#!/usr/bin/env sh
+# Run Company Verification and get its results in a single HTTP call.
+# Needs: export APIFY_TOKEN=...   (never paste the token in the script)
+# The call waits for the run to finish (up to 300 s). For bigger batches, start a run
+# with POST /v2/acts/&lt;id&gt;/runs and read the dataset when it finishes.
+set -eu
+
+curl -sS -X POST \
+  "https://api.apify.com/v2/acts/inkset-labs~company-registry-lookup/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer ${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "ids": [
+    "GB:00445790",
+    "CO:899999068-1",
+    "AR:30-54668997-9",
+    "LEI:529900W18LQJJN6SJ336"
+  ]
+}'
+</code></pre>
+
+<h2 id="python">Python (<code>apify-client</code> 3.x)</h2>
+<p><a href="../../actors/company-registry-lookup/examples/python_client.py">Download python_client.py</a></p>
+<pre tabindex="0"><code>"""Run Company Verification with the Apify Python client (apify-client 3.x).
+
+pip install "apify-client&gt;=3"
+export APIFY_TOKEN=...   # never hard-code the token
+
+In apify-client 3.x, call() returns a Run object (or None if the run could not be read):
+read its fields as attributes (run.default_dataset_id), not as dict keys.
+"""
+
+import os
+
+from apify_client import ApifyClient
+
+ACTOR_ID = "inkset-labs~company-registry-lookup"
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+
+run_input = {
+    "ids": [
+        "GB:00445790",
+        "CO:899999068-1",
+        "AR:30-54668997-9",
+        "LEI:529900W18LQJJN6SJ336",
+    ],
+}
+
+run = client.actor(ACTOR_ID).call(run_input=run_input)
+if run is None:
+    raise SystemExit("The Actor run could not be read.")
+
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    if item.get("status") == "error":
+        print(item.get("url") or item.get("query"), "-&gt;", item["error"]["code"], item["error"]["message"])
+        continue
+    print({key: item[key] for key in list(item)[:8]})
+</code></pre>
+
+<h2 id="javascript">JavaScript (<code>apify-client</code> 3.x)</h2>
+<p><a href="../../actors/company-registry-lookup/examples/javascript_client.mjs">Download javascript_client.mjs</a></p>
+<pre tabindex="0"><code>// Run Company Verification with the Apify JavaScript client (apify-client 3.x, Node.js 22.15+).
+// npm install apify-client@^3
+// export APIFY_TOKEN=...   (never hard-code the token)
+import { ApifyClient } from 'apify-client';
+
+const ACTOR_ID = 'inkset-labs~company-registry-lookup';
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  "ids": [
+    "GB:00445790",
+    "CO:899999068-1",
+    "AR:30-54668997-9",
+    "LEI:529900W18LQJJN6SJ336"
+  ]
+};
+
+const run = await client.actor(ACTOR_ID).call(input);
+
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+for (const item of items) {
+    if (item.status === 'error') {
+        console.error(item.url ?? item.query, item.error.code, item.error.message);
+        continue;
+    }
+    console.log(JSON.stringify(item).slice(0, 300));
+}
+</code></pre>
+
+<h2 id="mcp">MCP for AI agents</h2>
+<p>Use the official Apify MCP server. The <code>tools</code> parameter limits the server to this Actor (plus the helper tools to read its results). With the hosted server, clients that support OAuth open a browser to sign in, so no token is written in the file.</p>
+<h3>Hosted server (Claude, Cursor and other clients with remote MCP)</h3>
+<p><a href="../../actors/company-registry-lookup/examples/mcp-hosted.json">Download mcp-hosted.json</a></p>
+<pre tabindex="0"><code>{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com?tools=inkset-labs/company-registry-lookup"
+    }
+  }
+}
+</code></pre>
+<h3>VS Code / GitHub Copilot</h3>
+<p><a href="../../actors/company-registry-lookup/examples/mcp-vscode.json">Download mcp-vscode.json</a></p>
+<pre tabindex="0"><code>{
+  "servers": {
+    "apify": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=inkset-labs/company-registry-lookup"
+    }
+  }
+}
+</code></pre>
+<h3>Claude Code</h3>
+<p><a href="../../actors/company-registry-lookup/examples/mcp-claude-code.sh">Download mcp-claude-code.sh</a></p>
+<pre tabindex="0"><code>#!/usr/bin/env sh
+# Add the official Apify MCP server to Claude Code, exposing only this Actor as a tool.
+# Option A: OAuth (a browser window opens on first use; no token stored by you).
+claude mcp add --transport http apify "https://mcp.apify.com?tools=inkset-labs/company-registry-lookup"
+
+# Option B: token from the environment (export APIFY_TOKEN=... first).
+# claude mcp add --transport http apify "https://mcp.apify.com?tools=inkset-labs/company-registry-lookup" \
+#   --header "Authorization: Bearer ${APIFY_TOKEN}"
+</code></pre>
+<h3>Local server (stdio, Node.js 22+)</h3>
+<p>For clients without remote MCP support. <code>${APIFY_TOKEN}</code> is expanded by clients that support environment variables in their config (for example Claude Code's <code>.mcp.json</code>); otherwise put the token only in your local, uncommitted config.</p>
+<p><a href="../../actors/company-registry-lookup/examples/mcp-local-stdio.json">Download mcp-local-stdio.json</a></p>
+<pre tabindex="0"><code>{
+  "mcpServers": {
+    "apify": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--tools", "inkset-labs/company-registry-lookup"],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    }
+  }
+}
+</code></pre>
+
+<h2 id="n8n">n8n</h2>
+<p>Import the workflow (<em>Workflows → Import from file</em>). It uses an HTTP Request node and reads the token with <code>$env.APIFY_TOKEN</code>; self-hosted n8n needs <code>N8N_BLOCK_ENV_ACCESS_IN_NODE=false</code>. You can instead attach a <em>Header Auth</em> credential to the node.</p>
+<p><a href="../../actors/company-registry-lookup/examples/n8n-workflow.json">Download n8n-workflow.json</a></p>
+<pre tabindex="0"><code>{
+  "name": "Inkset Labs - Company Verification",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4f9c2a10-1b7e-4c55-9a51-0c3c1d2e0a01",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/inkset-labs~company-registry-lookup/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"ids\":[\"GB:00445790\",\"CO:899999068-1\",\"AR:30-54668997-9\",\"LEI:529900W18LQJJN6SJ336\"]}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "4f9c2a10-1b7e-4c55-9a51-0c3c1d2e0a02",
+      "name": "Run Actor (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Run Actor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
+</code></pre>
+
+<h2 id="make">Make</h2>
+<p>Create a scenario and choose <em>Import blueprint</em>. It has one HTTP <em>Make a request</em> module. Make has no environment variables: replace <code>REPLACE_WITH_YOUR_APIFY_TOKEN</code> inside Make only, never in a file you share.</p>
+<p><a href="../../actors/company-registry-lookup/examples/make-blueprint.json">Download make-blueprint.json</a></p>
+<pre tabindex="0"><code>{
+  "name": "Inkset Labs - Company Verification",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/inkset-labs~company-registry-lookup/run-sync-get-dataset-items",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer REPLACE_WITH_YOUR_APIFY_TOKEN"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"ids\":[\"GB:00445790\",\"CO:899999068-1\",\"AR:30-54668997-9\",\"LEI:529900W18LQJJN6SJ336\"]}",
+        "timeout": "300",
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": true,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
+</code></pre>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Tools for AI agents: hard documents and public data from Latin America and Iberia, ready for LLMs. No trackers, no cookies.</p>
+<nav aria-label="Legal and contact">
+<ul class="footer-links">
+<li><a href="../../privacy.html">Privacy</a></li>
+<li><a href="../../terms.html">Terms</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contact</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

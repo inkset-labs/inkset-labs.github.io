@@ -1,0 +1,62 @@
+{
+  "name": "Inkset Labs - PDF to Markdown & Document Parser",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4f9c2a10-1b7e-4c55-9a51-0c3c1d2e0a01",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/inkset-labs~document-to-markdown/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"urls\":[{\"url\":\"https://inkset-labs.github.io/samples/factura-escaneada-es.pdf\"},{\"url\":\"https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf\"}],\"outputProfile\":\"agent\",\"ocr\":\"auto\",\"languages\":\"spa+por+eng\",\"maxPages\":200,\"extractTables\":true,\"extractEntities\":true}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "4f9c2a10-1b7e-4c55-9a51-0c3c1d2e0a02",
+      "name": "Run Actor (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Run Actor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

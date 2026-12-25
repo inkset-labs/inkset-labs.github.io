@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios · Licitaciones públicas España y Brasil · Inkset Labs</title>
+<meta name="description" content="Precios por evento de Licitaciones públicas España y Brasil, un Actor de Apify de Inkset Labs, con el precio de cada evento. Licitaciones públicas de España (PLACSP) y Brasil (PNCP) en un solo esquema JSON listo para LLM, con filtros de palabras clave, monto, CPV, región y estado, modo monitor y conversión opcional de pliegos a Markdown (por defecto, solo los editais de Brasil: los hosts de los pliegos españoles lo prohíben en su robots.txt).">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/pricing.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/pricing.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/pricing.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/pricing.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/pricing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Precios · Licitaciones públicas España y Brasil · Inkset Labs">
+<meta property="og:description" content="Precios por evento de Licitaciones públicas España y Brasil, un Actor de Apify de Inkset Labs, con el precio de cada evento. Licitaciones públicas de España (PLACSP) y Brasil (PNCP) en un solo esquema JSON listo para LLM, con filtros de palabras clave, monto, CPV, región y estado, modo monitor y conversión opcional de pliegos a Markdown (por defecto, solo los editais de Brasil: los hosts de los pliegos españoles lo prohíben en su robots.txt).">
+<meta property="og:url" content="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/pricing.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../es/index.html">Inicio</a></li>
+<li><a href="index.html">Resumen</a></li>
+<li><a href="docs.html">Documentación</a></li>
+<li><a href="pricing.html" aria-current="page">Precios</a></li>
+<li><a href="examples.html">Ejemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/public-tenders-es-pt/pricing.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../../pt/actors/public-tenders-es-pt/pricing.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Precios: Licitaciones públicas España y Brasil</h1>
+<p class="lead">Pago por evento en Apify: en una ejecución normal pagas por los eventos de abajo, no por tiempo de cómputo. Si un Actor tiene servidor en tiempo real (Standby) y lo usas, Apify también te cobra el uso de plataforma, incluido el tiempo ocioso.</p>
+<p class="price-from">Desde US$0,002 por licitación</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Precios por evento (USD)"><table><caption>Precios por evento (USD)</caption><thead><tr><th scope="col">Evento</th><th scope="col">Cuándo se cobra</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Por 1.000</th></tr></thead><tbody><tr><th scope="row" class="event"><code>tender</code></th><td>Cada licitación entregada.</td><td class="num">US$0,002</td><td class="num">US$2,00</td></tr><tr><th scope="row" class="event"><code>document</code></th><td>Cada pliego convertido a Markdown (solo con includeDocuments; incluye 10 páginas).</td><td class="num">US$0,003</td><td class="num">US$3,00</td></tr><tr><th scope="row" class="event"><code>extra-<wbr>page</code></th><td>Cada página con texto de un pliego convertido por encima de las primeras 10.</td><td class="num">US$0,0003</td><td class="num">US$0,30</td></tr></tbody></table></div>
+<div class="cta"><a class="button primary" href="https://apify.com/inkset-labs/public-tenders-es-pt">Probar en Apify<span class="visually-hidden">: Licitaciones públicas España y Brasil</span></a></div>
+<p class="muted">Los precios se leen del mismo <code>pay_per_event.json</code> con que se publica el Actor. La página de Apify Store siempre muestra el precio que pagas.</p>
+<h2 id="rules">Cómo se cobra</h2>
+<ul>
+<li>El evento <code>tender</code> se cobra una vez por cada licitación entregada con <code>status: "ok"</code>. Los duplicados y las licitaciones ya enviadas al mismo monitor no se vuelven a entregar.</li>
+<li><code>document</code> y <code>extra-page</code> solo aplican con <code>includeDocuments</code>. Por defecto solo se convierten los editais de Brasil: los hosts de los pliegos españoles lo prohíben en su robots.txt.</li>
+<li>Los errores de las fuentes y de los pliegos no generan eventos de este Actor.</li>
+<li>Apify cobra su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado (US$0,00005 por ejecución con la memoria por defecto), aunque la ejecución no entregue licitaciones.</li>
+<li>Apify te deja fijar un costo máximo por ejecución; al alcanzarlo, el Actor se detiene de forma ordenada.</li>
+</ul>
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

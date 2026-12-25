@@ -1,0 +1,13 @@
+{
+  "source": "pncp",
+  "country": "BR",
+  "status": "ok",
+  "title": "contratação a contratação de emissora de rádio FM, com disponibilização simultânea…",
+  "tenderStatus": "open",
+  "procedureType": "open",
+  "procedureTypeRaw": "Pregão - Eletrônico",
+  "buyer": { "name": "MUNICIPIO DE DIAMANTE DO SUL", "region": "PR" },
+  "estimatedValue": { "amount": 129526.8, "currency": "BRL", "taxIncluded": null },
+  "dates": { "published": "2026-12-15T00:00:02-03:00", "submissionDeadline": "2026-12-28T08:00:01-03:00" },
+  "attribution": { "text": "Fonte: Portal Nacional de Contratações Públicas (PNCP)" }
+}

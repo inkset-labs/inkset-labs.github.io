@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://inkset-labs.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/terms.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/terms.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/terms.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/bulk-file-downloader/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/bulk-file-downloader/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/bulk-file-downloader/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/bulk-file-downloader/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/bulk-file-downloader/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/bulk-file-downloader/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/bulk-file-downloader/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/bulk-file-downloader/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/bulk-file-downloader/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/bulk-file-downloader/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/bulk-file-downloader/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/bulk-file-downloader/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/company-registry-lookup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/company-registry-lookup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/company-registry-lookup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/company-registry-lookup/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/company-registry-lookup/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/company-registry-lookup/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/company-registry-lookup/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/company-registry-lookup/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/company-registry-lookup/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/company-registry-lookup/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/company-registry-lookup/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/company-registry-lookup/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/document-to-markdown/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/document-to-markdown/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/document-to-markdown/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/document-to-markdown/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/document-to-markdown/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/document-to-markdown/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/document-to-markdown/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/document-to-markdown/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/document-to-markdown/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/document-to-markdown/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/document-to-markdown/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/document-to-markdown/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/image-downloader-converter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/image-downloader-converter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/image-downloader-converter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/image-downloader-converter/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/image-downloader-converter/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/image-downloader-converter/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/image-downloader-converter/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/image-downloader-converter/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/image-downloader-converter/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/image-downloader-converter/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/image-downloader-converter/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/image-downloader-converter/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/public-tenders-es-pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/public-tenders-es-pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/public-tenders-es-pt/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/public-tenders-es-pt/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/docs.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/docs.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/public-tenders-es-pt/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/public-tenders-es-pt/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/actors/public-tenders-es-pt/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/actors/public-tenders-es-pt/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/examples.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/examples.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/guides/scanned-pdf-to-text.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/scanned-pdf-to-text.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/scanned-pdf-to-text.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/scanned-pdf-to-text.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/guides/scanned-pdf-to-text.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/scanned-pdf-to-text.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/scanned-pdf-to-text.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/scanned-pdf-to-text.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/guides/scanned-pdf-to-text.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/scanned-pdf-to-text.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/scanned-pdf-to-text.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/scanned-pdf-to-text.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/invoice-pdf-tax-ids-amounts.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/invoice-pdf-tax-ids-amounts.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/guides/invoice-pdf-tax-ids-amounts.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/invoice-pdf-tax-ids-amounts.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/invoice-pdf-tax-ids-amounts.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/guides/invoice-pdf-tax-ids-amounts.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/invoice-pdf-tax-ids-amounts.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/invoice-pdf-tax-ids-amounts.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/guides/pdf-to-markdown-for-rag.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/pdf-to-markdown-for-rag.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/pdf-to-markdown-for-rag.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/pdf-to-markdown-for-rag.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/guides/pdf-to-markdown-for-rag.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/pdf-to-markdown-for-rag.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/pdf-to-markdown-for-rag.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/pdf-to-markdown-for-rag.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/guides/pdf-to-markdown-for-rag.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/pdf-to-markdown-for-rag.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/pdf-to-markdown-for-rag.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/pdf-to-markdown-for-rag.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/guides/word-excel-to-markdown.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/word-excel-to-markdown.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/word-excel-to-markdown.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/word-excel-to-markdown.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/guides/word-excel-to-markdown.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/word-excel-to-markdown.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/word-excel-to-markdown.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/word-excel-to-markdown.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/guides/word-excel-to-markdown.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/word-excel-to-markdown.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/word-excel-to-markdown.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/word-excel-to-markdown.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/guides/download-pdfs-from-url-list.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/download-pdfs-from-url-list.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/download-pdfs-from-url-list.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/download-pdfs-from-url-list.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/guides/download-pdfs-from-url-list.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/download-pdfs-from-url-list.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/download-pdfs-from-url-list.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/download-pdfs-from-url-list.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/guides/download-pdfs-from-url-list.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/download-pdfs-from-url-list.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/download-pdfs-from-url-list.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/download-pdfs-from-url-list.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/guides/download-images-from-csv.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/download-images-from-csv.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/download-images-from-csv.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/download-images-from-csv.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/es/guides/download-images-from-csv.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/download-images-from-csv.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/download-images-from-csv.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/download-images-from-csv.html"/>
+  </url>
+  <url>
+    <loc>https://inkset-labs.github.io/pt/guides/download-images-from-csv.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/download-images-from-csv.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/download-images-from-csv.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/download-images-from-csv.html"/>
+  </url>
+</urlset>

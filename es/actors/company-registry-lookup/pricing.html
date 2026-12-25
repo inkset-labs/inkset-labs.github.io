@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios · Consulta de registros de empresas · Inkset Labs</title>
+<meta name="description" content="Precios por evento de Consulta de registros de empresas, un Actor de Apify de Inkset Labs, con el precio de cada evento. Verifica una empresa por su identificador oficial en el Reino Unido (Companies House), Colombia (RUES) o Argentina (Registro Nacional de Sociedades), o en todo el mundo por LEI (GLEIF): dígito verificador validado, razón social, estado normalizado (Argentina no lo publica), actividades y licencia de la fuente en un solo esquema JSON. No tiene campos de socios, directivos, correos ni teléfonos; la razón social o la dirección pueden incluir el nombre de una persona.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/pricing.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/pricing.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/pricing.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/pricing.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/company-registry-lookup/pricing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Precios · Consulta de registros de empresas · Inkset Labs">
+<meta property="og:description" content="Precios por evento de Consulta de registros de empresas, un Actor de Apify de Inkset Labs, con el precio de cada evento. Verifica una empresa por su identificador oficial en el Reino Unido (Companies House), Colombia (RUES) o Argentina (Registro Nacional de Sociedades), o en todo el mundo por LEI (GLEIF): dígito verificador validado, razón social, estado normalizado (Argentina no lo publica), actividades y licencia de la fuente en un solo esquema JSON. No tiene campos de socios, directivos, correos ni teléfonos; la razón social o la dirección pueden incluir el nombre de una persona.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/actors/company-registry-lookup/pricing.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../es/index.html">Inicio</a></li>
+<li><a href="index.html">Resumen</a></li>
+<li><a href="docs.html">Documentación</a></li>
+<li><a href="pricing.html" aria-current="page">Precios</a></li>
+<li><a href="examples.html">Ejemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/company-registry-lookup/pricing.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../../pt/actors/company-registry-lookup/pricing.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Precios: Consulta de registros de empresas</h1>
+<p class="lead">Pago por evento en Apify: en una ejecución normal pagas por los eventos de abajo, no por tiempo de cómputo. Si un Actor tiene servidor en tiempo real (Standby) y lo usas, Apify también te cobra el uso de plataforma, incluido el tiempo ocioso.</p>
+<p class="price-from">Desde US$0,003 por empresa</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Precios por evento (USD)"><table><caption>Precios por evento (USD)</caption><thead><tr><th scope="col">Evento</th><th scope="col">Cuándo se cobra</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Por 1.000</th></tr></thead><tbody><tr><th scope="row" class="event"><code>company</code></th><td>Cada empresa entregada con su ficha oficial.</td><td class="num">US$0,003</td><td class="num">US$3,00</td></tr></tbody></table></div>
+<div class="cta"><a class="button primary" href="https://apify.com/inkset-labs/company-registry-lookup">Probar en Apify<span class="visually-hidden">: Consulta de registros de empresas</span></a></div>
+<p class="muted">Los precios se leen del mismo <code>pay_per_event.json</code> con que se publica el Actor. La página de Apify Store siempre muestra el precio que pagas.</p>
+<h2 id="rules">Cómo se cobra</h2>
+<ul>
+<li>El evento <code>company</code> se cobra una vez por cada empresa entregada con <code>status: "ok"</code>, por identificador o por nombre. Los identificadores repetidos se consultan una sola vez.</li>
+<li>Los identificadores con errores, las empresas que no existen y las fallas de la fuente no generan eventos de este Actor.</li>
+<li>Apify cobra su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado (US$0,00005 por ejecución con la memoria por defecto), aunque la ejecución no entregue empresas.</li>
+<li>Apify te deja fijar un costo máximo por ejecución; al alcanzarlo, el Actor se detiene de forma ordenada.</li>
+</ul>
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

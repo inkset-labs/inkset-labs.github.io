@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extrair CNPJ, CPF, valores e datas de nota fiscal em PDF</title>
+<meta name="description" content="Extraia CNPJ, CPF, valores e datas de notas fiscais em PDF, também digitalizadas, como JSON com dígito verificador. Exemplo real, código e limites.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/pt/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Extrair CNPJ, CPF, valores e datas de nota fiscal em PDF">
+<meta property="og:description" content="Extraia CNPJ, CPF, valores e datas de notas fiscais em PDF, também digitalizadas, como JSON com dígito verificador. Exemplo real, código e limites.">
+<meta property="og:url" content="https://inkset-labs.github.io/pt/guides/invoice-pdf-tax-ids-amounts.html">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../pt/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../pt/index.html">Início</a></li>
+<li><a href="../../pt/index.html#guides">Guias</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../guides/invoice-pdf-tax-ids-amounts.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><a href="../../es/guides/invoice-pdf-tax-ids-amounts.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><span aria-current="true" title="Português">PT</span></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="Trilha de navegação"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../pt/index.html"><span itemprop="name">Início</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../pt/actors/document-to-markdown/index.html"><span itemprop="name">PDF para Markdown e texto para IA</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../pt/guides/invoice-pdf-tax-ids-amounts.html" aria-current="page"><span itemprop="name">Extrair CNPJ, CPF, valores e datas de notas fiscais em PDF</span></a><meta itemprop="position" content="3"></li></ol></nav>
+<h1>Extrair CNPJ, CPF, valores e datas de notas fiscais em PDF</h1>
+<p class="lead">Você envia a nota e recebe em JSON os CNPJs e CPFs com os dígitos verificadores conferidos, os valores que trazem a moeda como números e as datas em formato ISO. Lê PDFs digitais e digitalizados, sem modelos de layout nem treinamento.</p>
+<p class="price-from">US$ 0,003 por nota digital de até 10 páginas, US$ 0,007 por nota digitalizada de uma página</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/document-to-markdown">Testar na Apify<span class="visually-hidden">: PDF para Markdown e texto para IA</span></a>
+<a class="button" href="../../pt/actors/document-to-markdown/docs.html">Ler a documentação</a>
+<a class="button" href="../../pt/actors/document-to-markdown/examples.html">API, n8n e Make</a>
+</div>
+<h2 id="example">Exemplo real</h2>
+<p>A entrada é <a href="../../samples/nota-fiscal-pt.pdf">uma nota fiscal digital de uma página</a>, com dados fictícios e dois documentos incorretos de propósito.</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [{"url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf"}],
+  "outputProfile": "agent"
+}</code></pre>
+<ul><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/nota-fiscal-pdf-to-json">Executar na Apify a nota fiscal de amostra e ver os CNPJs e CPFs</a></li><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/scanned-invoice-ocr-spanish">Executar na Apify uma fatura digitalizada em espanhol</a></li><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/leer-facturas-y-boletas">Executar na Apify uma fatura digitalizada e um recibo em Word, em espanhol</a></li></ul>
+<p>É preciso ter uma conta na Apify, e a execução é cobrada nela.</p>
+<h3>Resultado: campo <code>entities</code> (os quatro primeiros valores)</h3>
+<pre class="sample" tabindex="0"><code>{
+  "ids": [
+    {"raw": "99.999.999/0001-91", "type": "CNPJ", "normalized": "99999999000191", "valid": true},
+    {"raw": "123.456.789-09", "type": "CPF", "normalized": "12345678909", "valid": true},
+    {"raw": "123.456.789-00", "type": "CPF", "normalized": "12345678900", "valid": false},
+    {"raw": "99.999.999/0001-90", "type": "CNPJ", "normalized": "99999999000190", "valid": false}
+  ],
+  "amounts": [
+    {"raw": "R$ 21.864,49", "value": 21864.49, "currency": "BRL"},
+    {"raw": "R$ 490,64", "value": 490.64, "currency": "BRL"},
+    {"raw": "R$ 242,25", "value": 242.25, "currency": "BRL"},
+    {"raw": "R$ 2.664,75", "value": 2664.75, "currency": "BRL"}
+  ],
+  "dates": [
+    {"raw": "23/12/2023", "iso": "2023-12-23"},
+    {"raw": "11 de fevereiro de 2023", "iso": "2023-02-11"},
+    {"raw": "06-12-2023", "iso": "2023-12-06"}
+  ]
+}</code></pre>
+<p>Os dois itens com <code>valid: false</code> são os incorretos. Se a nota é uma digitalização, o Actor aplica OCR antes, e um número mal lido pode ficar fora da lista ou sair como não válido. Nesse caso, trate a lista como o que foi possível ler, não como tudo o que havia. Há um exemplo em <a href="../../pt/guides/scanned-pdf-to-text.html">Extrair texto de PDF digitalizado em português</a>.</p>
+
+<h2 id="types">O que reconhece</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Documentos que reconhece">
+<table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">País</th><th scope="col">O que <code>valid</code> confere</th></tr></thead>
+<tbody>
+<tr><th scope="row">CNPJ e CPF</th><td>Brasil</td><td>Dígitos verificadores (só CNPJ numérico)</td></tr>
+<tr><th scope="row">RUT</th><td>Chile</td><td>Dígito verificador</td></tr>
+<tr><th scope="row">CUIT</th><td>Argentina</td><td>Dígito verificador</td></tr>
+<tr><th scope="row">DNI e NIE</th><td>Espanha</td><td>Letra de controle</td></tr>
+<tr><th scope="row">RFC</th><td>México</td><td>Só o formato</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Formatos que reconhece e formatos que não</h3>
+<p>O que não se encaixa fica fora da lista sem aviso; continua no texto.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Formatos que reconhece e formatos que não">
+<table class="formats">
+<thead><tr><th scope="col">Dado</th><th scope="col">Reconhece</th><th scope="col">Não reconhece</th></tr></thead>
+<tbody>
+<tr><th scope="row">Valores</th><td><code>R$ 1.234,56</code>, <code>USD 1,234.56</code>, <code>4.146,75 €</code>, <code>1.234,56 reais</code></td><td><code>1.234,56</code> (sem moeda)</td></tr>
+<tr><th scope="row">Datas</th><td><code>23/12/2023</code>, <code>23-12-2023</code>, <code>2023-12-23</code>, <code>5 de maio de 2023</code></td><td><code>23/12/23</code>, <code>15 mar 2025</code>, <code>March 15, 2025</code>, <code>12/25/2023</code></td></tr>
+<tr><th scope="row">CNPJ e CPF</th><td><code>99.999.999/0001-91</code>, <code>99999999000191</code>, <code>123.456.789-09</code>, <code>12345678909</code></td><td>—</td></tr>
+<tr><th scope="row">RUT</th><td><code>66.666.666-6</code>, <code>66666666-6</code></td><td><code>666666666</code></td></tr>
+<tr><th scope="row">CUIT</th><td><code>23-00000000-0</code></td><td><code>23000000000</code></td></tr>
+<tr><th scope="row">DNI e NIE</th><td><code>00000000T</code>, <code>00000000-T</code>, <code>X0000000T</code></td><td><code>00.000.000-T</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Valores:</strong> <code>R$ 21.864,49</code> vira <code>21864.49</code> com <code>currency: "BRL"</code>. Um <code>US$</code> escrito no formato americano também é lido certo.</li>
+<li><strong>Datas:</strong> o dia vem primeiro: <code>03/04/2025</code> é 3 de abril e sai como <code>2025-04-03</code>.</li>
+<li>Cada dado traz também <code>offset</code>, a posição no texto (no exemplo ela foi retirada para encurtar).</li>
+</ul>
+
+<h2 id="code">Separar o que precisa de revisão</h2>
+<p>Este script em Python marca com <code>REVIEW</code> os documentos cujo dígito verificador não confere, por erro de leitura ou da própria nota:</p>
+<pre tabindex="0"><code># pip install "apify-client&gt;=3"
+import os
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("inkset-labs/document-to-markdown").call(
+    run_input={
+        "urls": [
+            {"url": "https://inkset-labs.github.io/samples/factura-escaneada-es.pdf"},
+            {"url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf"},
+        ]
+    }
+)
+if run is None:
+    raise SystemExit("The Actor run could not be read.")
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    if item["status"] != "ok":
+        print(item["url"], item["error"]["code"])
+        continue
+    for tax_id in item["entities"]["ids"]:
+        label = "ok" if tax_id["valid"] else "REVIEW"
+        print(item["fileName"], tax_id["type"], tax_id["normalized"], label)</code></pre>
+
+<h2 id="not">O que não faz</h2>
+<ul>
+<li><strong>Não rotula os campos.</strong> Não diz qual valor é o total, qual é o imposto ou qual é o número da nota: entrega os valores e documentos que reconhece, e o texto completo, para o seu código ou um modelo decidir.</li>
+<li><strong>Não consulta a Receita Federal nem outro cadastro.</strong> <code>valid: true</code> significa que o número está bem formado, não que a empresa exista ou esteja ativa.</li>
+<li><strong>Não reconhece o CNPJ alfanumérico</strong>, só o numérico de 14 dígitos, nem o NIF de empresas espanholas.</li>
+<li>Se você tem o XML da NF-e, use o XML: é o dado original e não precisa de OCR.</li>
+</ul>
+
+<h2 id="cost">Quanto custa</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Quanto custa">
+<table>
+<thead><tr><th scope="col">Caso</th><th scope="col" class="num">Custo</th></tr></thead>
+<tbody>
+<tr><th scope="row">100 notas digitais de uma página</th><td class="num">US$ 0,30</td></tr>
+<tr><th scope="row">100 notas digitalizadas de uma página</th><td class="num">US$ 0,70</td></tr>
+<tr><th scope="row">1.000 notas digitalizadas de uma página</th><td class="num">US$ 7,00</td></tr>
+</tbody>
+</table>
+</div>
+<p>Extrair os dados não tem custo à parte: eles vêm nos três perfis de saída. Os itens que terminam em erro não somam eventos deste Actor. A Apify cobra também o evento padrão de início (<code>apify-actor-start</code>), US$ 0,00005 por GB de memória iniciado: US$ 0,0001 por execução com a memória padrão deste Actor. <a href="../../pt/actors/document-to-markdown/pricing.html">Todos os preços</a>.</p>
+
+<h2 id="try">Experimente</h2>
+<p>Abra o Actor na Apify, mude o input para JSON, cole o desta página e inicie a execução: as amostras são públicas, então você obtém este mesmo resultado antes de usar os seus arquivos. Para automatizar, há <a href="../../pt/actors/document-to-markdown/examples.html">exemplos prontos para copiar</a> com a API, Python, JavaScript, MCP, n8n e Make.</p>
+<h2 id="related">Guias relacionados</h2>
+<ul class="guide-list"><li><a href="../../pt/guides/scanned-pdf-to-text.html">Extrair texto de PDF digitalizado em português</a>. OCR em português com acentos e cedilha, em uma nota fiscal digitalizada: o que leu bem, onde errou e quanto custa.</li><li><a href="../../pt/guides/word-excel-to-markdown.html">Converter Word e Excel para Markdown</a>. Um recibo do Word e uma planilha do Excel convertidos de verdade, e a lista do que se perde no caminho.</li></ul>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Ferramentas para agentes de IA: documentos difíceis e dados públicos da América Latina e da Península Ibérica, prontos para LLM. Sem rastreadores nem cookies.</p>
+<nav aria-label="Jurídico e contato">
+<ul class="footer-links">
+<li><a href="../../pt/privacy.html">Privacidade</a></li>
+<li><a href="../../pt/terms.html">Termos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contato</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

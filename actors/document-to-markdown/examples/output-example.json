@@ -1,0 +1,127 @@
+[
+  {
+    "url": "https://example.com/facturas/factura-0042.pdf",
+    "fileName": "factura-0042.pdf",
+    "status": "ok",
+    "error": null,
+    "outputProfile": "full",
+    "schemaVersion": "1.0",
+    "format": "pdf",
+    "language": "es",
+    "pageCount": 2,
+    "ocrPageCount": 1,
+    "markdown": "# Factura electrónica N° 0042\n\nEmisor: Servicios Ejemplo SpA · RUT 66.666.666-6\n\nFecha de emisión: 15 de marzo de 2025\n\nVencimiento: 14/04/2025\n\n## Detalle\n\n| Descripción | Cantidad | Precio unitario | Total |\n|---|---|---|---|\n| Digitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420 |\n\nNeto: $ 1.050.420\n\nIVA (19%): $ 199.580\n\n**Total a pagar: $ 1.250.000**\n\nPago por transferencia antes del vencimiento.\n",
+    "text": "Factura electrónica N° 0042\nEmisor: Servicios Ejemplo SpA · RUT 66.666.666-6\nFecha de emisión: 15 de marzo de 2025\nVencimiento: 14/04/2025\n\nDetalle\nDescripción | Cantidad | Precio unitario | Total\nDigitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420\n\nNeto: $ 1.050.420\nIVA (19%): $ 199.580\nTotal a pagar: $ 1.250.000\n\nPago por transferencia antes del vencimiento.",
+    "pages": [
+      {
+        "number": 1,
+        "text": "Factura electrónica N° 0042\nEmisor: Servicios Ejemplo SpA · RUT 66.666.666-6\nFecha de emisión: 15 de marzo de 2025\nVencimiento: 14/04/2025\n\nDetalle\nDescripción | Cantidad | Precio unitario | Total\nDigitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420",
+        "ocr": false,
+        "ocrConfidence": null,
+        "charCount": 255
+      },
+      {
+        "number": 2,
+        "text": "Neto: $ 1.050.420\nIVA (19%): $ 199.580\nTotal a pagar: $ 1.250.000\n\nPago por transferencia antes del vencimiento.",
+        "ocr": true,
+        "ocrConfidence": 0.93,
+        "charCount": 112
+      }
+    ],
+    "tables": [
+      {
+        "page": 1,
+        "index": 0,
+        "markdown": "| Descripción | Cantidad | Precio unitario | Total |\n|---|---|---|---|\n| Digitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420 |",
+        "rows": [
+          [
+            "Descripción",
+            "Cantidad",
+            "Precio unitario",
+            "Total"
+          ],
+          [
+            "Digitalización de archivos",
+            "1",
+            "$ 1.050.420",
+            "$ 1.050.420"
+          ]
+        ]
+      }
+    ],
+    "metadata": {
+      "title": "Factura 0042",
+      "author": null,
+      "subject": null,
+      "createdAt": "2025-03-15T10:02:11Z",
+      "modifiedAt": "2025-03-15T10:02:11Z"
+    },
+    "chunks": [
+      {
+        "index": 0,
+        "text": "Factura electrónica N° 0042\nEmisor: Servicios Ejemplo SpA · RUT 66.666.666-6\nFecha de emisión: 15 de marzo de 2025\nVencimiento: 14/04/2025\n\nDetalle\nDescripción | Cantidad | Precio unitario | Total\nDigitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420",
+        "startOffset": 0,
+        "endOffset": 255,
+        "tokenEstimate": 63,
+        "page": 1
+      },
+      {
+        "index": 1,
+        "text": "Neto: $ 1.050.420\nIVA (19%): $ 199.580\nTotal a pagar: $ 1.250.000\n\nPago por transferencia antes del vencimiento.",
+        "startOffset": 257,
+        "endOffset": 369,
+        "tokenEstimate": 28,
+        "page": 2
+      }
+    ],
+    "entities": {
+      "amounts": [
+        {
+          "raw": "$ 1.050.420",
+          "value": 1050420,
+          "currency": null,
+          "offset": 230
+        },
+        {
+          "raw": "$ 199.580",
+          "value": 199580,
+          "currency": null,
+          "offset": 286
+        },
+        {
+          "raw": "$ 1.250.000",
+          "value": 1250000,
+          "currency": null,
+          "offset": 311
+        }
+      ],
+      "dates": [
+        {
+          "raw": "15 de marzo de 2025",
+          "iso": "2025-03-15",
+          "offset": 95
+        },
+        {
+          "raw": "14/04/2025",
+          "iso": "2025-04-14",
+          "offset": 128
+        }
+      ],
+      "ids": [
+        {
+          "raw": "66.666.666-6",
+          "type": "RUT",
+          "normalized": "66666666-6",
+          "valid": true,
+          "offset": 64
+        }
+      ]
+    },
+    "warnings": [],
+    "stats": {
+      "durationMs": 2140,
+      "ocrDurationMs": 1730,
+      "parser": "pypdfium2+tesseract"
+    }
+  }
+]

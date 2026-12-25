@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentación · Consulta de registros de empresas · Inkset Labs</title>
+<meta name="description" content="Input, output, códigos de error y configuración MCP de Consulta de registros de empresas, un Actor de Apify de Inkset Labs. Verifica una empresa por su identificador oficial en el Reino Unido (Companies House), Colombia (RUES) o Argentina (Registro Nacional de Sociedades), o en todo el mundo por LEI (GLEIF): dígito verificador validado, razón social, estado normalizado (Argentina no lo publica), actividades y licencia de la fuente en un solo esquema JSON. No tiene campos de socios, directivos, correos ni teléfonos; la razón social o la dirección pueden incluir el nombre de una persona.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/docs.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/docs.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/docs.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/docs.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/company-registry-lookup/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Documentación · Consulta de registros de empresas · Inkset Labs">
+<meta property="og:description" content="Input, output, códigos de error y configuración MCP de Consulta de registros de empresas, un Actor de Apify de Inkset Labs. Verifica una empresa por su identificador oficial en el Reino Unido (Companies House), Colombia (RUES) o Argentina (Registro Nacional de Sociedades), o en todo el mundo por LEI (GLEIF): dígito verificador validado, razón social, estado normalizado (Argentina no lo publica), actividades y licencia de la fuente en un solo esquema JSON. No tiene campos de socios, directivos, correos ni teléfonos; la razón social o la dirección pueden incluir el nombre de una persona.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/actors/company-registry-lookup/docs.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../es/index.html">Inicio</a></li>
+<li><a href="index.html">Resumen</a></li>
+<li><a href="docs.html" aria-current="page">Documentación</a></li>
+<li><a href="pricing.html">Precios</a></li>
+<li><a href="examples.html">Ejemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/company-registry-lookup/docs.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../../pt/actors/company-registry-lookup/docs.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Consulta de registros de empresas: documentación</h1>
+<p class="lead">Referencia del Actor <code>inkset-labs~company-registry-lookup</code>.</p>
+<nav aria-label="En esta página">
+<ul>
+<li><a href="#input">Input</a></li>
+<li><a href="#output">Output</a></li>
+<li><a href="#mcp">Uso desde agentes de IA (MCP)</a></li>
+<li><a href="#errors">Códigos de error</a></li>
+<li><a href="#billing">Qué se cobra</a></li>
+</ul>
+</nav>
+<h2 id="input">Input</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Campos de input"><table><caption>Campos de input</caption><thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Por defecto</th><th scope="col">Descripción</th></tr></thead><tbody><tr><th scope="row"><code>ids</code></th><td>array</td><td><code>[]</code></td><td>Official ids: Companies House number (GB), NIT (CO), CUIT (AR) or LEI. Prefix them with GB:, CO:, AR: or LEI: to mix registries, or set &#x27;country&#x27; and leave the prefix out. Dots, spaces and dashes are ignored. Repeated ids are looked up once. At most 1,000 per run.</td></tr><tr><th scope="row"><code>country</code></th><td><code>GB</code> | <code>CO</code> | <code>AR</code> | <code>LEI</code></td><td>–</td><td>Registry of the ids without prefix and of the name search. Required for the name search.</td></tr><tr><th scope="row"><code>nameQuery</code></th><td>string</td><td>–</td><td>Company name, at least 3 characters. LEI: names that contain it, any country. CO: names that start with it. AR: exact name, ignoring accents, punctuation and legal form. GB: needs companiesHouseApiKey.</td></tr><tr><th scope="row"><code>maxResults</code></th><td>integer (1–100)</td><td><code>10</code></td><td>Each company delivered is charged once, so this is also the most the search can cost.</td></tr><tr><th scope="row"><code>companiesHouseApiKey</code></th><td>string</td><td>–</td><td>Your own free key, only needed to search UK companies by name (looking up a UK company number needs no key). It is sent only to api.company-information.service.gov.uk.</td></tr></tbody></table></div>
+<h2 id="output">Output</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Campos de output"><table><caption>Campos de output</caption><thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Descripción</th></tr></thead><tbody><tr><th scope="row"><code>schemaVersion</code></th><td>string</td><td></td></tr><tr><th scope="row"><code>status</code></th><td><code>ok</code> | <code>error</code></td><td></td></tr><tr><th scope="row"><code>error</code></th><td>object | null</td><td></td></tr><tr><th scope="row"><code>query</code></th><td>string | null</td><td>The id or name as you sent it: use it to join results with your list.</td></tr><tr><th scope="row"><code>country</code></th><td>string | null</td><td>ISO 3166 country of the company.</td></tr><tr><th scope="row"><code>idType</code></th><td>string | null</td><td>COMPANY_NUMBER (GB), NIT (CO), CUIT (AR) or LEI.</td></tr><tr><th scope="row"><code>id</code></th><td>string | null</td><td>Normalized id, without check digit for the NIT.</td></tr><tr><th scope="row"><code>idFormatted</code></th><td>string | null</td><td></td></tr><tr><th scope="row"><code>checkDigitValid</code></th><td>boolean | null</td><td>true or false when the id carries a check digit; null when it has none (UK) or you did not send it (NIT without its last digit).</td></tr><tr><th scope="row"><code>legalName</code></th><td>string | null</td><td></td></tr><tr><th scope="row"><code>tradeName</code></th><td>string | null</td><td></td></tr><tr><th scope="row"><code>legalForm</code></th><td>object | null</td><td>code and label as the source gives them.</td></tr><tr><th scope="row"><code>registryStatus</code></th><td>object | null</td><td>normalized: active, inactive, dissolved, suspended (liquidation, insolvency or a similar proceeding) or unknown; raw: the source&#x27;s own text; since: date of the closure when known.</td></tr><tr><th scope="row"><code>isNaturalPerson</code></th><td>boolean | null</td><td>Always false: only organizations are delivered.</td></tr><tr><th scope="row"><code>jurisdiction</code></th><td>string | null</td><td></td></tr><tr><th scope="row"><code>localId</code></th><td>object | null</td><td>authority and number in the local registry: chamber of commerce (CO) or registration authority code (LEI).</td></tr><tr><th scope="row"><code>address</code></th><td>object | null</td><td>Registered address: line1, line2, city, region, postalCode, country. A care-of part (C/O, Attn) is removed when it is clear where it ends, so it can still include a person&#x27;s name. Colombia does not publish it.</td></tr><tr><th scope="row"><code>activities</code></th><td>array</td><td>scheme (UK-SIC-2007, CIIU-4, CLAE), code, description and primary.</td></tr><tr><th scope="row"><code>dates</code></th><td>object</td><td>incorporated (Colombia: date of registration at the chamber), lastRenewal and dissolved, as YYYY-MM-DD.</td></tr><tr><th scope="row"><code>lei</code></th><td>string | null</td><td></td></tr><tr><th scope="row"><code>source</code></th><td>string | null</td><td></td></tr><tr><th scope="row"><code>sourceUrl</code></th><td>string | null</td><td></td></tr><tr><th scope="row"><code>license</code></th><td>string | null</td><td>License or terms of the source: the UK public register, CC-BY-SA-4.0 (Colombia), CC-BY-4.0 (Argentina) or CC0-1.0 (LEI).</td></tr><tr><th scope="row"><code>attribution</code></th><td>string | null</td><td>Credit for the source, and a notice if the data was normalised. If you republish the data, it is required for Colombia and Argentina and recommended for the others.</td></tr><tr><th scope="row"><code>sourceSnapshotDate</code></th><td>string | null</td><td>Date of the source&#x27;s data; null when the registry answers live (UK).</td></tr><tr><th scope="row"><code>retrievedAt</code></th><td>string | null</td><td></td></tr><tr><th scope="row"><code>warnings</code></th><td>array</td><td></td></tr></tbody></table></div>
+<p class="muted">Generado desde los esquemas de input y de dataset del Actor (descripciones en inglés).</p>
+<h2 id="mcp">Uso desde agentes de IA (MCP)</h2>
+<p>No hace falta un servidor MCP propio: el servidor MCP oficial de Apify expone el Actor como herramienta. Configura tu cliente MCP con <code>https://mcp.apify.com?tools=inkset-labs/company-registry-lookup</code>. Revisa los <a href="examples.html#mcp">ejemplos de configuración MCP</a>.</p>
+<h2 id="errors">Códigos de error</h2>
+<p>Un ítem que falla tiene <code>status: "error"</code> y un <code>error.code</code> de esta tabla. Los errores no generan eventos cobrados (Apify sí cobra su evento de inicio, <code>apify-actor-start</code>) y un ítem fallido no detiene el resto del lote.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Códigos de error"><table><caption>Códigos de error</caption><thead><tr><th scope="col">Código</th><th scope="col">Significado</th></tr></thead><tbody><tr><th scope="row"><code>invalid_id</code></th><td>El id no tiene el formato de su registro, o no indica registro (usa <code>country</code> o un prefijo).</td></tr><tr><th scope="row"><code>invalid_check_digit</code></th><td>El dígito verificador del NIT, CUIT o LEI es incorrecto: hay un error de tipeo. No se consultó ningún registro.</td></tr><tr><th scope="row"><code>country_not_supported</code></th><td>El prefijo del id no es GB, CO, AR ni LEI.</td></tr><tr><th scope="row"><code>natural_person</code></th><td>El CUIT es de una persona física. Este Actor solo entrega organizaciones.</td></tr><tr><th scope="row"><code>not_found</code></th><td>El registro no tiene una empresa con este id o nombre. En standby, también una ruta que no existe (usa <code>POST /lookup</code>).</td></tr><tr><th scope="row"><code>source_unavailable</code></th><td>El registro no respondió tras varios reintentos, rechazó la solicitud o cambió de formato. Prueba más tarde.</td></tr><tr><th scope="row"><code>not_attempted</code></th><td>Este id no se consultó, porque su registro estaba muy lento o fallaba seguido, o porque la ejecución se acercaba a su límite de tiempo. Envíalo de nuevo más tarde.</td></tr><tr><th scope="row"><code>api_key_required</code></th><td>Buscar empresas del Reino Unido por nombre necesita <code>companiesHouseApiKey</code>. Consultar un número no.</td></tr><tr><th scope="row"><code>api_key_rejected</code></th><td>Companies House rechazó tu clave de API.</td></tr><tr><th scope="row"><code>invalid_input</code></th><td>El input o el cuerpo de la solicitud no es válido (por ejemplo <code>nameQuery</code> sin <code>country</code>).</td></tr><tr><th scope="row"><code>charge_limit_reached</code></th><td>Solo standby: lo que queda de tu costo máximo por ejecución no cubre todas las empresas que la solicitud podría devolver (HTTP 402).</td></tr><tr><th scope="row"><code>too_large</code></th><td>Solo standby: el cuerpo de la solicitud supera 64 KB (HTTP 413).</td></tr><tr><th scope="row"><code>timeout</code></th><td>Solo standby: la respuesta no estuvo lista 4,5 minutos después de la solicitud (HTTP 504), o el cuerpo de la solicitud no llegó a tiempo (HTTP 408).</td></tr><tr><th scope="row"><code>method_not_allowed</code></th><td>Solo standby: método HTTP incorrecto, p. ej. <code>GET /lookup</code> (HTTP 405).</td></tr><tr><th scope="row"><code>internal</code></th><td>Solo standby: error interno inesperado. No genera cargos por evento; reintenta o repórtalo.</td></tr><tr><th scope="row"><code>server_busy</code></th><td>Solo standby: el servidor ya tenía en memoria todos los cuerpos de solicitudes que puede guardar, y este no tuvo lugar en 2 minutos, o ya esperaban 256, o el servidor se estaba cerrando (HTTP 503 con <code>Retry-After</code>). No se procesó y no genera cargos por evento; envíalo de nuevo más tarde.</td></tr></tbody></table></div>
+<h2 id="billing">Qué se cobra</h2>
+<p>En una ejecución normal solo pagas los eventos de abajo, a los precios de la <a href="pricing.html">página de precios</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Precios por evento (USD)"><table><caption>Precios por evento (USD)</caption><thead><tr><th scope="col">Evento</th><th scope="col">Cuándo se cobra</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Por 1.000</th></tr></thead><tbody><tr><th scope="row" class="event"><code>company</code></th><td>Cada empresa entregada con su ficha oficial.</td><td class="num">US$0,003</td><td class="num">US$3,00</td></tr></tbody></table></div>
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "name": "Inkset Labs - Company Verification",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4f9c2a10-1b7e-4c55-9a51-0c3c1d2e0a01",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/inkset-labs~company-registry-lookup/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"ids\":[\"GB:00445790\",\"CO:899999068-1\",\"AR:30-54668997-9\",\"LEI:529900W18LQJJN6SJ336\"]}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "4f9c2a10-1b7e-4c55-9a51-0c3c1d2e0a02",
+      "name": "Run Actor (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Run Actor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Downloader &amp; Converter: Product Images by SKU, WebP · Inkset Labs</title>
+<meta name="description" content="Apify Actor that downloads images from URLs, web pages, a CSV or a Google Sheet. Names by SKU, JPG, PNG or WebP, maximum width and height, optional ZIP. Pay per image; failed links add no image charge.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/actors/image-downloader-converter/">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/image-downloader-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Image Downloader &amp; Converter: Product Images by SKU, WebP · Inkset Labs">
+<meta property="og:description" content="Apify Actor that downloads images from URLs, web pages, a CSV or a Google Sheet. Names by SKU, JPG, PNG or WebP, maximum width and height, optional ZIP. Pay per image; failed links add no image charge.">
+<meta property="og:url" content="https://inkset-labs.github.io/actors/image-downloader-converter/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../index.html">Inkset Labs</a>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="../../index.html">Home</a></li>
+<li><a href="index.html" aria-current="page">Overview</a></li>
+<li><a href="docs.html">Docs</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="examples.html">Examples</a></li>
+</ul>
+</nav>
+<nav aria-label="Language">
+<ul class="langs">
+<li><span aria-current="true" title="English">EN</span></li>
+<li><a href="../../es/actors/image-downloader-converter/index.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><a href="../../pt/actors/image-downloader-converter/index.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="hero-title">
+<h1 id="hero-title">Image Downloader &amp; Converter</h1>
+<p class="lead">Give a sheet with one row per product, a list of image links or the pages that show them. Get each image saved with the name you choose, in the format and size your shop or dataset needs, with its dimensions and a link.</p>
+<p class="price-from">From $0.001 per image</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/image-downloader-converter">Try it on Apify<span class="visually-hidden">: Image Downloader &amp; Converter</span></a>
+<a class="button" href="docs.html">Read the docs</a>
+<a class="button" href="examples.html">See examples</a>
+<a class="button" href="pricing.html">Pricing</a>
+</div>
+</section>
+<section aria-labelledby="example">
+<h2 id="example">From a sheet of products to images ready to upload</h2>
+<p>One row per product, with its SKU and the links to its photos. This input runs as it is, on a sample sheet of this site:</p>
+<pre class="sample" tabindex="0"><code>{
+  "csvUrl": "https://inkset-labs.github.io/samples/products.csv",
+  "fileNameTemplate": "{sku}-{n}",
+  "keepFields": ["sku", "name"],
+  "convertTo": "webp",
+  "maxWidth": 400
+}</code></pre>
+<p>Two of the four rows of the result, with the main fields: a photo converted to WebP, and a broken link that keeps its SKU (hashes and link shortened):</p>
+<pre class="sample soft-wrap" tabindex="0"><code>[
+  {
+    "rowNumber": 1,
+    "rowFields": {"sku": "A-100", "name": "Desk lamp"},
+    "url": "https://inkset-labs.github.io/samples/product-lamp-front.jpg",
+    "status": "ok",
+    "error": null,
+    "fileName": "A-100-1.webp",
+    "width": 400,
+    "height": 373,
+    "format": "webp",
+    "sizeBytes": 2270,
+    "sha256": "8809dc11...",
+    "original": {"width": 600, "height": 560, "format": "jpg", "sizeBytes": 9097, "sha256": "da6f1de7..."},
+    "fileUrl": "https://api.apify.com/v2/key-value-stores/.../records/file-A-100-1.webp"
+  },
+  {
+    "rowNumber": 3,
+    "rowFields": {"sku": "C-300", "name": "Bookshelf"},
+    "url": "https://inkset-labs.github.io/samples/product-missing.jpg",
+    "status": "error",
+    "error": {"code": "not_found", "message": "The file does not exist (HTTP 404)."}
+  }
+]</code></pre>
+<p>This run adds up to $0.003 in events: three images. The broken link adds none. Every field is in the <a href="docs.html#output">output reference</a>.</p>
+<ul><li><a href="https://apify.com/inkset-labs/image-downloader-converter/examples/product-photos-from-google-sheet-by-sku">Run this sheet of products on Apify</a></li><li><a href="https://apify.com/inkset-labs/image-downloader-converter/examples/web-page-images-to-webp">Convert the images of a page to WebP on Apify</a></li><li><a href="https://apify.com/inkset-labs/image-downloader-converter/examples/resize-images-from-urls-to-jpg">Resize four images to JPG on Apify</a></li></ul>
+<p>You need an Apify account, and the run is charged to it.</p>
+</section>
+
+<section aria-labelledby="why">
+<h2 id="why">What it does for you</h2>
+<ul class="grid">
+<li class="card"><h3>Names that match your catalog</h3><p>With <code>fileNameTemplate</code> you build the name from the columns of the row: <code>{sku}-{n}</code> gives <code>A-100-1</code>, <code>A-100-2</code>.</p></li>
+<li class="card"><h3>One format, one maximum size</h3><p>Convert to JPG, PNG or WebP and set a maximum width and height, with the same proportions. It is included in the price. If you ask for nothing, you get the original files.</p></li>
+<li class="card"><h3>Data about each image</h3><p>Width, height, format, size and SHA-256, to check a catalog or describe a dataset without opening the files.</p></li>
+<li class="card"><h3>Broken links you can act on</h3><p>Each failed link is a row with a clear code (not found, no access, too large, not an image) and, with a sheet, with the columns you choose in <code>keepFields</code>, such as the SKU. It adds no image charge.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Where the images come from</h2>
+<ul>
+<li><strong>A CSV or a Google Sheet</strong>, in <code>csvUrl</code>. It needs a header row, and anyone with the link must be able to view the sheet. <code>keepFields</code> copies the columns you choose to each result.</li>
+<li><strong>Links to images</strong>, in <code>urls</code>.</li>
+<li><strong>Web pages</strong>, also in <code>urls</code> or in the sheet. It downloads the images named in the HTML of each page, the first 50 by default, and skips those under 5 KB, such as icons. It opens only the pages you give.</li>
+<li><strong>Limits:</strong> up to 5,000 links per run. The first 100 without an image extension are opened as pages.</li>
+</ul>
+</section>
+
+<section aria-labelledby="which">
+<h2 id="which">This Actor or the file downloader?</h2>
+<p>We have two downloaders. Choose by what you need:</p>
+<ul>
+<li><strong>This one</strong>, if you only want images: it costs less per image, converts them, limits their size and tells you their dimensions.</li>
+<li><a href="../../actors/bulk-file-downloader/index.html">Bulk File &amp; Image Downloader</a>, if your links also lead to PDF, Office, ZIP, audio or other files, or if they are in an Apify dataset. It saves every file as it is, without converting it.</li>
+</ul>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">What it does not do</h2>
+<ul>
+<li>It does not crawl sites or search for product photos: you give the links or the pages.</li>
+<li>It does not find images that JavaScript adds to a page: it does not use a browser.</li>
+<li><strong>It does not convert or resize very large images.</strong> A phone photo of 12 megapixels converts at full size, and a JPG of 48 only at half its width or less. The general limit is 25 megapixels, and it is lower for some formats: about 8 for WebP originals, 13 for AVIF and 12.5 for results in PNG or WebP. Above it you get a free error row that says how to get the image unchanged.</li>
+<li>Animated, SVG, ICO and HEIC images are saved unchanged, with a note.</li>
+<li>It does not enlarge images, crop them, remove backgrounds or add watermarks.</li>
+<li>Google Drive and Dropbox share links do not work, for the images or for the CSV. Use links that open the image itself. A shared Google Sheet does work.</li>
+<li>No social networks, logins, cookies, paywalls or proxies.</li>
+</ul>
+<p>It respects <code>robots.txt</code> by default. You are responsible for having the right to use the images: a public page does not make its images free to use.</p>
+</section>
+
+<section aria-labelledby="price-teaser">
+<h2 id="price-teaser">Pay per image saved, not per attempt</h2>
+<p>$0.001 per image, with its first 2 MB and the conversion included, and $0.0007 for each started block of 5 MB beyond them, by the larger of the downloaded and the saved image. The ZIP is optional: $0.001 for each started block of 10 MB. From 5 images, the first 10 MB of the ZIP are included. Items that end in an error add no events of this Actor. Apify also charges its standard run-start event (<code>apify-actor-start</code>), $0.00005 per started GB of memory: $0.00005 per run with the default memory of this Actor.</p>
+<p>For example, 1,000 images of up to 2 MB cost $1.00. <a href="pricing.html">Full pricing</a>.</p>
+</section>
+
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Tools for AI agents: hard documents and public data from Latin America and Iberia, ready for LLMs. No trackers, no cookies.</p>
+<nav aria-label="Legal and contact">
+<ul class="footer-links">
+<li><a href="../../privacy.html">Privacy</a></li>
+<li><a href="../../terms.html">Terms</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contact</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

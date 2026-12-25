@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licitações públicas da Espanha e do Brasil em JSON para LLMs (PLACSP, PNCP) · Inkset Labs</title>
+<meta name="description" content="Actor da Apify para agentes de IA e equipes de licitação: busca nos dados abertos oficiais da Espanha (PLACSP) e do Brasil (PNCP), normalizados em um esquema JSON com datas ISO, valores com moeda e atribuição da fonte. Pague por licitação.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Licitações públicas da Espanha e do Brasil em JSON para LLMs (PLACSP, PNCP) · Inkset Labs">
+<meta property="og:description" content="Actor da Apify para agentes de IA e equipes de licitação: busca nos dados abertos oficiais da Espanha (PLACSP) e do Brasil (PNCP), normalizados em um esquema JSON com datas ISO, valores com moeda e atribuição da fonte. Pague por licitação.">
+<meta property="og:url" content="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../pt/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../pt/index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Visão geral</a></li>
+<li><a href="docs.html">Documentação</a></li>
+<li><a href="pricing.html">Preços</a></li>
+<li><a href="examples.html">Exemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/public-tenders-es-pt/index.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><a href="../../../es/actors/public-tenders-es-pt/index.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><span aria-current="true" title="Português">PT</span></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="hero-title">
+<h1 id="hero-title">Licitações públicas Espanha e Brasil</h1>
+<p class="lead">Uma chamada busca nos dados abertos oficiais da Espanha e do Brasil e devolve cada licitação no mesmo formato JSON: órgão, objeto, CPV, valores com moeda, datas ISO, situação, prazo e links dos editais. O modo monitor entrega só o que é novo desde a última execução.</p>
+<p class="price-from">A partir de US$ 0,002 por licitação</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/public-tenders-es-pt">Testar na Apify<span class="visually-hidden">: Licitações públicas Espanha e Brasil</span></a>
+<a class="button" href="docs.html">Ler a documentação</a>
+<a class="button" href="examples.html">Ver exemplos</a>
+<a class="button" href="pricing.html">Preços</a>
+</div>
+</section>
+<section aria-labelledby="why">
+<h2 id="why">O que ele faz por você</h2>
+<ul class="grid">
+<li class="card"><h3>O mesmo formato para dois países</h3><p>Órgão, objeto, valores com a moeda, datas ISO, situação, prazo e links chegam nos mesmos campos para a Espanha e o Brasil, com os códigos originais da fonte ao lado dos normalizados.</p></li>
+<li class="card"><h3>Palavras-chave em português e espanhol</h3><p>São buscadas no título, na descrição e no órgão, sem diferenciar acentos nem maiúsculas: <code>manutencao</code> encontra <code>manutenção</code>.</p></li>
+<li class="card"><h3>Filtros para buscas reais</h3><p>Valor, região, situação e datas nos dois países. Na Espanha também por código CPV, a classificação europeia de contratos; o Brasil não o publica.</p></li>
+<li class="card"><h3>Só o que é novo, se você pedir</h3><p>Com o modo monitor e um agendamento da Apify, cada execução entrega só as licitações que as anteriores não entregaram. O estado fica na sua própria conta da Apify.</p></li>
+<li class="card"><h3>Editais do Brasil em Markdown</h3><p>Com <code>includeDocuments</code> ele também converte os documentos de cada licitação. Por padrão não baixa os pliegos espanhóis, porque os hosts deles proíbem isso no robots.txt: você recebe os links.</p></li>
+<li class="card"><h3>Dados abertos oficiais, com a licença</h3><p>Cada licitação traz a fonte, a licença e o texto de atribuição. Se você republicar os dados, mantenha-os.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">De onde vêm os dados</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="De onde vêm os dados">
+<table>
+<thead><tr><th scope="col">País</th><th scope="col">Fonte</th><th scope="col">Quão atualizada está</th></tr></thead>
+<tbody>
+<tr><th scope="row">Espanha</th><td>PLACSP, dados abertos do Ministerio de Hacienda</td><td>O feed oficial é refeito cerca de uma vez por dia e às vezes para por vários dias. Nós o verificamos a cada 4 horas, e cada execução diz até quando ele está atualizado</td></tr>
+<tr><th scope="row">Brasil</th><td>PNCP, API pública de consulta</td><td>O que está no portal no momento da execução</td></tr>
+</tbody>
+</table>
+</div>
+<p>A Inkset Labs não tem vínculo com nenhum dos dois governos, e nenhum deles endossa este Actor.</p>
+</section>
+
+<section aria-labelledby="example">
+<h2 id="example">Exemplo</h2>
+<p>Licitações de limpeza abertas nos dois países, a partir de 50.000 euros ou reais:</p>
+<pre tabindex="0"><code>{
+  "countries": ["ES", "BR"],
+  "keywords": ["limpieza", "limpeza"],
+  "statuses": ["open"],
+  "minAmount": 50000,
+  "maxItems": 50
+}</code></pre>
+<p>Assim chega uma licitação: parte de uma real do Brasil, de outra busca.</p>
+<pre tabindex="0"><code>{
+  "source": "pncp",
+  "country": "BR",
+  "status": "ok",
+  "title": "contratação a contratação de emissora de rádio FM, com disponibilização simultânea…",
+  "tenderStatus": "open",
+  "procedureType": "open",
+  "procedureTypeRaw": "Pregão - Eletrônico",
+  "buyer": { "name": "MUNICIPIO DE DIAMANTE DO SUL", "region": "PR" },
+  "estimatedValue": { "amount": 129526.8, "currency": "BRL", "taxIncluded": null },
+  "dates": { "published": "2026-12-15T00:00:02-03:00", "submissionDeadline": "2026-12-28T08:00:01-03:00" },
+  "attribution": { "text": "Fonte: Portal Nacional de Contratações Públicas (PNCP)" }
+}
+</code></pre>
+<p>Todos os campos estão na <a href="docs.html#output">referência de saída</a>.</p>
+<ul><li><a href="https://apify.com/inkset-labs/public-tenders-es-pt/examples/licitacoes-ti-brasil">Buscar na Apify licitações abertas no Brasil que citam software ou informática</a></li><li><a href="https://apify.com/inkset-labs/public-tenders-es-pt/examples/licitaciones-limpieza-espana">Buscar na Apify licitações de limpeza abertas na Espanha</a></li><li><a href="https://apify.com/inkset-labs/public-tenders-es-pt/examples/obras-madrid-licitaciones">Buscar na Apify licitações de obras abertas em Madri</a></li></ul>
+<p>É preciso ter uma conta na Apify, e a execução é cobrada nela.</p>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">Limites</h2>
+<ul>
+<li>Só Espanha e Brasil. Sem <code>dateFrom</code>, a busca cobre o que foi publicado nos últimos 7 dias.</li>
+<li>Na Espanha é possível buscar as licitações abertas atualizadas nos últimos 90 dias, ou nos últimos 30 com qualquer outra situação.</li>
+<li>No Brasil, <code>open</code> traz também as licitações já publicadas que recebem propostas mais adiante. Elas chegam como <code>announced</code>, com a data de abertura e o prazo.</li>
+<li>A API do Brasil só pode ser lida devagar: cerca de 20 páginas por minuto, com 50 licitações cada uma. Uma busca lê no máximo 60 páginas. Isso é mais ou menos um dia útil tranquilo de todo o Brasil, ou uma semana de quase qualquer estado; para São Paulo, busque poucos dias por vez.</li>
+<li>Um monitor de todo o Brasil precisa de 2 execuções por dia para não se atrasar. Para um estado, 1 basta.</li>
+<li>Em alguns dias a API do Brasil responde muito devagar ou não responde. Uma busca pode levar vários minutos, ou terminar com um aviso antes de ler tudo.</li>
+<li>Uma busca pode não encontrar nada: depende do que os órgãos publicam.</li>
+<li>Os valores não são convertidos entre euros e reais. Se você filtrar por valor, as licitações sem valor publicado ficam de fora.</li>
+<li>Não há OCR: as páginas digitalizadas de um edital não dão texto.</li>
+</ul>
+</section>
+
+<section aria-labelledby="price-teaser">
+<h2 id="price-teaser">Você paga por licitação entregue</h2>
+<p>US$ 0,002 por licitação: 1.000 licitações custam US$ 2,00. Uma busca que não encontra nada não soma o evento <code>tender</code>, e a conversão de documentos é cobrada à parte. Os itens que terminam em erro não somam eventos deste Actor. A Apify cobra também o evento padrão de início (<code>apify-actor-start</code>), US$ 0,00005 por GB de memória iniciado: US$ 0,00005 por execução com a memória padrão deste Actor. <a href="pricing.html">Todos os preços</a>.</p>
+</section>
+
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Ferramentas para agentes de IA: documentos difíceis e dados públicos da América Latina e da Península Ibérica, prontos para LLM. Sem rastreadores nem cookies.</p>
+<nav aria-label="Jurídico e contato">
+<ul class="footer-links">
+<li><a href="../../../pt/privacy.html">Privacidade</a></li>
+<li><a href="../../../pt/terms.html">Termos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contato</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

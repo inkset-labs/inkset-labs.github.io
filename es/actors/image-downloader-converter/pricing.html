@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios · Descarga y conversión de imágenes · Inkset Labs</title>
+<meta name="description" content="Precios por evento de Descarga y conversión de imágenes, un Actor de Apify de Inkset Labs, con el precio de cada evento. Descarga imágenes desde URLs, páginas web, un CSV o una hoja de Google, con el SKU como nombre. Si quieres, las convierte a JPG, PNG o WebP y limita su ancho y alto.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/pricing.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/pricing.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/pricing.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/pricing.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/image-downloader-converter/pricing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Precios · Descarga y conversión de imágenes · Inkset Labs">
+<meta property="og:description" content="Precios por evento de Descarga y conversión de imágenes, un Actor de Apify de Inkset Labs, con el precio de cada evento. Descarga imágenes desde URLs, páginas web, un CSV o una hoja de Google, con el SKU como nombre. Si quieres, las convierte a JPG, PNG o WebP y limita su ancho y alto.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/actors/image-downloader-converter/pricing.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../es/index.html">Inicio</a></li>
+<li><a href="index.html">Resumen</a></li>
+<li><a href="docs.html">Documentación</a></li>
+<li><a href="pricing.html" aria-current="page">Precios</a></li>
+<li><a href="examples.html">Ejemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/image-downloader-converter/pricing.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../../pt/actors/image-downloader-converter/pricing.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Precios: Descarga y conversión de imágenes</h1>
+<p class="lead">Pago por evento en Apify: en una ejecución normal pagas por los eventos de abajo, no por tiempo de cómputo. Si un Actor tiene servidor en tiempo real (Standby) y lo usas, Apify también te cobra el uso de plataforma, incluido el tiempo ocioso.</p>
+<p class="price-from">Desde US$0,001 por imagen</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Precios por evento (USD)"><table><caption>Precios por evento (USD)</caption><thead><tr><th scope="col">Evento</th><th scope="col">Cuándo se cobra</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Por 1.000</th></tr></thead><tbody><tr><th scope="row" class="event"><code>image</code></th><td>Cada imagen descargada y guardada, con la conversión incluida. Incluye sus primeros 2 MB.</td><td class="num">US$0,001</td><td class="num">US$1,00</td></tr><tr><th scope="row" class="event"><code>extra-<wbr>5mb</code></th><td>Cada bloque iniciado de 5 MB de una imagen sobre sus primeros 2 MB, según lo que pese más: lo descargado o lo guardado.</td><td class="num">US$0,0007</td><td class="num">US$0,70</td></tr><tr><th scope="row" class="event"><code>zip-<wbr>10mb</code></th><td>Solo si pides el ZIP: cada bloque iniciado de 10 MB. Desde 5 imágenes, los primeros 10 MB del ZIP están incluidos.</td><td class="num">US$0,001</td><td class="num">US$1,00</td></tr></tbody></table></div>
+<div class="cta"><a class="button primary" href="https://apify.com/inkset-labs/image-downloader-converter">Probar en Apify<span class="visually-hidden">: Descarga y conversión de imágenes</span></a></div>
+<p class="muted">Los precios se leen del mismo <code>pay_per_event.json</code> con que se publica el Actor. La página de Apify Store siempre muestra el precio que pagas.</p>
+<h2 id="rules">Cómo se cobra</h2>
+<ul>
+<li>El evento <code>image</code> se cobra una vez por cada imagen entregada con <code>status: "ok"</code>. Incluye la conversión y los primeros 2 MB (1 MB = 1.048.576 bytes).</li>
+<li><code>extra-5mb</code> se cobra por cada bloque iniciado de 5 MB sobre esos 2 MB, según lo que pese más: lo descargado o lo guardado. Una imagen de 10 MB suma dos.</li>
+<li><code>zip-10mb</code> solo se cobra si pides el ZIP: una vez por cada bloque iniciado de 10 MB. Desde 5 imágenes, los primeros 10 MB del ZIP están incluidos. Con 1 a 4 imágenes también se cobran.</li>
+<li>Las imágenes con contenido repetido se cobran como las demás, porque hay que descargarlas para compararlas. Una URL repetida en la lista se descarga y se cobra una vez.</li>
+<li>Los enlaces que fallan y las páginas que se abren para buscar imágenes no suman eventos de este Actor.</li>
+<li>Apify cobra su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado (US$0,00005 por ejecución con la memoria por defecto), aunque fallen todos los enlaces.</li>
+<li>Apify permite fijar un costo máximo por corrida; al llegar a él, el Actor se detiene de forma ordenada.</li>
+</ul>
+<h2 id="responsibility">Tu responsabilidad</h2>
+<p>Descarga solo imágenes tuyas, públicas y reutilizables, o que tengas permiso de usar. <strong>Es tu responsabilidad tener derecho a descargarlas y usarlas.</strong></p>
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

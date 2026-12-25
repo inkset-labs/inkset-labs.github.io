@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Inkset Labs</title>
+<meta name="description" content="How the Inkset Labs website and Apify Actors handle data: no cookies or tracking on this site, runs and billing on Apify, and no copies of your documents kept by Inkset Labs.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/privacy.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/privacy.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/privacy.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Privacy · Inkset Labs">
+<meta property="og:description" content="How the Inkset Labs website and Apify Actors handle data: no cookies or tracking on this site, runs and billing on Apify, and no copies of your documents kept by Inkset Labs.">
+<meta property="og:url" content="https://inkset-labs.github.io/privacy.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="index.html">Inkset Labs</a>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="index.html#guides">Guides</a></li>
+</ul>
+</nav>
+<nav aria-label="Language">
+<ul class="langs">
+<li><span aria-current="true" title="English">EN</span></li>
+<li><a href="es/privacy.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><a href="pt/privacy.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Privacy</h1>
+<p class="lead">In short: this website sets no cookies and tracks nothing, and Inkset Labs keeps no copy of the documents or data you process with its Actors.</p>
+<p class="muted">Last updated: 23 December 2026.</p>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#website">This website</a></li>
+<li><a href="#apify">Runs and billing happen on Apify</a></li>
+<li><a href="#processing">What the Actors process</a></li>
+<li><a href="#storage">What is kept, and where</a></li>
+<li><a href="#your-documents">Your documents</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+<h2 id="website">This website</h2>
+<ul>
+<li>Static pages only: no cookies, no analytics, no trackers, no ads, no scripts and no third-party fonts or embeds.</li>
+<li>Pages ask your browser not to tell other sites which page you came from (<code>no-referrer</code>).</li>
+<li>The site is hosted on GitHub Pages. GitHub may log technical data, such as IP addresses, to run and protect its service (see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>). Inkset Labs does not receive those logs.</li>
+</ul>
+
+<h2 id="apify">Runs and billing happen on Apify</h2>
+<p>The Actors run on the Apify platform, in your own Apify account. Apify handles your account, the runs, their storage and the billing under the <a href="https://docs.apify.com/legal/privacy-policy">Apify Privacy Policy</a> and the <a href="https://docs.apify.com/legal/general-terms-and-conditions">Apify General Terms and Conditions</a>. Inkset Labs never sees your payment details.</p>
+
+<h2 id="processing">What the Actors process</h2>
+<ul>
+<li><a href="actors/document-to-markdown/index.html">PDF to Markdown &amp; Document Parser</a>: only the documents you give it, that is, the URLs it downloads, files in your run's key-value store, or files you send to its HTTP endpoint. Parsing and OCR run inside the Actor run: no third-party AI or OCR service receives your documents.</li>
+<li><a href="actors/bulk-file-downloader/index.html">Bulk File &amp; Image Downloader</a>: only the URLs you give it and, if you turn on <code>imagesFromPages</code>, the images that those pages name. The Actor asks each site for the file, so the site sees the request as it would see any download. It uses no logins or cookies, and your list goes to no one other than those sites and Apify.</li>
+<li><a href="actors/image-downloader-converter/index.html">Image Downloader &amp; Converter</a>: only the image links, pages or CSV you give it, and the images that those pages name. Each site sees the request as it would see any download. Images are read and converted inside the Actor run, and your list goes to no one other than those sites and Apify.</li>
+<li><a href="actors/company-registry-lookup/index.html">Company Verification</a>: the company ids and names you ask for, sent only to the official registry that answers them (Companies House, datos.gov.co or GLEIF; Argentina is looked up in its open data file). If you add your own Companies House key, it goes only to Companies House. The results have no fields for partners, officers, emails or phones. A company name or address can still include a person's name if the registry publishes it that way; the care-of part of the address (C/O, Attn) is removed when it is clear where it ends.</li>
+<li><a href="actors/public-tenders-es-pt/index.html">Public Tenders Spain &amp; Brazil</a>: public tender data from the official open-data sources of Spain (PLACSP) and Brazil (PNCP) that match your filters and, only with <code>includeDocuments</code>, the tender documents those sources link to. Personal data is minimized: buyers keep only institutional contact channels, and suppliers who are natural persons keep only <code>naturalPerson: true</code>, without name or ID.</li>
+</ul>
+
+<h2 id="storage">What is kept, and where</h2>
+<ul>
+<li>Inkset Labs does not copy your inputs, documents or results to any system of its own. The Actors only download what you ask for and write results to your Apify account.</li>
+<li>Batch runs write one result per document, file, company or tender to the run's dataset. Files you upload stay in your key-value store. The HTTP endpoint (standby mode) returns the result in the response and does not save it to a dataset.</li>
+<li><a href="actors/bulk-file-downloader/index.html">Bulk File &amp; Image Downloader</a> saves the downloaded files, the ZIP if you ask for it and a list of links ready for the document Actor in your run's key-value store. The link in <code>fileUrl</code> opens without a password: anyone who has it can download the file until you or Apify delete it.</li>
+<li><a href="actors/image-downloader-converter/index.html">Image Downloader &amp; Converter</a> saves the images and, if you ask for it, the ZIP in your run's key-value store. Its <code>fileUrl</code> links also open without a password. Converted images lose their metadata, such as the location; images saved unchanged keep it.</li>
+<li>The monitor mode of the tenders Actor saves only tender IDs and dates, how far the Spanish index and the Brazilian API were read and a fingerprint of your filters in your key-value store, to skip what it already delivered or read.</li>
+<li>The run log, in your account, can show the URL or file name of a document or download that failed or that reached your maximum charge per run. The Actors do not write document content to the log.</li>
+<li>You control this storage: delete it whenever you want in Apify Console. Otherwise Apify deletes unnamed storage when your plan's <a href="https://docs.apify.com/platform/storage">data retention period</a> ends.</li>
+</ul>
+
+<h2 id="your-documents">Your documents</h2>
+<p>Only download and process files you have the right to use. You are responsible for the personal data in them (for example, under the GDPR or the LGPD).</p>
+
+<h2 id="contact">Contact</h2>
+<p>Questions or requests about privacy: <a href="mailto:inkset-labs@proton.me">inkset-labs@proton.me</a>. See also the <a href="terms.html">terms of use</a>.</p>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Tools for AI agents: hard documents and public data from Latin America and Iberia, ready for LLMs. No trackers, no cookies.</p>
+<nav aria-label="Legal and contact">
+<ul class="footer-links">
+<li><a href="privacy.html" aria-current="page">Privacy</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contact</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

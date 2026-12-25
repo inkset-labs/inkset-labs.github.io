@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "company-registry/1.0",
+  "status": "ok",
+  "error": null,
+  "query": "CO:899999068-1",
+  "country": "CO",
+  "idType": "NIT",
+  "id": "899999068",
+  "idFormatted": "899.999.068-1",
+  "checkDigitValid": true,
+  "legalName": "ECOPETROL S A",
+  "tradeName": null,
+  "legalForm": { "code": "04", "label": "SOCIEDAD ANONIMA" },
+  "registryStatus": { "normalized": "active", "raw": "ACTIVA", "since": null },
+  "isNaturalPerson": false,
+  "jurisdiction": "CO",
+  "localId": { "authority": "Cámara de Comercio: BOGOTA", "number": "1291197" },
+  "address": null,
+  "activities": [
+    { "scheme": "CIIU-4", "code": "0610", "description": null, "primary": true },
+    { "scheme": "CIIU-4", "code": "0620", "description": null, "primary": false }
+  ],
+  "dates": { "incorporated": "2003-07-18", "lastRenewal": "2026-03-30", "dissolved": null },
+  "lei": null,
+  "source": "RUES (Confecámaras) vía datos.gov.co",
+  "sourceUrl": "https://www.datos.gov.co/d/c82u-588k",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Fuente: Confecámaras – RUES, vía datos.gov.co (CC BY-SA 4.0). Datos normalizados por Inkset Labs",
+  "sourceSnapshotDate": "2026-12-11",
+  "retrievedAt": "2026-12-22T20:14:25Z",
+  "warnings": []
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extraer texto de un PDF escaneado en español con OCR</title>
+<meta name="description" content="Convierte un PDF escaneado en texto y Markdown con OCR en español. Resultado real de una factura, con sus errores, precio por página y límites.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/guides/scanned-pdf-to-text.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/scanned-pdf-to-text.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/scanned-pdf-to-text.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/scanned-pdf-to-text.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/guides/scanned-pdf-to-text.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Extraer texto de un PDF escaneado en español con OCR">
+<meta property="og:description" content="Convierte un PDF escaneado en texto y Markdown con OCR en español. Resultado real de una factura, con sus errores, precio por página y límites.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/guides/scanned-pdf-to-text.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../es/index.html">Inicio</a></li>
+<li><a href="../../es/index.html#guides">Guías</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../guides/scanned-pdf-to-text.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../pt/guides/scanned-pdf-to-text.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="Ruta de navegación"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/index.html"><span itemprop="name">Inicio</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/actors/document-to-markdown/index.html"><span itemprop="name">PDF a Markdown y texto para IA</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/guides/scanned-pdf-to-text.html" aria-current="page"><span itemprop="name">Extraer texto de un PDF escaneado en español</span></a><meta itemprop="position" content="3"></li></ol></nav>
+<h1>Extraer texto de un PDF escaneado en español</h1>
+<p class="lead">Un PDF escaneado es una foto de la página: no puedes buscar ni copiar su texto. Este Actor de Apify lo lee con OCR en español, con tildes y ñ, y devuelve texto y Markdown que puedes usar en una hoja de cálculo, un buscador o un modelo de IA.</p>
+<p class="price-from">US$0,007 por un escaneo de una página, US$0,083 por uno de 20</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/document-to-markdown">Probar en Apify<span class="visually-hidden">: PDF a Markdown y texto para IA</span></a>
+<a class="button" href="../../es/actors/document-to-markdown/docs.html">Leer la documentación</a>
+<a class="button" href="../../es/actors/document-to-markdown/examples.html">API, n8n y Make</a>
+</div>
+<h2 id="need-ocr">¿Tu PDF necesita OCR?</h2>
+<p>Ábrelo e intenta seleccionar una palabra. Si no puedes, es un escaneo y necesita OCR. Si puedes, el texto ya está en el archivo.</p>
+<p>No tienes que separarlos antes: con <code>ocr: "auto"</code>, que viene por defecto, el Actor lo decide página por página. En un contrato digital con un anexo escaneado, solo el anexo pasa por OCR y solo el anexo paga OCR.</p>
+
+<h2 id="example">Ejemplo real: una factura escaneada</h2>
+<p>El documento es <a href="../../samples/factura-escaneada-es.pdf">factura-escaneada-es.pdf</a>, una página inclinada y con ruido, como sale de un escáner de oficina. Los datos son ficticios.</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [{"url": "https://inkset-labs.github.io/samples/factura-escaneada-es.pdf"}],
+  "outputProfile": "full"
+}</code></pre>
+<h3>Resultado: campo <code>markdown</code></h3>
+<pre class="sample soft-wrap" tabindex="0"><code>Factura F-1866
+
+Factura emitida el 23/09/2023 por Talleres de Ejemplo S.L., RUT 66.666.666-6, a
+Comercial Ejemplo Ficticio S.A., con vencimiento el 19 de julio de 2026. Monto neto $ 2.571.365 e IVA $ 288.516.
+
+La sucursal argentina de Cafetal Ficticio EIRL informa CUIT 23-00000000-0 y un saldo de $ 56.521,34; el CUIT 23-00000000-1 informado antes fue rechazado.
+En Madrid se facturan 4.146,75 € con fecha 2026-09-05.
+
+Producto Cantidad Precio unitario Subtotal
+Cable HDMI dos metros 9 $51.125 $ 460.125
+Resma papel carta 10 $ 48.269 $ 482.690
+Tóner negro 8 $ 53.752 $ 430.016
+Lámpara de escritorio 2 $ 71,899 $ 143.798
+Total $ 1.516.629
+
+Representante en España: DNI 00000000T, NIE X0000000T. Documentos observados: DNI 00000000A y RUT 55.555.555-4. Además, los documentos tributarios se enviarán por correo electrónico.</code></pre>
+<h3>Datos de la lectura (algunos campos)</h3>
+<pre class="sample" tabindex="0"><code>{
+  "status": "ok",
+  "language": "es",
+  "pageCount": 1,
+  "ocrPageCount": 1,
+  "tables": [],
+  "warnings": [],
+  "pages": [{"number": 1, "ocr": true, "ocrConfidence": 0.9491, "charCount": 822}]
+}</code></pre>
+<p><code>ocrConfidence</code> va de 0 a 1 y dice qué tan segura fue la lectura de cada página. Por debajo de 0,6 el ítem trae un aviso en <code>warnings</code>, útil para mandar esas páginas a revisión.</p>
+<ul><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/scanned-invoice-ocr-spanish">Ejecutar esta misma factura escaneada en Apify</a></li><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/ocr-portugues-nota-fiscal">Ejecutar en Apify la nota fiscal escaneada en portugués</a></li></ul>
+<p>Necesitas una cuenta de Apify, y la ejecución se cobra en ella.</p>
+
+<h2 id="errors">Qué leyó bien y en qué se equivocó</h2>
+<p>Como la factura es nuestra, comparamos el resultado con el texto original. Tildes, ñ, nombres, identificadores y fechas salieron bien. Hubo dos diferencias:</p>
+<ul>
+<li>en un precio leyó coma en vez de punto: <code>$ 71,899</code>. El campo <code>entities</code> da igual 71899, porque tres cifras después de la coma se leen como miles;</li>
+<li>en otro perdió el espacio después del signo <code>$</code>.</li>
+</ul>
+<p>Además, la tabla de productos salió como líneas de texto y no como tabla (<code>tables</code> está vacío). Es lo habitual en escaneos: <strong>si necesitas las filas y columnas exactas de una tabla escaneada, este Actor no te las garantiza.</strong></p>
+
+<h2 id="options">Opciones que conviene conocer</h2>
+<ul>
+<li><code>outputProfile: "full"</code> agrega el texto página por página (<code>pages</code>), con la confianza de cada una. Cuesta lo mismo que los otros perfiles.</li>
+<li><code>languages</code> viene como <code>spa+por+eng</code>. Si todo está en español, puedes dejar <code>spa</code>.</li>
+<li><code>pageRange: "1-5,8"</code> procesa solo esas páginas, y pagas solo esas.</li>
+<li><code>ocr: "always"</code> sirve para PDF que traen una capa de texto mala, de un OCR anterior.</li>
+</ul>
+
+<h2 id="cost">Cuánto cuesta</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Cuánto cuesta">
+<table>
+<thead><tr><th scope="col">Caso</th><th scope="col" class="num">Costo</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 escaneo de una página</th><td class="num">US$0,007</td></tr>
+<tr><th scope="row">1 escaneo de 20 páginas</th><td class="num">US$0,083</td></tr>
+<tr><th scope="row">1.000 facturas escaneadas de una página</th><td class="num">US$7,00</td></tr>
+<tr><th scope="row">1 página de diario de unas 3.000 palabras</th><td class="num">US$0,037</td></tr>
+</tbody>
+</table>
+</div>
+<p>Cada página con OCR incluye 500 palabras; las más densas suman US$0,003 por cada bloque de 250. Los ítems que terminan en error no suman eventos de este Actor. Apify cobra además su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado: US$0,0001 por ejecución con la memoria por defecto de este Actor. <a href="../../es/actors/document-to-markdown/pricing.html">Todos los precios</a>.</p>
+
+<h2 id="limits">Límites</h2>
+<ul>
+<li>No lee escritura a mano, firmas ni timbres de forma confiable.</li>
+<li>Escaneos borrosos, oscuros o a varias columnas pueden salir con errores o con el orden de lectura mezclado.</li>
+<li>Devuelve texto y datos, no un PDF con texto buscable.</li>
+<li>El archivo debe estar en una URL pública. Si lo tienes en tu equipo, envíalo en base64 al <a href="../../es/actors/document-to-markdown/docs.html#standby">endpoint <code>POST /convert</code></a>.</li>
+<li>Hasta 200 páginas y 120 segundos por documento, por defecto; ambos se pueden subir.</li>
+</ul>
+<p>El OCR corre dentro del propio Actor (Tesseract): el documento no se envía a otra API de OCR ni de IA. Si tienes pocos archivos y manejas la terminal, OCRmyPDF hace OCR gratis en tu equipo; el Actor conviene cuando son muchos, llegan de forma automática o los lee otro programa.</p>
+
+<h2 id="try">Pruébalo</h2>
+<p>Abre el Actor en Apify, cambia el input a JSON, pega el de esta página e inicia la ejecución: las muestras son públicas, así que obtienes este mismo resultado antes de usar tus archivos. Para automatizarlo hay <a href="../../es/actors/document-to-markdown/examples.html">ejemplos listos para copiar</a> con la API, Python, JavaScript, MCP, n8n y Make.</p>
+<h2 id="related">Guías relacionadas</h2>
+<ul class="guide-list"><li><a href="../../es/guides/invoice-pdf-tax-ids-amounts.html">Extraer RUT, CUIT, montos y fechas de facturas PDF</a>. De una factura escaneada a JSON con dígitos verificadores comprobados, montos como números y fechas ISO.</li><li><a href="../../es/guides/pdf-to-markdown-for-rag.html">Convertir PDF a Markdown para RAG</a>. Chunks con número de página listos para embeddings, o el Markdown completo si prefieres cortarlo tú.</li><li><a href="../../es/guides/download-pdfs-from-url-list.html">Descargar muchos PDF desde una lista de enlaces</a>. De una columna de enlaces a los archivos y un ZIP, con el motivo de cada enlace que falló.</li></ul>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extract CNPJ, RUT, CUIT and amounts from invoice PDFs</title>
+<meta name="description" content="Get CNPJ, CPF, RUT, CUIT and DNI numbers, amounts and dates from Latin American and Spanish PDF invoices as JSON, with check digits verified.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Extract CNPJ, RUT, CUIT and amounts from invoice PDFs">
+<meta property="og:description" content="Get CNPJ, CPF, RUT, CUIT and DNI numbers, amounts and dates from Latin American and Spanish PDF invoices as JSON, with check digits verified.">
+<meta property="og:url" content="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../index.html">Inkset Labs</a>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="../index.html">Home</a></li>
+<li><a href="../index.html#guides">Guides</a></li>
+</ul>
+</nav>
+<nav aria-label="Language">
+<ul class="langs">
+<li><span aria-current="true" title="English">EN</span></li>
+<li><a href="../es/guides/invoice-pdf-tax-ids-amounts.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><a href="../pt/guides/invoice-pdf-tax-ids-amounts.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../index.html"><span itemprop="name">Home</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../actors/document-to-markdown/index.html"><span itemprop="name">PDF to Markdown &amp; Document Parser</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../guides/invoice-pdf-tax-ids-amounts.html" aria-current="page"><span itemprop="name">Extract tax IDs and amounts from Latin American invoices</span></a><meta itemprop="position" content="3"></li></ol></nav>
+<h1>Extract tax IDs and amounts from Latin American invoices</h1>
+<p class="lead">Send an invoice from Brazil, Chile, Argentina or Spain and get JSON with the tax IDs and their check digits verified, the amounts that carry a currency as numbers and the dates in ISO format. It reads digital and scanned PDFs, with no templates and no training.</p>
+<p class="price-from">$0.003 per digital invoice of up to 10 pages, $0.007 per one-page scan</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/document-to-markdown">Try it on Apify<span class="visually-hidden">: PDF to Markdown &amp; Document Parser</span></a>
+<a class="button" href="../actors/document-to-markdown/docs.html">Read the docs</a>
+<a class="button" href="../actors/document-to-markdown/examples.html">API, n8n and Make</a>
+</div>
+<h2 id="example">Real example</h2>
+<p>The input is <a href="../samples/nota-fiscal-pt.pdf">a one-page digital nota fiscal</a> from Brazil, with fictitious data and two tax IDs that are wrong on purpose.</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [{"url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf"}],
+  "outputProfile": "agent"
+}</code></pre>
+<ul><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/nota-fiscal-pdf-to-json">Run the sample nota fiscal on Apify and see its CNPJ and CPF</a></li><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/scanned-invoice-ocr-spanish">Run the scanned Spanish invoice on Apify</a></li><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/leer-facturas-y-boletas">Run a scanned Spanish invoice and a Word receipt on Apify</a></li></ul>
+<p>You need an Apify account, and the run is charged to it.</p>
+<h3>Result: <code>entities</code> field (first four amounts)</h3>
+<pre class="sample" tabindex="0"><code>{
+  "ids": [
+    {"raw": "99.999.999/0001-91", "type": "CNPJ", "normalized": "99999999000191", "valid": true},
+    {"raw": "123.456.789-09", "type": "CPF", "normalized": "12345678909", "valid": true},
+    {"raw": "123.456.789-00", "type": "CPF", "normalized": "12345678900", "valid": false},
+    {"raw": "99.999.999/0001-90", "type": "CNPJ", "normalized": "99999999000190", "valid": false}
+  ],
+  "amounts": [
+    {"raw": "R$ 21.864,49", "value": 21864.49, "currency": "BRL"},
+    {"raw": "R$ 490,64", "value": 490.64, "currency": "BRL"},
+    {"raw": "R$ 242,25", "value": 242.25, "currency": "BRL"},
+    {"raw": "R$ 2.664,75", "value": 2664.75, "currency": "BRL"}
+  ],
+  "dates": [
+    {"raw": "23/12/2023", "iso": "2023-12-23"},
+    {"raw": "11 de fevereiro de 2023", "iso": "2023-02-11"},
+    {"raw": "06-12-2023", "iso": "2023-12-06"}
+  ]
+}</code></pre>
+<p>The two entries with <code>valid: false</code> are the wrong ones. Note the amounts: <code>21.864,49</code> is twenty-one thousand, not twenty-one. A parser that assumes US formats gets this wrong.</p>
+<p>If the invoice is a scan, OCR runs first and a misread number may be missing from the list or come out as not valid. Treat the list as what could be read, not as everything that was there. See <a href="../guides/scanned-pdf-to-text.html">OCR for scanned PDFs in Spanish and Portuguese</a>.</p>
+
+<h2 id="types">What it recognizes</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tax IDs it recognizes">
+<table>
+<thead><tr><th scope="col">Type</th><th scope="col">Country</th><th scope="col">What <code>valid</code> checks</th></tr></thead>
+<tbody>
+<tr><th scope="row">CNPJ and CPF</th><td>Brazil</td><td>Check digits (numeric CNPJ only)</td></tr>
+<tr><th scope="row">RUT</th><td>Chile</td><td>Check digit</td></tr>
+<tr><th scope="row">CUIT</th><td>Argentina</td><td>Check digit</td></tr>
+<tr><th scope="row">DNI and NIE</th><td>Spain</td><td>Control letter</td></tr>
+<tr><th scope="row">RFC</th><td>Mexico</td><td>Format only</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Formats it recognizes and formats it misses</h3>
+<p>What does not match is left out of the list without a warning; it is still in the text.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Formats it recognizes and formats it misses">
+<table class="formats">
+<thead><tr><th scope="col">Data</th><th scope="col">Recognized</th><th scope="col">Not recognized</th></tr></thead>
+<tbody>
+<tr><th scope="row">Amounts</th><td><code>R$ 1.234,56</code>, <code>$ 12.990</code>, <code>4.146,75 €</code>, <code>USD 1,234.56</code>, <code>12.990 pesos</code></td><td><code>1.234,56</code> (no currency)</td></tr>
+<tr><th scope="row">Dates</th><td><code>23/12/2023</code>, <code>23-12-2023</code>, <code>2023-12-23</code>, <code>5 de maio de 2023</code></td><td><code>23/12/23</code>, <code>15 mar 2025</code>, <code>March 15, 2025</code>, <code>12/25/2025</code></td></tr>
+<tr><th scope="row">CNPJ and CPF</th><td><code>99.999.999/0001-91</code>, <code>99999999000191</code>, <code>123.456.789-09</code>, <code>12345678909</code></td><td>—</td></tr>
+<tr><th scope="row">RUT</th><td><code>66.666.666-6</code>, <code>66666666-6</code></td><td><code>666666666</code></td></tr>
+<tr><th scope="row">CUIT</th><td><code>23-00000000-0</code></td><td><code>23000000000</code></td></tr>
+<tr><th scope="row">DNI and NIE</th><td><code>00000000T</code>, <code>00000000-T</code>, <code>X0000000T</code></td><td><code>00.000.000-T</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Amounts:</strong> a bare <code>$</code> can be a Chilean, Argentine, Mexican or Colombian peso, so <code>currency</code> is <code>null</code> in that case instead of a guess. <code>R$</code> gives <code>BRL</code> and <code>US$</code> gives <code>USD</code>.</li>
+<li><strong>Dates:</strong> the day goes first: <code>03/04/2025</code> is 3 April and comes out as <code>2025-04-03</code>.</li>
+<li>Every entry also carries <code>offset</code>, its position in the text (removed from the example to keep it short).</li>
+</ul>
+
+<h2 id="code">Set aside what needs review</h2>
+<p>This Python script marks with <code>REVIEW</code> the tax IDs whose check digit does not match, because of a reading error or of the document itself:</p>
+<pre tabindex="0"><code># pip install "apify-client&gt;=3"
+import os
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("inkset-labs/document-to-markdown").call(
+    run_input={
+        "urls": [
+            {"url": "https://inkset-labs.github.io/samples/factura-escaneada-es.pdf"},
+            {"url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf"},
+        ]
+    }
+)
+if run is None:
+    raise SystemExit("The Actor run could not be read.")
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    if item["status"] != "ok":
+        print(item["url"], item["error"]["code"])
+        continue
+    for tax_id in item["entities"]["ids"]:
+        label = "ok" if tax_id["valid"] else "REVIEW"
+        print(item["fileName"], tax_id["type"], tax_id["normalized"], label)</code></pre>
+
+<h2 id="not">What it does not do</h2>
+<ul>
+<li><strong>It does not label the fields.</strong> It does not say which amount is the total, which one the tax or which number the invoice number: you get the amounts and IDs it recognizes, plus the full text, for your code or a model to decide.</li>
+<li><strong>It does not query any tax registry.</strong> <code>valid: true</code> means that the number is well formed, not that the company exists or is active.</li>
+<li>It does not recognize the alphanumeric CNPJ or the NIF of Spanish companies.</li>
+<li>If you have the XML of the electronic invoice (NF-e, DTE, CFDI), use it: it is the original data and needs no OCR.</li>
+</ul>
+
+<h2 id="cost">What it costs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="What it costs">
+<table>
+<thead><tr><th scope="col">Case</th><th scope="col" class="num">Cost</th></tr></thead>
+<tbody>
+<tr><th scope="row">100 one-page digital invoices</th><td class="num">$0.30</td></tr>
+<tr><th scope="row">100 one-page scanned invoices</th><td class="num">$0.70</td></tr>
+<tr><th scope="row">1,000 one-page scanned invoices</th><td class="num">$7.00</td></tr>
+</tbody>
+</table>
+</div>
+<p>Extracting the data has no separate price: it comes in the three output profiles. Items that end in an error add no events of this Actor. Apify also charges its standard run-start event (<code>apify-actor-start</code>), $0.00005 per started GB of memory: $0.0001 per run with the default memory of this Actor. <a href="../actors/document-to-markdown/pricing.html">Full pricing</a>.</p>
+
+<h2 id="try">Try it</h2>
+<p>Open the Actor on Apify, switch its input to JSON, paste the input of this page and start the run: the samples are public, so you get this same result before using your own files. To automate it, there are <a href="../actors/document-to-markdown/examples.html">ready-to-copy examples</a> for the API, Python, JavaScript, MCP, n8n and Make.</p>
+<h2 id="related">Related guides</h2>
+<ul class="guide-list"><li><a href="../guides/scanned-pdf-to-text.html">OCR for scanned PDFs in Spanish and Portuguese</a>. OCR that keeps ñ, ç and ã, run on a scanned invoice: what it read well, what it got wrong and what it costs.</li><li><a href="../guides/word-excel-to-markdown.html">Convert Word and Excel to Markdown</a>. A Word receipt and an Excel sheet, actually converted, and the list of what gets lost on the way.</li></ul>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Tools for AI agents: hard documents and public data from Latin America and Iberia, ready for LLMs. No trackers, no cookies.</p>
+<nav aria-label="Legal and contact">
+<ul class="footer-links">
+<li><a href="../privacy.html">Privacy</a></li>
+<li><a href="../terms.html">Terms</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contact</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descargar muchos PDF desde una lista de enlaces (Excel, CSV)</title>
+<meta name="description" content="Baja cientos de PDF desde una lista de URLs, con un ZIP y un registro de cuáles fallaron y por qué. Ejemplo real, script para CSV, precio y límites.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/guides/download-pdfs-from-url-list.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/download-pdfs-from-url-list.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/download-pdfs-from-url-list.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/download-pdfs-from-url-list.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/guides/download-pdfs-from-url-list.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Descargar muchos PDF desde una lista de enlaces (Excel, CSV)">
+<meta property="og:description" content="Baja cientos de PDF desde una lista de URLs, con un ZIP y un registro de cuáles fallaron y por qué. Ejemplo real, script para CSV, precio y límites.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/guides/download-pdfs-from-url-list.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../es/index.html">Inicio</a></li>
+<li><a href="../../es/index.html#guides">Guías</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../guides/download-pdfs-from-url-list.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../pt/guides/download-pdfs-from-url-list.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="Ruta de navegación"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/index.html"><span itemprop="name">Inicio</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/actors/bulk-file-downloader/index.html"><span itemprop="name">Descarga de archivos en lote</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/guides/download-pdfs-from-url-list.html" aria-current="page"><span itemprop="name">Descargar muchos PDF desde una lista de enlaces</span></a><meta itemprop="position" content="3"></li></ol></nav>
+<h1>Descargar muchos PDF desde una lista de enlaces</h1>
+<p class="lead">Tienes una hoja de cálculo con enlaces a PDF y no quieres abrirlos uno por uno. Este Actor de Apify los baja todos, los junta en un ZIP si lo pides y te dice cuáles fallaron y por qué, hasta 5.000 enlaces por ejecución.</p>
+<p class="price-from">US$2,00 por 1.000 PDF de hasta 2 MB</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/bulk-file-downloader">Probar en Apify<span class="visually-hidden">: Descarga de archivos en lote</span></a>
+<a class="button" href="../../es/actors/bulk-file-downloader/docs.html">Leer la documentación</a>
+<a class="button" href="../../es/actors/bulk-file-downloader/examples.html">API, n8n y Make</a>
+</div>
+<h2 id="example">Ejemplo real: cuatro enlaces, uno roto</h2>
+<p>Tres son PDF de muestra de este sitio y el cuarto no existe, porque en una lista larga suele haber alguno así.</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [
+    {"url": "https://inkset-labs.github.io/samples/factura-escaneada-es.pdf"},
+    {"url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf"},
+    {"url": "https://inkset-labs.github.io/samples/nota-fiscal-digitalizada-pt.pdf"},
+    {"url": "https://inkset-labs.github.io/samples/no-existe.pdf"}
+  ],
+  "fileTypes": ["pdf"],
+  "createZip": true
+}</code></pre>
+<h3>Resultado: dos de las cuatro filas (hash y enlace acortados)</h3>
+<pre class="sample" tabindex="0"><code>[
+  {
+    "url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf",
+    "status": "ok",
+    "error": null,
+    "fileName": "nota-fiscal-pt.pdf",
+    "fileType": "pdf",
+    "contentType": "application/pdf",
+    "sizeBytes": 2353,
+    "sha256": "c0cd8cc0...",
+    "httpStatus": 200,
+    "attempts": 1,
+    "key": "file-0002-nota-fiscal-pt.pdf",
+    "fileUrl": "https://api.apify.com/v2/key-value-stores/.../records/file-0002-nota-fiscal-pt.pdf",
+    "inZip": true
+  },
+  {
+    "url": "https://inkset-labs.github.io/samples/no-existe.pdf",
+    "status": "error",
+    "error": {"code": "not_found", "message": "The file does not exist (HTTP 404)."},
+    "httpStatus": 404
+  }
+]</code></pre>
+<p>Suma US$0,007 en eventos: tres archivos y el ZIP. El enlace roto no sumó ningún evento.</p>
+<p><a href="https://apify.com/inkset-labs/bulk-file-downloader/examples/download-pdfs-from-url-list">Ejecutar en Apify una lista de dos PDF de muestra</a>. Necesitas una cuenta de Apify, y la ejecución se cobra en ella.</p>
+
+<h2 id="excel">Si tus enlaces están en Excel o Google Sheets</h2>
+<p>No tienes que copiar los enlaces. Guarda la hoja como CSV con una fila de encabezado e indícala en <code>csvUrl</code> en vez de <code>urls</code>. También sirve el enlace de una hoja de Google que cualquiera con el enlace pueda ver, o un dataset de Apify en <code>datasetId</code>.</p>
+<p>Si ejecutas el Actor desde tu código, este script en Python lee una columna llamada <code>url</code> y envía los enlaces:</p>
+<pre tabindex="0"><code># pip install "apify-client&gt;=3"
+import csv
+import os
+
+from apify_client import ApifyClient
+
+# links.csv: exported from Excel or Google Sheets, with a column called "url"
+with open("links.csv", newline="", encoding="utf-8-sig") as file:
+    urls = [{"url": row["url"].strip()} for row in csv.DictReader(file) if row["url"].strip()]
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("inkset-labs/bulk-file-downloader").call(
+    run_input={"urls": urls, "fileTypes": ["pdf"], "createZip": True}
+)
+if run is None:
+    raise SystemExit("The Actor run could not be read.")
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item["url"], item["status"], item.get("fileUrl") or item["error"]["code"])</code></pre>
+<p>Si tu hoja tiene imágenes de productos y no PDF, mira cómo <a href="download-images-from-csv.html">descargarlas y nombrarlas por SKU</a>.</p>
+
+<h2 id="fail">Por qué falla un enlace que en tu navegador funciona</h2>
+<ul>
+<li><code>web_page</code>: el enlace abre una página con un visor o un login, no el archivo. Es el caso más engañoso, porque otros programas guardan esa página con nombre <code>.pdf</code>.</li>
+<li><code>access_denied</code>: tu navegador tiene la sesión iniciada y el Actor no. No usa cookies ni contraseñas.</li>
+<li><code>robots_disallowed</code>: el sitio pide en su <code>robots.txt</code> que no se baje esa dirección.</li>
+<li><code>not_found</code>: el archivo ya no está.</li>
+</ul>
+<p>Los problemas pasajeros, como un servidor saturado o una conexión que se corta, se reintentan hasta dos veces. Si el sitio entero no responde, sus enlaces terminan en <code>robots_unavailable</code> tras un solo reintento. La <a href="../../es/actors/bulk-file-downloader/docs.html#errors">tabla completa de errores</a> está en la documentación.</p>
+
+<h2 id="after">Después de bajarlos</h2>
+<ul>
+<li>Cada archivo tiene su enlace en <code>fileUrl</code>. Se abre sin contraseña, así que quien lo tenga puede bajar el archivo.</li>
+<li>Apify borra los archivos de una ejecución al cumplirse el plazo de tu plan. Si los necesitas por más tiempo, cópialos.</li>
+<li>Si dos enlaces llevan al mismo PDF, se guarda una sola copia y la segunda fila lo indica en <code>duplicateOf</code>. Las dos descargas se cobran.</li>
+<li>Para leer los PDF, la ejecución deja listo el input de <a href="../../es/actors/document-to-markdown/index.html">PDF a Markdown y texto para IA</a> en el registro <code>DOCUMENT_TO_MARKDOWN_INPUT</code>. Ese Actor se cobra aparte.</li>
+</ul>
+
+<h2 id="cost">Cuánto cuesta</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Cuánto cuesta">
+<table>
+<thead><tr><th scope="col">Caso</th><th scope="col" class="num">Costo</th></tr></thead>
+<tbody>
+<tr><th scope="row">100 PDF de 800 KB</th><td class="num">US$0,20</td></tr>
+<tr><th scope="row">Los mismos 100 PDF y un ZIP con todos (79 MB)</th><td class="num">US$0,207</td></tr>
+<tr><th scope="row">1.000 PDF de hasta 2 MB</th><td class="num">US$2,00</td></tr>
+<tr><th scope="row">10 informes de 10 MB</th><td class="num">US$0,034</td></tr>
+</tbody>
+</table>
+</div>
+<p>Desde 5 archivos, los primeros 10 MB del ZIP están incluidos. Los ítems que terminan en error no suman eventos de este Actor. Apify cobra además su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado: US$0,00005 por ejecución con la memoria por defecto de este Actor. <a href="../../es/actors/bulk-file-downloader/pricing.html">Todos los precios</a>.</p>
+
+<h2 id="limits">Límites y alternativas</h2>
+<ul>
+<li>Hacen falta enlaces directos al archivo. No busca los PDF dentro de una página web.</li>
+<li>Hasta 100 MB por archivo y 250 MB por ZIP; lo que no cabe en el ZIP queda guardado aparte.</li>
+<li>Baja solo archivos que tengas derecho a descargar y usar.</li>
+</ul>
+<p>Para una lista corta y una sola vez, <code>wget -i lista.txt</code> hace lo mismo gratis en tu equipo. El Actor conviene cuando la tarea se repite, necesitas un registro de cada archivo o el siguiente paso también corre en la nube.</p>
+
+<h2 id="try">Pruébalo</h2>
+<p>Abre el Actor en Apify, cambia el input a JSON, pega el de esta página e inicia la ejecución: las muestras son públicas, así que obtienes este mismo resultado antes de usar tus archivos. Para automatizarlo hay <a href="../../es/actors/bulk-file-downloader/examples.html">ejemplos listos para copiar</a> con la API, Python, JavaScript, MCP, n8n y Make.</p>
+<h2 id="related">Guías relacionadas</h2>
+<ul class="guide-list"><li><a href="../../es/guides/download-images-from-csv.html">Descargar imágenes desde un CSV y nombrarlas por SKU</a>. De una hoja con enlaces a imágenes con el nombre del SKU, con el producto de cada enlace que falló.</li><li><a href="../../es/guides/scanned-pdf-to-text.html">Extraer texto de un PDF escaneado en español</a>. OCR en español con tildes y ñ, sobre una factura escaneada: qué leyó bien, en qué se equivocó y cuánto cuesta.</li><li><a href="../../es/guides/pdf-to-markdown-for-rag.html">Convertir PDF a Markdown para RAG</a>. Chunks con número de página listos para embeddings, o el Markdown completo si prefieres cortarlo tú.</li></ul>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

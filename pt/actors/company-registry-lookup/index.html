@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registros de empresas: Reino Unido, Colômbia, Argentina e LEI em JSON · Inkset Labs</title>
+<meta name="description" content="Actor da Apify para agentes de IA e automações: verifique empresas em registros oficiais (Companies House, RUES, Registro Nacional de Sociedades, GLEIF) com dígito verificador validado e um único esquema JSON. Pague por empresa.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/company-registry-lookup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Registros de empresas: Reino Unido, Colômbia, Argentina e LEI em JSON · Inkset Labs">
+<meta property="og:description" content="Actor da Apify para agentes de IA e automações: verifique empresas em registros oficiais (Companies House, RUES, Registro Nacional de Sociedades, GLEIF) com dígito verificador validado e um único esquema JSON. Pague por empresa.">
+<meta property="og:url" content="https://inkset-labs.github.io/pt/actors/company-registry-lookup/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../pt/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../pt/index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Visão geral</a></li>
+<li><a href="docs.html">Documentação</a></li>
+<li><a href="pricing.html">Preços</a></li>
+<li><a href="examples.html">Exemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/company-registry-lookup/index.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><a href="../../../es/actors/company-registry-lookup/index.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><span aria-current="true" title="Português">PT</span></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="hero-title">
+<h1 id="hero-title">Consulta a registros de empresas</h1>
+<p class="lead">Envie números da Companies House, NIT, CUIT ou LEI, misturados em uma lista, e receba a ficha oficial de cada empresa no mesmo formato JSON: razão social, situação quando o registro a publica, tipo societário, atividades, datas e atribuição. Erros de digitação são detectados pelo dígito verificador antes de consultar o registro.</p>
+<p class="price-from">A partir de US$ 0,003 por empresa</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/company-registry-lookup">Testar na Apify<span class="visually-hidden">: Consulta a registros de empresas</span></a>
+<a class="button" href="docs.html">Ler a documentação</a>
+<a class="button" href="examples.html">Ver exemplos</a>
+<a class="button" href="pricing.html">Preços</a>
+</div>
+</section>
+<section aria-labelledby="why">
+<h2 id="why">O que ele faz por você</h2>
+<ul class="grid">
+<li class="card"><h3>O mesmo formato para todos os registros</h3><p>Razão social, tipo societário, situação, atividades e datas chegam nos mesmos campos para cada país, com o texto original da fonte ao lado da situação normalizada.</p></li>
+<li class="card"><h3>Detecta antes os erros de digitação</h3><p>Os dígitos verificadores de NIT, CUIT e LEI são conferidos antes de consultar o registro. Os números de empresa do Reino Unido não têm dígito verificador.</p></li>
+<li class="card"><h3>Mistura países em uma lista</h3><p>Escreva o registro antes do identificador (<code>GB:</code>, <code>CO:</code>, <code>AR:</code>, <code>LEI:</code>) e envie até 1.000 por execução. Os repetidos são consultados uma vez.</p></li>
+<li class="card"><h3>Avisa o que convém verificar</h3><p>Um LEI vencido, uma proposta de baixa no Reino Unido ou uma renovação antiga na Colômbia chegam em <code>warnings</code>.</p></li>
+<li class="card"><h3>Fontes oficiais, com a licença</h3><p>Cada empresa entregue traz a fonte, a licença e o texto de atribuição. Se você republicar os dados, a atribuição é obrigatória para a Colômbia e a Argentina, e recomendada para as demais.</p></li>
+<li class="card"><h3>Empresas, não pessoas</h3><p>Não tem campos de sócios, administradores, representantes legais, e-mails nem telefones, e não serve para buscar contatos. A razão social ou o endereço podem incluir o nome de uma pessoa; do endereço sai a parte "aos cuidados de" (C/O) quando fica claro onde ela termina.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="registries">
+<h2 id="registries">Registros que cobre</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Registros que cobre">
+<table>
+<thead><tr><th scope="col">Registro</th><th scope="col">O que você envia</th><th scope="col">Dados e situação</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reino Unido, Companies House</th><td>Número da empresa</td><td>Ao vivo, com situação</td></tr>
+<tr><th scope="row">Colômbia, RUES</th><td>NIT</td><td>Publicado cerca de uma vez por mês em datos.gov.co, com situação e sem endereço</td></tr>
+<tr><th scope="row">Argentina, Registro Nacional de Sociedades</th><td>CUIT</td><td>Arquivo mensal, <strong>sem situação</strong>: é sempre <code>unknown</code></td></tr>
+<tr><th scope="row">Mundo todo, GLEIF</th><td>LEI</td><td>Atualizado várias vezes por dia, com situação. Só organizações que pediram um LEI</td></tr>
+</tbody>
+</table>
+</div>
+<p>Você também pode buscar por nome. No Reino Unido é preciso ter a sua própria chave gratuita da Companies House; na Argentina o nome deve ser exato, e na Colômbia deve começar com o seu texto.</p>
+</section>
+
+<section aria-labelledby="example">
+<h2 id="example">Exemplo</h2>
+<p>Quatro empresas reais, uma de cada registro:</p>
+<pre tabindex="0"><code>{
+  "ids": [
+    "GB:00445790",
+    "CO:899999068-1",
+    "AR:30-54668997-9",
+    "LEI:529900W18LQJJN6SJ336"
+  ]
+}
+</code></pre>
+<p>A ficha da colombiana:</p>
+<pre tabindex="0"><code>{
+  "schemaVersion": "company-registry/1.0",
+  "status": "ok",
+  "error": null,
+  "query": "CO:899999068-1",
+  "country": "CO",
+  "idType": "NIT",
+  "id": "899999068",
+  "idFormatted": "899.999.068-1",
+  "checkDigitValid": true,
+  "legalName": "ECOPETROL S A",
+  "tradeName": null,
+  "legalForm": { "code": "04", "label": "SOCIEDAD ANONIMA" },
+  "registryStatus": { "normalized": "active", "raw": "ACTIVA", "since": null },
+  "isNaturalPerson": false,
+  "jurisdiction": "CO",
+  "localId": { "authority": "Cámara de Comercio: BOGOTA", "number": "1291197" },
+  "address": null,
+  "activities": [
+    { "scheme": "CIIU-4", "code": "0610", "description": null, "primary": true },
+    { "scheme": "CIIU-4", "code": "0620", "description": null, "primary": false }
+  ],
+  "dates": { "incorporated": "2003-07-18", "lastRenewal": "2026-03-30", "dissolved": null },
+  "lei": null,
+  "source": "RUES (Confecámaras) vía datos.gov.co",
+  "sourceUrl": "https://www.datos.gov.co/d/c82u-588k",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Fuente: Confecámaras – RUES, vía datos.gov.co (CC BY-SA 4.0). Datos normalizados por Inkset Labs",
+  "sourceSnapshotDate": "2026-12-11",
+  "retrievedAt": "2026-12-22T20:14:25Z",
+  "warnings": []
+}
+</code></pre>
+<p>Todos os campos estão na <a href="docs.html#output">referência de saída</a>.</p>
+<ul><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/check-uk-company-number">Consultar na Apify um número de empresa do Reino Unido</a></li><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/validar-nit-colombia">Validar na Apify um NIT da Colômbia</a></li><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/find-lei-by-company-name">Buscar na Apify o LEI de uma empresa pelo nome</a></li><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/validar-cuit-argentina">Validar na Apify um CUIT da Argentina</a></li><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/verificar-proveedores">Verificar na Apify quatro empresas de quatro registros</a></li></ul>
+<p>É preciso ter uma conta na Apify, e a execução é cobrada nela.</p>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">Limites</h2>
+<ul>
+<li>Outros países ainda não são cobertos. Uma empresa brasileira é encontrada pelo LEI, se tiver um, não pelo CNPJ.</li>
+<li>Na Colômbia, uma empresa cuja razão social diz que está em liquidação sai como <code>suspended</code>, mesmo que o RUES a mantenha como ativa.</li>
+<li>O Reino Unido é consultado no máximo duas vezes por segundo: 1.000 números levam cerca de 10 minutos.</li>
+<li>Com o servidor em tempo real (<code>POST /lookup</code>), os pedidos simultâneos esperam a vez: 8 pedidos de 20 ids do Reino Unido levam uns 80 segundos. Configure no seu cliente um timeout de 180 segundos ou mais e use uma execução normal para listas longas.</li>
+<li>É um primeiro passo para verificar um fornecedor ou cliente. Não tem donos, administradores nem listas de sanções, e não é assessoria jurídica.</li>
+</ul>
+</section>
+
+<section aria-labelledby="price-teaser">
+<h2 id="price-teaser">Você paga por empresa entregue</h2>
+<p>US$ 0,003 por empresa, por identificador ou por nome: 1.000 empresas custam US$ 3,00. Identificadores incorretos e empresas que não existem não somam o evento <code>company</code>. Os itens que terminam em erro não somam eventos deste Actor. A Apify cobra também o evento padrão de início (<code>apify-actor-start</code>), US$ 0,00005 por GB de memória iniciado: US$ 0,00005 por execução com a memória padrão deste Actor. <a href="pricing.html">Todos os preços</a>.</p>
+</section>
+
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Ferramentas para agentes de IA: documentos difíceis e dados públicos da América Latina e da Península Ibérica, prontos para LLM. Sem rastreadores nem cookies.</p>
+<nav aria-label="Jurídico e contato">
+<ul class="footer-links">
+<li><a href="../../../pt/privacy.html">Privacidade</a></li>
+<li><a href="../../../pt/terms.html">Termos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contato</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converter Word e Excel para Markdown para IA (DOCX e XLSX)</title>
+<meta name="description" content="Converta arquivos Word e Excel em tabelas e texto Markdown para ChatGPT, Claude ou RAG, em lote ou por API. Saída real, o que se perde e quanto custa.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/pt/guides/word-excel-to-markdown.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/word-excel-to-markdown.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/word-excel-to-markdown.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/word-excel-to-markdown.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/guides/word-excel-to-markdown.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Converter Word e Excel para Markdown para IA (DOCX e XLSX)">
+<meta property="og:description" content="Converta arquivos Word e Excel em tabelas e texto Markdown para ChatGPT, Claude ou RAG, em lote ou por API. Saída real, o que se perde e quanto custa.">
+<meta property="og:url" content="https://inkset-labs.github.io/pt/guides/word-excel-to-markdown.html">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../pt/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../pt/index.html">Início</a></li>
+<li><a href="../../pt/index.html#guides">Guias</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../guides/word-excel-to-markdown.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><a href="../../es/guides/word-excel-to-markdown.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><span aria-current="true" title="Português">PT</span></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="Trilha de navegação"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../pt/index.html"><span itemprop="name">Início</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../pt/actors/document-to-markdown/index.html"><span itemprop="name">PDF para Markdown e texto para IA</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../pt/guides/word-excel-to-markdown.html" aria-current="page"><span itemprop="name">Converter Word e Excel para Markdown</span></a><meta itemprop="position" content="3"></li></ol></nav>
+<h1>Converter Word e Excel para Markdown</h1>
+<p class="lead">Um modelo de IA lê melhor uma tabela Markdown do que um arquivo do Office. Este Actor da Apify converte DOCX e XLSX, um ou milhares, e entrega também cada tabela como linhas JSON, para o seu código usar sem interpretar texto.</p>
+<p class="price-from">US$ 0,003 por arquivo de até 30.000 caracteres</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/document-to-markdown">Testar na Apify<span class="visually-hidden">: PDF para Markdown e texto para IA</span></a>
+<a class="button" href="../../pt/actors/document-to-markdown/docs.html">Ler a documentação</a>
+<a class="button" href="../../pt/actors/document-to-markdown/examples.html">API, n8n e Make</a>
+</div>
+<h2 id="word">De Word para Markdown</h2>
+<p>O arquivo é <a href="../../samples/boleta-es.docx">boleta-es.docx</a>, um recibo em espanhol com título, parágrafo e tabela. Os dados são fictícios.</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [{"url": "https://inkset-labs.github.io/samples/boleta-es.docx"}],
+  "outputProfile": "agent"
+}</code></pre>
+<h3>Resultado: campo <code>markdown</code></h3>
+<pre class="sample" tabindex="0"><code># Boleta de venta
+
+Ferretería Ficticia Ltda., RUT 66.666.666-6, fecha 20/02/2024
+
+| Producto | Cantidad | Precio unitario | Subtotal |
+| --- | --- | --- | --- |
+| Resma papel carta | 7 | $ 78.894 | $ 552.258 |
+| Lámpara de escritorio | 3 | $ 53.410 | $ 160.230 |
+| Silla ergonómica | 9 | $ 74.107 | $ 666.963 |
+| Total |  |  | $ 1.379.451 |</code></pre>
+<p>Os estilos de título do Word viram <code>#</code>, <code>##</code> e assim por diante. Um título feito à mão, com negrito e letra grande, não usa esses estilos e sai como parágrafo.</p>
+<p><a href="https://apify.com/inkset-labs/document-to-markdown/examples/word-docx-to-markdown">Executar este mesmo arquivo Word na Apify</a>. É preciso ter uma conta na Apify, e a execução é cobrada nela.</p>
+
+<h2 id="excel">De Excel para Markdown</h2>
+<p>O arquivo é <a href="../../samples/pedido-es.xlsx">pedido-es.xlsx</a>, com uma aba chamada Pedido. O input é igual, com essa URL; você pode misturar Word, Excel, PowerPoint e PDF na mesma lista.</p>
+<h3>Resultado: campo <code>markdown</code></h3>
+<pre class="sample" tabindex="0"><code>## Pedido
+
+| Producto | Cantidad | Precio unitario | Subtotal |
+| --- | --- | --- | --- |
+| Silla ergonómica | 3 | $ 37.358 | $ 112.074 |
+| Servicio de mantención | 9 | $ 78.670 | $ 708.030 |
+| Resma papel carta | 11 | $ 13.111 | $ 144.221 |
+| Total |  |  | $ 964.325 |</code></pre>
+<h3>A mesma tabela como linhas: campo <code>tables</code></h3>
+<pre class="sample" tabindex="0"><code>[
+  {
+    "page": 1,
+    "index": 0,
+    "rows": [
+      ["Producto", "Cantidad", "Precio unitario", "Subtotal"],
+      ["Silla ergonómica", "3", "$ 37.358", "$ 112.074"],
+      ["Servicio de mantención", "9", "$ 78.670", "$ 708.030"],
+      ["Resma papel carta", "11", "$ 13.111", "$ 144.221"],
+      ["Total", "", "", "$ 964.325"]
+    ]
+  }
+]</code></pre>
+<p><a href="https://apify.com/inkset-labs/document-to-markdown/examples/excel-a-markdown">Executar na Apify este mesmo arquivo Excel</a>. É preciso ter uma conta na Apify, e a execução é cobrada nela.</p>
+<p>Cada aba sai com o seu nome como título e conta como uma página (<code>page</code>). Para converter só algumas, use <code>pageRange</code>, por exemplo <code>"1,3"</code>.</p>
+
+<h2 id="lost">O que se mantém e o que se perde</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="O que se mantém e o que se perde">
+<table>
+<thead><tr><th scope="col">Formato</th><th scope="col">Mantém</th><th scope="col">Perde</th></tr></thead>
+<tbody>
+<tr><th scope="row">Word</th><td>Títulos com estilo, parágrafos, listas e tabelas</td><td>Imagens e o texto delas, cabeçalhos e rodapés, comentários, negrito e endereços dos links</td></tr>
+<tr><th scope="row">Excel</th><td>Valores de cada aba; datas como <code>AAAA-MM-DD</code></td><td>Fórmulas, gráficos, cores e formato de número: 15% salvo como porcentagem sai <code>0.15</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>De uma fórmula sai o último resultado que o Excel salvou. Se um programa criou o arquivo e ninguém o abriu no Excel, pode não haver resultado e a célula sai vazia.</li>
+<li>São lidas até 5.000 linhas por aba; se houver mais, o item traz um aviso.</li>
+<li>Células mescladas do Word podem deslocar os dados. Se a mesclagem junta colunas, o valor aparece uma vez, os seguintes andam para a esquerda e a linha termina com tantas células vazias quantas colunas se perderam: uma se a mesclagem junta duas, duas se junta três. Se junta linhas, o valor se repete em cada uma.</li>
+<li>Os formatos antigos <code>.doc</code> e <code>.xls</code> não são lidos: salve antes como DOCX ou XLSX. Arquivos com senha dão o erro <code>encrypted</code>.</li>
+</ul>
+
+<h2 id="cost">Quanto custa</h2>
+<p>Word e Excel não têm páginas reais, então conta-se uma a cada 3.000 caracteres e, no Excel, cada aba separadamente. O preço do documento inclui 10 dessas páginas.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Quanto custa">
+<table>
+<thead><tr><th scope="col">Caso</th><th scope="col" class="num">Custo</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.000 arquivos Word de até 30.000 caracteres</th><td class="num">US$ 3,00</td></tr>
+<tr><th scope="row">1 Word de 300.000 caracteres (100 páginas)</th><td class="num">US$ 0,03</td></tr>
+<tr><th scope="row">1 Excel com 12 abas curtas (12 páginas)</th><td class="num">US$ 0,0036</td></tr>
+</tbody>
+</table>
+</div>
+<p>Os itens que terminam em erro não somam eventos deste Actor. A Apify cobra também o evento padrão de início (<code>apify-actor-start</code>), US$ 0,00005 por GB de memória iniciado: US$ 0,0001 por execução com a memória padrão deste Actor. <a href="../../pt/actors/document-to-markdown/pricing.html">Todos os preços</a>.</p>
+
+<h2 id="try">Experimente</h2>
+<p>Abra o Actor na Apify, mude o input para JSON, cole o desta página e inicie a execução: as amostras são públicas, então você obtém este mesmo resultado antes de usar os seus arquivos. Para automatizar, há <a href="../../pt/actors/document-to-markdown/examples.html">exemplos prontos para copiar</a> com a API, Python, JavaScript, MCP, n8n e Make.</p>
+<h2 id="related">Guias relacionados</h2>
+<ul class="guide-list"><li><a href="../../pt/guides/pdf-to-markdown-for-rag.html">Converter PDF para Markdown para RAG</a>. Chunks com número da página prontos para embeddings, ou o Markdown completo se você prefere dividir por conta própria.</li><li><a href="../../pt/guides/invoice-pdf-tax-ids-amounts.html">Extrair CNPJ, CPF, valores e datas de notas fiscais em PDF</a>. De uma nota fiscal em PDF a JSON com dígitos verificadores conferidos, valores como números e datas ISO.</li></ul>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Ferramentas para agentes de IA: documentos difíceis e dados públicos da América Latina e da Península Ibérica, prontos para LLM. Sem rastreadores nem cookies.</p>
+<nav aria-label="Jurídico e contato">
+<ul class="footer-links">
+<li><a href="../../pt/privacy.html">Privacidade</a></li>
+<li><a href="../../pt/terms.html">Termos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contato</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

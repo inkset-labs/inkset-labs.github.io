@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Verification: Colombia NIT, RUES, Argentina CUIT, UK · Inkset Labs</title>
+<meta name="description" content="Apify Actor for AI agents and automations: verify companies in official registries (Companies House, RUES, Registro Nacional de Sociedades, GLEIF) with check-digit validation and one JSON schema. Pay per company.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/actors/company-registry-lookup/">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/company-registry-lookup/">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/company-registry-lookup/">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/company-registry-lookup/">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/company-registry-lookup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Company Verification: Colombia NIT, RUES, Argentina CUIT, UK · Inkset Labs">
+<meta property="og:description" content="Apify Actor for AI agents and automations: verify companies in official registries (Companies House, RUES, Registro Nacional de Sociedades, GLEIF) with check-digit validation and one JSON schema. Pay per company.">
+<meta property="og:url" content="https://inkset-labs.github.io/actors/company-registry-lookup/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../index.html">Inkset Labs</a>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="../../index.html">Home</a></li>
+<li><a href="index.html" aria-current="page">Overview</a></li>
+<li><a href="docs.html">Docs</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="examples.html">Examples</a></li>
+</ul>
+</nav>
+<nav aria-label="Language">
+<ul class="langs">
+<li><span aria-current="true" title="English">EN</span></li>
+<li><a href="../../es/actors/company-registry-lookup/index.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><a href="../../pt/actors/company-registry-lookup/index.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="hero-title">
+<h1 id="hero-title">Company Verification</h1>
+<p class="lead">Send company numbers, NITs, CUITs or LEIs, mixed in one list, and get each company&#x27;s official record in the same JSON shape: legal name, status where the registry publishes it, legal form, activities, dates and attribution. Typos are caught by their check digit before asking the registry.</p>
+<p class="price-from">From $0.003 per company</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/company-registry-lookup">Try it on Apify<span class="visually-hidden">: Company Verification</span></a>
+<a class="button" href="docs.html">Read the docs</a>
+<a class="button" href="examples.html">See examples</a>
+<a class="button" href="pricing.html">Pricing</a>
+</div>
+</section>
+<section aria-labelledby="why">
+<h2 id="why">What it does for you</h2>
+<ul class="grid">
+<li class="card"><h3>One shape for every registry</h3><p>Legal name, legal form, status, activities and dates come in the same fields for every country, with the source's own text next to the normalized status.</p></li>
+<li class="card"><h3>Catches typos first</h3><p>The check digits of NIT, CUIT and LEI are verified before asking the registry. UK company numbers have no check digit.</p></li>
+<li class="card"><h3>Mixes countries in one list</h3><p>Write the registry before the id (<code>GB:</code>, <code>CO:</code>, <code>AR:</code>, <code>LEI:</code>) and send up to 1,000 per run. Repeated ids are looked up once.</p></li>
+<li class="card"><h3>Points out what to check</h3><p>A lapsed LEI, a UK proposal to strike the company off or an old renewal in Colombia come in <code>warnings</code>.</p></li>
+<li class="card"><h3>Official sources, with their license</h3><p>Every company delivered carries the source, its license and its attribution text. If you republish the data, the attribution is required for Colombia and Argentina, and recommended for the others.</p></li>
+<li class="card"><h3>Companies, not people</h3><p>It has no fields for partners, officers, legal representatives, emails or phones, and it is not a lead generator. A company name or address can still include a person's name; the care-of part of the address (C/O) is removed when it is clear where it ends.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="registries">
+<h2 id="registries">Registries it covers</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Registries it covers">
+<table>
+<thead><tr><th scope="col">Registry</th><th scope="col">What you send</th><th scope="col">Data and status</th></tr></thead>
+<tbody>
+<tr><th scope="row">United Kingdom, Companies House</th><td>Company number</td><td>Live, with status</td></tr>
+<tr><th scope="row">Colombia, RUES</th><td>NIT</td><td>Published about once a month on datos.gov.co, with status and no address</td></tr>
+<tr><th scope="row">Argentina, Registro Nacional de Sociedades</th><td>CUIT</td><td>Monthly file, <strong>without status</strong>: it is always <code>unknown</code></td></tr>
+<tr><th scope="row">Worldwide, GLEIF</th><td>LEI</td><td>Updated several times a day, with status. Only organizations that asked for an LEI</td></tr>
+</tbody>
+</table>
+</div>
+<p>You can also search by name. In the UK that needs your own free Companies House key; in Argentina the name must be exact, and in Colombia it must start with your text.</p>
+</section>
+
+<section aria-labelledby="example">
+<h2 id="example">Example</h2>
+<p>Four real companies, one from each registry:</p>
+<pre tabindex="0"><code>{
+  "ids": [
+    "GB:00445790",
+    "CO:899999068-1",
+    "AR:30-54668997-9",
+    "LEI:529900W18LQJJN6SJ336"
+  ]
+}
+</code></pre>
+<p>The record of the Colombian one:</p>
+<pre tabindex="0"><code>{
+  "schemaVersion": "company-registry/1.0",
+  "status": "ok",
+  "error": null,
+  "query": "CO:899999068-1",
+  "country": "CO",
+  "idType": "NIT",
+  "id": "899999068",
+  "idFormatted": "899.999.068-1",
+  "checkDigitValid": true,
+  "legalName": "ECOPETROL S A",
+  "tradeName": null,
+  "legalForm": { "code": "04", "label": "SOCIEDAD ANONIMA" },
+  "registryStatus": { "normalized": "active", "raw": "ACTIVA", "since": null },
+  "isNaturalPerson": false,
+  "jurisdiction": "CO",
+  "localId": { "authority": "Cámara de Comercio: BOGOTA", "number": "1291197" },
+  "address": null,
+  "activities": [
+    { "scheme": "CIIU-4", "code": "0610", "description": null, "primary": true },
+    { "scheme": "CIIU-4", "code": "0620", "description": null, "primary": false }
+  ],
+  "dates": { "incorporated": "2003-07-18", "lastRenewal": "2026-03-30", "dissolved": null },
+  "lei": null,
+  "source": "RUES (Confecámaras) vía datos.gov.co",
+  "sourceUrl": "https://www.datos.gov.co/d/c82u-588k",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Fuente: Confecámaras – RUES, vía datos.gov.co (CC BY-SA 4.0). Datos normalizados por Inkset Labs",
+  "sourceSnapshotDate": "2026-12-11",
+  "retrievedAt": "2026-12-22T20:14:25Z",
+  "warnings": []
+}
+</code></pre>
+<p>Every field is in the <a href="docs.html#output">output reference</a>.</p>
+<ul><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/check-uk-company-number">Check a UK company number on Apify</a></li><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/validar-nit-colombia">Check a Colombian NIT on Apify</a></li><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/find-lei-by-company-name">Find an LEI by company name on Apify</a></li><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/validar-cuit-argentina">Check an Argentine CUIT on Apify</a></li><li><a href="https://apify.com/inkset-labs/company-registry-lookup/examples/verificar-proveedores">Check four companies from four registries on Apify</a></li></ul>
+<p>You need an Apify account, and the run is charged to it.</p>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Other countries are not covered yet. A Brazilian company can be found by LEI if it has one, not by CNPJ.</li>
+<li>In Colombia, a company whose legal name says that it is in liquidation comes back as <code>suspended</code>, even if RUES still lists it as active.</li>
+<li>The UK is asked at most twice per second: 1,000 numbers take about 10 minutes.</li>
+<li>With the real-time server (<code>POST /lookup</code>), requests sent at the same time wait in line: 8 requests of 20 UK ids each take about 80 seconds. Set a client timeout of 180 seconds or more, and use a normal run for long lists.</li>
+<li>It is a first step for checking a supplier or customer. It has no owners, directors or sanctions lists, and it is not legal advice.</li>
+</ul>
+</section>
+
+<section aria-labelledby="price-teaser">
+<h2 id="price-teaser">Pay per company delivered</h2>
+<p>$0.003 per company, by id or by name: 1,000 companies cost $3.00. Wrong ids and companies that do not exist add no <code>company</code> event. Items that end in an error add no events of this Actor. Apify also charges its standard run-start event (<code>apify-actor-start</code>), $0.00005 per started GB of memory: $0.00005 per run with the default memory of this Actor. <a href="pricing.html">Full pricing</a>.</p>
+</section>
+
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Tools for AI agents: hard documents and public data from Latin America and Iberia, ready for LLMs. No trackers, no cookies.</p>
+<nav aria-label="Legal and contact">
+<ul class="footer-links">
+<li><a href="../../privacy.html">Privacy</a></li>
+<li><a href="../../terms.html">Terms</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contact</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

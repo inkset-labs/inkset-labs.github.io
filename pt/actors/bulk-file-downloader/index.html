@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar arquivos em lote a partir de URLs: PDF, imagens e Office · Inkset Labs</title>
+<meta name="description" content="Actor da Apify que baixa imagens, PDFs e outros arquivos dos links de um CSV, uma planilha do Google, um dataset ou uma lista. Nomes por SKU, ZIP opcional, SHA-256 e erros claros. Pague por arquivo.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/bulk-file-downloader/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Baixar arquivos em lote a partir de URLs: PDF, imagens e Office · Inkset Labs">
+<meta property="og:description" content="Actor da Apify que baixa imagens, PDFs e outros arquivos dos links de um CSV, uma planilha do Google, um dataset ou uma lista. Nomes por SKU, ZIP opcional, SHA-256 e erros claros. Pague por arquivo.">
+<meta property="og:url" content="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../pt/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../pt/index.html">Início</a></li>
+<li><a href="index.html" aria-current="page">Visão geral</a></li>
+<li><a href="docs.html">Documentação</a></li>
+<li><a href="pricing.html">Preços</a></li>
+<li><a href="examples.html">Exemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/bulk-file-downloader/index.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><a href="../../../es/actors/bulk-file-downloader/index.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><span aria-current="true" title="Português">PT</span></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="hero-title">
+<h1 id="hero-title">Download de arquivos em lote</h1>
+<p class="lead">Informe um CSV, uma planilha do Google, um dataset da Apify ou uma lista com links diretos e receba cada arquivo salvo, com um link para abrir ou compartilhar e uma linha de dados: nome, tipo real, tamanho, SHA-256 ou um código de erro claro. Até 100 MB por arquivo, com um ZIP opcional de tudo.</p>
+<p class="price-from">A partir de US$ 0,002 por arquivo</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/bulk-file-downloader">Testar na Apify<span class="visually-hidden">: Download de arquivos em lote</span></a>
+<a class="button" href="docs.html">Ler a documentação</a>
+<a class="button" href="examples.html">Ver exemplos</a>
+<a class="button" href="pricing.html">Preços</a>
+</div>
+</section>
+<section aria-labelledby="why">
+<h2 id="why">O que ele faz por você</h2>
+<ul class="grid">
+<li class="card"><h3>Salva cada arquivo com o seu link</h3><p>PDF, imagens, Word, Excel, CSV, ZIP, áudio, vídeo ou qualquer outro. Fica na sua conta da Apify, com um link para abrir ou compartilhar.</p></li>
+<li class="card"><h3>Não confunde uma página com um arquivo</h3><p>Reconhece o tipo pelo conteúdo, não pela extensão. Se o link responde com um login ou uma página de erro, ele avisa (<code>web_page</code>) em vez de salvá-la como <code>relatorio.pdf</code>.</p></li>
+<li class="card"><h3>Explica cada falha</h3><p>Uma linha por URL, com um código claro se falhou: não existe, sem acesso, grande demais, lento demais. Em problemas temporários, ele tenta de novo automaticamente.</p></li>
+<li class="card"><h3>Detecta repetidos</h3><p>Compara o SHA-256: se dois links levam ao mesmo arquivo, salva uma cópia e anota qual foi a primeira.</p></li>
+<li class="card"><h3>Filtra antes de baixar tudo</h3><p>Escolha tipos e tamanhos mínimo e máximo. O download para assim que se sabe que o arquivo não serve.</p></li>
+<li class="card"><h3>Um ZIP com tudo, se você pedir</h3><p>Com <code>createZip</code> você recebe também <code>files.zip</code>, de até 250 MB.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="rows">
+<h2 id="rows">Links em um CSV, uma planilha do Google ou um dataset</h2>
+<p>Você não precisa copiar os links. Informe a planilha, ou o dataset que outro Actor deixou, e cada arquivo continua ligado à sua linha:</p>
+<pre class="sample" tabindex="0"><code>{
+  "csvUrl": "https://inkset-labs.github.io/samples/products.csv",
+  "fileNameField": "sku",
+  "keepFields": ["sku", "name"],
+  "createZip": true
+}</code></pre>
+<ul>
+<li><strong>Nomes:</strong> com <code>fileNameField</code> cada arquivo leva o valor de um campo da sua linha, como o SKU: <code>A-100-1.jpg</code>, <code>A-100-2.jpg</code>.</li>
+<li><strong>Seus dados:</strong> com <code>keepFields</code> cada resultado traz os campos que você escolher, também se o link falhar.</li>
+<li><strong>CSV:</strong> em <code>csvUrl</code>, como link ou arquivo enviado de até 10 MB. Com várias colunas precisa de uma linha de cabeçalho.</li>
+<li><strong>Google Sheets:</strong> também em <code>csvUrl</code>. Qualquer pessoa com o link deve poder ver a planilha.</li>
+<li><strong>Dataset da Apify:</strong> em <code>datasetId</code>. O Actor apenas o lê.</li>
+</ul>
+<p>Ler as linhas não gera nenhum evento cobrado. Veja com imagens de produtos: <a href="../../guides/download-images-from-csv.html">baixar imagens de um CSV e nomeá-las pelo SKU</a>.</p>
+</section>
+
+<section aria-labelledby="pages">
+<h2 id="pages">As imagens de uma página web</h2>
+<p>Ative <code>imagesFromPages</code> e informe páginas web em vez de arquivos. O Actor baixa as imagens do HTML, cada uma na sua maior versão, e cada resultado diz de qual página ela veio.</p>
+<ul>
+<li>Abre só as páginas que você informa, até 100 links por execução, e não segue links para outras páginas.</li>
+<li>Não encontra as imagens que o JavaScript adiciona: não usa um navegador.</li>
+<li>Ícones e pixels de rastreamento ficam de fora e não são cobrados. Você escolhe o tamanho mínimo.</li>
+<li>Abrir uma página não adiciona nenhum evento. Cada imagem salva é cobrada como um arquivo, até 50 por página por padrão.</li>
+</ul>
+<p>É sua responsabilidade ter o direito de usar as imagens. Uma página ser pública não significa que as imagens dela sejam de uso livre.</p>
+</section>
+
+<section aria-labelledby="example">
+<h2 id="example">Exemplo</h2>
+<p>Três PDFs de amostra deste site e um link que não existe:</p>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [
+    {"url": "https://inkset-labs.github.io/samples/factura-escaneada-es.pdf"},
+    {"url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf"},
+    {"url": "https://inkset-labs.github.io/samples/nota-fiscal-digitalizada-pt.pdf"},
+    {"url": "https://inkset-labs.github.io/samples/no-existe.pdf"}
+  ],
+  "fileTypes": ["pdf"],
+  "createZip": true
+}</code></pre>
+<p>Duas das quatro linhas do resultado, uma correta e a que falhou (hash e link encurtados):</p>
+<pre class="sample" tabindex="0"><code>[
+  {
+    "url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf",
+    "status": "ok",
+    "error": null,
+    "fileName": "nota-fiscal-pt.pdf",
+    "fileType": "pdf",
+    "contentType": "application/pdf",
+    "sizeBytes": 2353,
+    "sha256": "c0cd8cc0...",
+    "httpStatus": 200,
+    "attempts": 1,
+    "key": "file-0002-nota-fiscal-pt.pdf",
+    "fileUrl": "https://api.apify.com/v2/key-value-stores/.../records/file-0002-nota-fiscal-pt.pdf",
+    "inZip": true
+  },
+  {
+    "url": "https://inkset-labs.github.io/samples/no-existe.pdf",
+    "status": "error",
+    "error": {"code": "not_found", "message": "The file does not exist (HTTP 404)."},
+    "httpStatus": 404
+  }
+]</code></pre>
+<p>Esta execução soma US$ 0,007 em eventos: três arquivos e o ZIP. Todos os campos estão na <a href="docs.html#output">referência de saída</a>.</p>
+<p><a href="https://apify.com/inkset-labs/bulk-file-downloader/examples/download-files-from-urls-as-zip">Executar na Apify uma lista de três arquivos de amostra com o ZIP</a>. É preciso ter uma conta na Apify, e a execução é cobrada nela.</p>
+</section>
+
+<section aria-labelledby="chain">
+<h2 id="chain">Depois, transforme em texto</h2>
+<p>Se a execução salvou PDF, Word, PowerPoint, Excel, HTML, texto ou imagens, ela deixa o registro <code>DOCUMENT_TO_MARKDOWN_INPUT</code> no armazenamento: é o input de <a href="../../../pt/actors/document-to-markdown/index.html">PDF para Markdown e texto para IA</a>, pronto para enviar. Assim você vai de uma lista de links a Markdown ou chunks para IA em dois passos. Esse Actor tem os seus próprios preços.</p>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">Limites</h2>
+<ul>
+<li>Links diretos para o arquivo, ou páginas web para tirar as imagens delas. Ele não procura outros arquivos dentro de uma página nem percorre sites.</li>
+<li>Até 5.000 links por execução, 100 com <code>imagesFromPages</code>, e 100 MB por arquivo (50 MB por padrão, com <code>maxFileSizeMb</code>).</li>
+<li>Sem redes sociais nem sites de streaming, e sem logins, cookies, paywalls nem proxies.</li>
+<li>Cada URL tem 25 segundos, mais 2 para cada MB acima dos primeiros 2.</li>
+<li>Se quase toda a lista falha, a execução para antes e diz quantas URLs não foram baixadas.</li>
+<li>Não abre os arquivos compactados nem procura vírus.</li>
+</ul>
+<p>Respeita o <code>robots.txt</code> por padrão. Baixe só arquivos que você tenha o direito de usar.</p>
+</section>
+
+<section aria-labelledby="price-teaser">
+<h2 id="price-teaser">Você paga por arquivo salvo, não por tentativa</h2>
+<p>US$ 0,002 por arquivo, com os primeiros 2 MB incluídos, e US$ 0,0007 por bloco iniciado de 5 MB adicional. O ZIP é opcional: US$ 0,001 por bloco iniciado de 10 MB. A partir de 5 arquivos, os primeiros 10 MB do ZIP estão incluídos. Os itens que terminam em erro não somam eventos deste Actor. A Apify cobra também o evento padrão de início (<code>apify-actor-start</code>), US$ 0,00005 por GB de memória iniciado: US$ 0,00005 por execução com a memória padrão deste Actor.</p>
+<p>Por exemplo, 1.000 imagens de até 2 MB custam US$ 2,00, e 10 relatórios de 10 MB custam US$ 0,034. <a href="pricing.html">Todos os preços</a>.</p>
+</section>
+
+<section aria-labelledby="guides">
+<h2 id="guides">Guias deste Actor</h2>
+<ul class="guide-list"><li><a href="../../../pt/guides/download-pdfs-from-url-list.html">Baixar vários PDFs de uma lista de links</a>. De uma coluna de links aos arquivos e a um ZIP, com o motivo de cada link que falhou.</li><li><a href="../../../pt/guides/download-images-from-csv.html">Baixar imagens de um CSV e nomeá-las pelo SKU</a>. De uma planilha com links a imagens com o nome do SKU, com o produto de cada link que falhou.</li></ul>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Ferramentas para agentes de IA: documentos difíceis e dados públicos da América Latina e da Península Ibérica, prontos para LLM. Sem rastreadores nem cookies.</p>
+<nav aria-label="Jurídico e contato">
+<ul class="footer-links">
+<li><a href="../../../pt/privacy.html">Privacidade</a></li>
+<li><a href="../../../pt/terms.html">Termos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contato</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

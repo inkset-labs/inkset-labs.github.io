@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplos: API, MCP, n8n y Make · Descarga y conversión de imágenes · Inkset Labs</title>
+<meta name="description" content="Ejemplos listos para copiar de Descarga y conversión de imágenes: API de Apify con curl, Python y JavaScript, MCP para agentes de IA, n8n y Make. Descarga imágenes desde URLs, páginas web, un CSV o una hoja de Google, con el SKU como nombre. Si quieres, las convierte a JPG, PNG o WebP y limita su ancho y alto.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/examples.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/image-downloader-converter/examples.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/image-downloader-converter/examples.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/image-downloader-converter/examples.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/image-downloader-converter/examples.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Ejemplos: API, MCP, n8n y Make · Descarga y conversión de imágenes · Inkset Labs">
+<meta property="og:description" content="Ejemplos listos para copiar de Descarga y conversión de imágenes: API de Apify con curl, Python y JavaScript, MCP para agentes de IA, n8n y Make. Descarga imágenes desde URLs, páginas web, un CSV o una hoja de Google, con el SKU como nombre. Si quieres, las convierte a JPG, PNG o WebP y limita su ancho y alto.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/actors/image-downloader-converter/examples.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../es/index.html">Inicio</a></li>
+<li><a href="index.html">Resumen</a></li>
+<li><a href="docs.html">Documentación</a></li>
+<li><a href="pricing.html">Precios</a></li>
+<li><a href="examples.html" aria-current="page">Ejemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/image-downloader-converter/examples.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../../pt/actors/image-downloader-converter/examples.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Ejemplos: Descarga y conversión de imágenes</h1>
+<p class="lead">Todos los ejemplos leen el token desde la variable de entorno <code>APIFY_TOKEN</code> o desde el almacén de credenciales de tu herramienta. Nunca subas un token real a un repositorio.</p>
+<nav aria-label="En esta página">
+<ul>
+<li><a href="#input">Input de ejemplo</a></li>
+<li><a href="#api">curl: ejecutar y obtener resultados en una llamada</a></li>
+<li><a href="#python">Python (<code>apify-client</code> 3.x)</a></li>
+<li><a href="#javascript">JavaScript (<code>apify-client</code> 3.x)</a></li>
+<li><a href="#mcp">MCP para agentes de IA</a></li>
+<li><a href="#n8n">n8n</a></li>
+<li><a href="#make">Make</a></li>
+</ul>
+</nav>
+<h2 id="input">Input de ejemplo</h2>
+<p><a href="../../../actors/image-downloader-converter/examples/input-example.json">Descargar input-example.json</a></p>
+<pre tabindex="0"><code>{
+  "urls": [
+    {
+      "url": "https://inkset-labs.github.io/guides/download-images-from-csv.html"
+    }
+  ]
+}
+</code></pre>
+
+<h2 id="api">curl: ejecutar y obtener resultados en una llamada</h2>
+<p><a href="../../../actors/image-downloader-converter/examples/api-run-sync.sh">Descargar api-run-sync.sh</a></p>
+<pre tabindex="0"><code>#!/usr/bin/env sh
+# Run Image Downloader &amp; Converter and get its results in a single HTTP call.
+# Needs: export APIFY_TOKEN=...   (never paste the token in the script)
+# The call waits for the run to finish (up to 300 s). For bigger batches, start a run
+# with POST /v2/acts/&lt;id&gt;/runs and read the dataset when it finishes.
+set -eu
+
+curl -sS -X POST \
+  "https://api.apify.com/v2/acts/inkset-labs~image-downloader-converter/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer ${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "urls": [
+    {
+      "url": "https://inkset-labs.github.io/guides/download-images-from-csv.html"
+    }
+  ]
+}'
+</code></pre>
+
+<h2 id="python">Python (<code>apify-client</code> 3.x)</h2>
+<p><a href="../../../actors/image-downloader-converter/examples/python_client.py">Descargar python_client.py</a></p>
+<pre tabindex="0"><code>"""Run Image Downloader &amp; Converter with the Apify Python client (apify-client 3.x).
+
+pip install "apify-client&gt;=3"
+export APIFY_TOKEN=...   # never hard-code the token
+
+In apify-client 3.x, call() returns a Run object (or None if the run could not be read):
+read its fields as attributes (run.default_dataset_id), not as dict keys.
+"""
+
+import os
+
+from apify_client import ApifyClient
+
+ACTOR_ID = "inkset-labs~image-downloader-converter"
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+
+run_input = {
+    "urls": [
+        {
+            "url": "https://inkset-labs.github.io/guides/download-images-from-csv.html",
+        },
+    ],
+}
+
+run = client.actor(ACTOR_ID).call(run_input=run_input)
+if run is None:
+    raise SystemExit("The Actor run could not be read.")
+
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    if item.get("status") == "error":
+        print(item.get("url") or item.get("query"), "-&gt;", item["error"]["code"], item["error"]["message"])
+        continue
+    print({key: item[key] for key in list(item)[:8]})
+</code></pre>
+
+<h2 id="javascript">JavaScript (<code>apify-client</code> 3.x)</h2>
+<p><a href="../../../actors/image-downloader-converter/examples/javascript_client.mjs">Descargar javascript_client.mjs</a></p>
+<pre tabindex="0"><code>// Run Image Downloader &amp; Converter with the Apify JavaScript client (apify-client 3.x, Node.js 22.15+).
+// npm install apify-client@^3
+// export APIFY_TOKEN=...   (never hard-code the token)
+import { ApifyClient } from 'apify-client';
+
+const ACTOR_ID = 'inkset-labs~image-downloader-converter';
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const input = {
+  "urls": [
+    {
+      "url": "https://inkset-labs.github.io/guides/download-images-from-csv.html"
+    }
+  ]
+};
+
+const run = await client.actor(ACTOR_ID).call(input);
+
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+for (const item of items) {
+    if (item.status === 'error') {
+        console.error(item.url ?? item.query, item.error.code, item.error.message);
+        continue;
+    }
+    console.log(JSON.stringify(item).slice(0, 300));
+}
+</code></pre>
+
+<h2 id="mcp">MCP para agentes de IA</h2>
+<p>Usa el servidor MCP oficial de Apify. El parámetro <code>tools</code> limita el servidor a este Actor (más las herramientas auxiliares para leer sus resultados). Con el servidor alojado, los clientes con OAuth abren el navegador para iniciar sesión, así que no queda ningún token escrito en el archivo.</p>
+<h3>Servidor alojado (Claude, Cursor y otros clientes con MCP remoto)</h3>
+<p><a href="../../../actors/image-downloader-converter/examples/mcp-hosted.json">Descargar mcp-hosted.json</a></p>
+<pre tabindex="0"><code>{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com?tools=inkset-labs/image-downloader-converter"
+    }
+  }
+}
+</code></pre>
+<h3>VS Code / GitHub Copilot</h3>
+<p><a href="../../../actors/image-downloader-converter/examples/mcp-vscode.json">Descargar mcp-vscode.json</a></p>
+<pre tabindex="0"><code>{
+  "servers": {
+    "apify": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=inkset-labs/image-downloader-converter"
+    }
+  }
+}
+</code></pre>
+<h3>Claude Code</h3>
+<p><a href="../../../actors/image-downloader-converter/examples/mcp-claude-code.sh">Descargar mcp-claude-code.sh</a></p>
+<pre tabindex="0"><code>#!/usr/bin/env sh
+# Add the official Apify MCP server to Claude Code, exposing only this Actor as a tool.
+# Option A: OAuth (a browser window opens on first use; no token stored by you).
+claude mcp add --transport http apify "https://mcp.apify.com?tools=inkset-labs/image-downloader-converter"
+
+# Option B: token from the environment (export APIFY_TOKEN=... first).
+# claude mcp add --transport http apify "https://mcp.apify.com?tools=inkset-labs/image-downloader-converter" \
+#   --header "Authorization: Bearer ${APIFY_TOKEN}"
+</code></pre>
+<h3>Servidor local (stdio, Node.js 22+)</h3>
+<p>Para clientes sin MCP remoto. <code>${APIFY_TOKEN}</code> lo expanden los clientes que admiten variables de entorno en su configuración (por ejemplo, el <code>.mcp.json</code> de Claude Code); si no, pon el token solo en tu configuración local, sin subirla a ningún repositorio.</p>
+<p><a href="../../../actors/image-downloader-converter/examples/mcp-local-stdio.json">Descargar mcp-local-stdio.json</a></p>
+<pre tabindex="0"><code>{
+  "mcpServers": {
+    "apify": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--tools", "inkset-labs/image-downloader-converter"],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    }
+  }
+}
+</code></pre>
+
+<h2 id="n8n">n8n</h2>
+<p>Importa el workflow (<em>Workflows → Import from file</em>). Usa un nodo HTTP Request y lee el token con <code>$env.APIFY_TOKEN</code>; en n8n autoalojado hace falta <code>N8N_BLOCK_ENV_ACCESS_IN_NODE=false</code>. También puedes asociar al nodo una credencial <em>Header Auth</em>.</p>
+<p><a href="../../../actors/image-downloader-converter/examples/n8n-workflow.json">Descargar n8n-workflow.json</a></p>
+<pre tabindex="0"><code>{
+  "name": "Inkset Labs - Image Downloader &amp; Converter",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4f9c2a10-1b7e-4c55-9a51-0c3c1d2e0a01",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/inkset-labs~image-downloader-converter/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"urls\":[{\"url\":\"https://inkset-labs.github.io/guides/download-images-from-csv.html\"}]}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "4f9c2a10-1b7e-4c55-9a51-0c3c1d2e0a02",
+      "name": "Run Actor (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Run Actor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
+</code></pre>
+
+<h2 id="make">Make</h2>
+<p>Crea un escenario y elige <em>Import blueprint</em>. Tiene un módulo HTTP <em>Make a request</em>. Make no tiene variables de entorno: reemplaza <code>REPLACE_WITH_YOUR_APIFY_TOKEN</code> solo dentro de Make, nunca en un archivo que compartas.</p>
+<p><a href="../../../actors/image-downloader-converter/examples/make-blueprint.json">Descargar make-blueprint.json</a></p>
+<pre tabindex="0"><code>{
+  "name": "Inkset Labs - Image Downloader &amp; Converter",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/inkset-labs~image-downloader-converter/run-sync-get-dataset-items",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer REPLACE_WITH_YOUR_APIFY_TOKEN"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\"urls\":[{\"url\":\"https://inkset-labs.github.io/guides/download-images-from-csv.html\"}]}",
+        "timeout": "300",
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": true,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
+</code></pre>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

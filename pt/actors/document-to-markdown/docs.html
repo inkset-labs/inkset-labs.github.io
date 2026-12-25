@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentação · PDF para Markdown e texto para IA · Inkset Labs</title>
+<meta name="description" content="Input, output, códigos de erro e configuração MCP de PDF para Markdown e texto para IA, um Actor da Apify da Inkset Labs. PDFs (inclusive digitalizados), arquivos do Office e imagens para Markdown limpo, texto, chunks e entidades validadas, com OCR ajustado para espanhol e português.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/docs.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/docs.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/docs.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/docs.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/document-to-markdown/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Documentação · PDF para Markdown e texto para IA · Inkset Labs">
+<meta property="og:description" content="Input, output, códigos de erro e configuração MCP de PDF para Markdown e texto para IA, um Actor da Apify da Inkset Labs. PDFs (inclusive digitalizados), arquivos do Office e imagens para Markdown limpo, texto, chunks e entidades validadas, com OCR ajustado para espanhol e português.">
+<meta property="og:url" content="https://inkset-labs.github.io/pt/actors/document-to-markdown/docs.html">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../pt/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../pt/index.html">Início</a></li>
+<li><a href="index.html">Visão geral</a></li>
+<li><a href="docs.html" aria-current="page">Documentação</a></li>
+<li><a href="pricing.html">Preços</a></li>
+<li><a href="examples.html">Exemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/document-to-markdown/docs.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><a href="../../../es/actors/document-to-markdown/docs.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><span aria-current="true" title="Português">PT</span></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>PDF para Markdown e texto para IA: documentação</h1>
+<p class="lead">Referência do Actor <code>inkset-labs~document-to-markdown</code>.</p>
+<nav aria-label="Nesta página">
+<ul>
+<li><a href="#input">Input</a></li>
+<li><a href="#output">Output</a></li>
+<li><a href="#output-profiles">Perfis de saída</a></li>
+<li><a href="#standby">Endpoint standby: <code>POST /convert</code></a></li>
+<li><a href="#limits">Limites</a></li>
+<li><a href="#mcp">Uso por agentes de IA (MCP)</a></li>
+<li><a href="#errors">Códigos de erro</a></li>
+<li><a href="#billing">O que é cobrado</a></li>
+</ul>
+</nav>
+<h2 id="input">Input</h2>
+<p>Envie pelo menos um documento em <code>urls</code> ou <code>files</code>. Todos os outros campos são opcionais.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Campos de input">
+<table>
+<caption>Campos de input</caption>
+<thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Padrão</th><th scope="col">Descrição</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>urls</code></th><td>lista de <code>{url}</code></td><td>–</td><td>URLs públicas <code>http</code>/<code>https</code>. Endereços privados, loopback e link-local são rejeitados; até 5 redirecionamentos, cada um revalidado. O <code>robots.txt</code> é respeitado (veja <code>respectRobotsTxt</code>).</td></tr>
+<tr><th scope="row"><code>files</code></th><td>lista de strings</td><td>–</td><td>Chaves de arquivos enviados ao key-value store da execução.</td></tr>
+<tr><th scope="row"><code>outputProfile</code></th><td><code>agent</code> | <code>rag</code> | <code>full</code></td><td><code>agent</code></td><td>Quais partes cada item traz (mesmo preço): <code>agent</code> Markdown, tabelas e entidades (menos tokens); <code>rag</code> chunks e entidades; <code>full</code> tudo, inclusive o texto puro e o texto por página. Veja <a href="#output-profiles">perfis de saída</a>.</td></tr>
+<tr><th scope="row"><code>outputFormats</code></th><td><code>["markdown","text"]</code></td><td>conforme o perfil</td><td>Opcional: define os textos do documento inteiro (<code>markdown</code>, <code>text</code>). Se informado, prevalece sobre o perfil só nesses dois campos.</td></tr>
+<tr><th scope="row"><code>ocr</code></th><td><code>auto</code> | <code>always</code> | <code>never</code></td><td><code>auto</code></td><td><code>auto</code> aplica OCR só em páginas com menos de ~25 caracteres de texto.</td></tr>
+<tr><th scope="row"><code>languages</code></th><td>string</td><td><code>spa+por+eng</code></td><td>Idiomas do Tesseract para o OCR.</td></tr>
+<tr><th scope="row"><code>maxPages</code></th><td>inteiro (1–2000)</td><td>200</td><td>Páginas processadas por documento; o restante é ignorado com um aviso.</td></tr>
+<tr><th scope="row"><code>pageRange</code></th><td>string</td><td>todas</td><td>Páginas a processar, por exemplo <code>"1-5,8"</code>.</td></tr>
+<tr><th scope="row"><code>extractTables</code></th><td>booleano</td><td><code>true</code></td><td>Devolve as tabelas em Markdown e como linhas.</td></tr>
+<tr><th scope="row"><code>extractEntities</code></th><td>booleano</td><td><code>true</code></td><td>Devolve valores, datas e documentos validados.</td></tr>
+<tr><th scope="row"><code>chunkSizeTokens</code></th><td>inteiro (0–8000)</td><td>800</td><td>Tamanho do chunk para RAG; <code>0</code> desativa os chunks.</td></tr>
+<tr><th scope="row"><code>chunkOverlapTokens</code></th><td>inteiro</td><td>80</td><td>Sobreposição entre chunks consecutivos; deve ser menor que o tamanho do chunk.</td></tr>
+<tr><th scope="row"><code>ocrDpi</code></th><td>inteiro (72–600)</td><td>300</td><td>Resolução de renderização para OCR.</td></tr>
+<tr><th scope="row"><code>timeoutSecs</code></th><td>inteiro (10–600)</td><td>120</td><td>Tempo máximo por documento, em segundos; se excedido, devolve o erro <code>timeout</code>.</td></tr>
+<tr><th scope="row"><code>maxFileSizeMb</code></th><td>inteiro (1–100)</td><td>50</td><td>Arquivos maiores devolvem o erro <code>too_large</code>.</td></tr>
+<tr><th scope="row"><code>respectRobotsTxt</code></th><td>booleano</td><td><code>true</code></td><td>Ignora URLs que o <code>robots.txt</code> do site não permite. Desative só em sites próprios ou com permissão.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Exemplo de input (<a href="../../../actors/document-to-markdown/examples/input-example.json">input-example.json</a>):</p>
+<pre tabindex="0"><code>{
+  "urls": [
+    { "url": "https://inkset-labs.github.io/samples/factura-escaneada-es.pdf" },
+    { "url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf" }
+  ],
+  "outputProfile": "agent",
+  "ocr": "auto",
+  "languages": "spa+por+eng",
+  "maxPages": 200,
+  "extractTables": true,
+  "extractEntities": true
+}
+</code></pre>
+
+<h2 id="output">Output</h2>
+<p>Um item do dataset por documento: <code>url</code>, <code>fileName</code>, <code>status</code> (<code>ok</code> ou <code>error</code>), <code>error</code> (<code>{code, message}</code> ou <code>null</code>) e o resultado da conversão.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Campos de output">
+<table>
+<caption>Campos de output</caption>
+<thead><tr><th scope="col">Campo</th><th scope="col">Descrição</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>outputProfile</code></th><td><code>agent</code>, <code>rag</code> ou <code>full</code>: quais dos campos abaixo o item traz (veja <a href="#output-profiles">perfis de saída</a>).</td></tr>
+<tr><th scope="row"><code>schemaVersion</code></th><td>Sempre <code>"1.0"</code> nesta versão.</td></tr>
+<tr><th scope="row"><code>format</code></th><td><code>pdf</code>, <code>docx</code>, <code>pptx</code>, <code>xlsx</code>, <code>html</code>, <code>text</code> ou <code>image</code>.</td></tr>
+<tr><th scope="row"><code>language</code></th><td>Código ISO 639-1 detectado (<code>es</code>, <code>pt</code>, <code>en</code>) ou <code>null</code>.</td></tr>
+<tr><th scope="row"><code>pageCount</code>, <code>ocrPageCount</code></th><td>Páginas (slides, abas) processadas e quantas passaram por OCR.</td></tr>
+<tr><th scope="row"><code>markdown</code>, <code>text</code></th><td>Markdown limpo com títulos, listas e tabelas; texto puro.</td></tr>
+<tr><th scope="row"><code>pages</code></th><td><code>{number, text, ocr, ocrConfidence, charCount}</code> por página.</td></tr>
+<tr><th scope="row"><code>tables</code></th><td><code>{page, index, markdown, rows}</code>.</td></tr>
+<tr><th scope="row"><code>metadata</code></th><td><code>title</code>, <code>author</code>, <code>subject</code>, <code>createdAt</code>, <code>modifiedAt</code> (ISO 8601 ou <code>null</code>).</td></tr>
+<tr><th scope="row"><code>chunks</code></th><td><code>{index, text, startOffset, endOffset, tokenEstimate, page}</code>; os offsets apontam para <code>text</code>.</td></tr>
+<tr><th scope="row"><code>entities</code></th><td><code>amounts[{raw, value, currency, offset}]</code>, <code>dates[{raw, iso, offset}]</code>, <code>ids[{raw, type, normalized, valid, offset}]</code>. Tipos de documento: CPF, CNPJ, RUT, CUIT, DNI, NIE (com dígito verificador) e RFC (só formato).</td></tr>
+<tr><th scope="row"><code>warnings</code></th><td>Por exemplo, truncado por <code>maxPages</code> ou OCR de baixa confiança.</td></tr>
+<tr><th scope="row"><code>stats</code></th><td><code>durationMs</code>, <code>ocrDurationMs</code>, <code>parser</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Exemplo com <code>outputProfile</code> <code>full</code>: uma fatura chilena de duas páginas em que a segunda é uma digitalização (<a href="../../../actors/document-to-markdown/examples/output-example.json">output-example.json</a>):</p>
+<pre tabindex="0"><code>[
+  {
+    "url": "https://example.com/facturas/factura-0042.pdf",
+    "fileName": "factura-0042.pdf",
+    "status": "ok",
+    "error": null,
+    "outputProfile": "full",
+    "schemaVersion": "1.0",
+    "format": "pdf",
+    "language": "es",
+    "pageCount": 2,
+    "ocrPageCount": 1,
+    "markdown": "# Factura electrónica N° 0042\n\nEmisor: Servicios Ejemplo SpA · RUT 66.666.666-6\n\nFecha de emisión: 15 de marzo de 2025\n\nVencimiento: 14/04/2025\n\n## Detalle\n\n| Descripción | Cantidad | Precio unitario | Total |\n|---|---|---|---|\n| Digitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420 |\n\nNeto: $ 1.050.420\n\nIVA (19%): $ 199.580\n\n**Total a pagar: $ 1.250.000**\n\nPago por transferencia antes del vencimiento.\n",
+    "text": "Factura electrónica N° 0042\nEmisor: Servicios Ejemplo SpA · RUT 66.666.666-6\nFecha de emisión: 15 de marzo de 2025\nVencimiento: 14/04/2025\n\nDetalle\nDescripción | Cantidad | Precio unitario | Total\nDigitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420\n\nNeto: $ 1.050.420\nIVA (19%): $ 199.580\nTotal a pagar: $ 1.250.000\n\nPago por transferencia antes del vencimiento.",
+    "pages": [
+      {
+        "number": 1,
+        "text": "Factura electrónica N° 0042\nEmisor: Servicios Ejemplo SpA · RUT 66.666.666-6\nFecha de emisión: 15 de marzo de 2025\nVencimiento: 14/04/2025\n\nDetalle\nDescripción | Cantidad | Precio unitario | Total\nDigitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420",
+        "ocr": false,
+        "ocrConfidence": null,
+        "charCount": 255
+      },
+      {
+        "number": 2,
+        "text": "Neto: $ 1.050.420\nIVA (19%): $ 199.580\nTotal a pagar: $ 1.250.000\n\nPago por transferencia antes del vencimiento.",
+        "ocr": true,
+        "ocrConfidence": 0.93,
+        "charCount": 112
+      }
+    ],
+    "tables": [
+      {
+        "page": 1,
+        "index": 0,
+        "markdown": "| Descripción | Cantidad | Precio unitario | Total |\n|---|---|---|---|\n| Digitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420 |",
+        "rows": [
+          [
+            "Descripción",
+            "Cantidad",
+            "Precio unitario",
+            "Total"
+          ],
+          [
+            "Digitalización de archivos",
+            "1",
+            "$ 1.050.420",
+            "$ 1.050.420"
+          ]
+        ]
+      }
+    ],
+    "metadata": {
+      "title": "Factura 0042",
+      "author": null,
+      "subject": null,
+      "createdAt": "2025-03-15T10:02:11Z",
+      "modifiedAt": "2025-03-15T10:02:11Z"
+    },
+    "chunks": [
+      {
+        "index": 0,
+        "text": "Factura electrónica N° 0042\nEmisor: Servicios Ejemplo SpA · RUT 66.666.666-6\nFecha de emisión: 15 de marzo de 2025\nVencimiento: 14/04/2025\n\nDetalle\nDescripción | Cantidad | Precio unitario | Total\nDigitalización de archivos | 1 | $ 1.050.420 | $ 1.050.420",
+        "startOffset": 0,
+        "endOffset": 255,
+        "tokenEstimate": 63,
+        "page": 1
+      },
+      {
+        "index": 1,
+        "text": "Neto: $ 1.050.420\nIVA (19%): $ 199.580\nTotal a pagar: $ 1.250.000\n\nPago por transferencia antes del vencimiento.",
+        "startOffset": 257,
+        "endOffset": 369,
+        "tokenEstimate": 28,
+        "page": 2
+      }
+    ],
+    "entities": {
+      "amounts": [
+        {
+          "raw": "$ 1.050.420",
+          "value": 1050420,
+          "currency": null,
+          "offset": 230
+        },
+        {
+          "raw": "$ 199.580",
+          "value": 199580,
+          "currency": null,
+          "offset": 286
+        },
+        {
+          "raw": "$ 1.250.000",
+          "value": 1250000,
+          "currency": null,
+          "offset": 311
+        }
+      ],
+      "dates": [
+        {
+          "raw": "15 de marzo de 2025",
+          "iso": "2025-03-15",
+          "offset": 95
+        },
+        {
+          "raw": "14/04/2025",
+          "iso": "2025-04-14",
+          "offset": 128
+        }
+      ],
+      "ids": [
+        {
+          "raw": "66.666.666-6",
+          "type": "RUT",
+          "normalized": "66666666-6",
+          "valid": true,
+          "offset": 64
+        }
+      ]
+    },
+    "warnings": [],
+    "stats": {
+      "durationMs": 2140,
+      "ocrDurationMs": 1730,
+      "parser": "pypdfium2+tesseract"
+    }
+  }
+]
+</code></pre>
+
+<h2 id="output-profiles">Perfis de saída</h2>
+<p><code>outputProfile</code> só muda quais campos cada item traz; a conversão, o OCR e o preço são os mesmos. <code>agent</code> é o padrão porque um agente que chama o Actor via MCP lê o item inteiro: com <code>full</code>, o texto do documento chega quatro vezes (<code>markdown</code>, <code>text</code>, <code>pages</code> e <code>chunks</code>).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Perfis de saída">
+<table>
+<caption>Campos por perfil de saída</caption>
+<thead><tr><th scope="col">Campo</th><th scope="col"><code>agent</code></th><th scope="col"><code>rag</code></th><th scope="col"><code>full</code></th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>markdown</code></th><td>sim</td><td><code>null</code></td><td>sim</td></tr>
+<tr><th scope="row"><code>text</code></th><td><code>null</code></td><td><code>null</code></td><td>sim</td></tr>
+<tr><th scope="row"><code>pages</code></th><td>–</td><td>–</td><td>sim</td></tr>
+<tr><th scope="row"><code>tables</code></th><td>sim</td><td>–</td><td>sim</td></tr>
+<tr><th scope="row"><code>chunks</code></th><td>–</td><td>sim</td><td>sim</td></tr>
+<tr><th scope="row"><code>metadata</code>, <code>entities</code>, <code>warnings</code>, <code>stats</code></th><td>sim</td><td>sim</td><td>sim</td></tr>
+</tbody>
+</table>
+</div>
+<p>“–” significa que o campo não vem. <code>outputFormats</code>, se informado, prevalece sobre o perfil só em <code>markdown</code> e <code>text</code>; <code>pages</code>, <code>tables</code> e <code>chunks</code> sempre seguem o perfil. Cada item informa seu perfil em <code>outputProfile</code>.</p>
+
+<h2 id="standby">Endpoint standby: <code>POST /convert</code></h2>
+<p>Para agentes e ferramentas interativas, o Actor também roda como servidor HTTP sempre pronto em <code>https://inkset-labs--document-to-markdown.apify.actor</code>. Autentique com o header <code>Authorization: Bearer $APIFY_TOKEN</code>.</p>
+<ul>
+<li><code>GET /</code>: verificação de prontidão, responde 200.</li>
+<li><code>POST /convert</code>: corpo JSON com <code>{"url": "..."}</code> ou <code>{"base64": "...", "fileName": "..."}</code>, mais qualquer opção do input (por exemplo <code>ocr</code> ou <code>languages</code>). Devolve o mesmo item JSON de uma execução em lote e é cobrado da mesma forma. Os resultados do standby não são gravados em um dataset. Ao atingir o seu limite de gasto, responde HTTP 402.</li>
+<li>O servidor roda na sua própria conta da Apify. Além dos eventos, a Apify cobra o uso da plataforma (1 GB de memória por padrão), incluindo o tempo ocioso até ele parar, 60 segundos após o último pedido. Uma execução normal custa só os eventos dela; guardar ou ler os resultados depois é cobrado à parte pela Apify.</li>
+</ul>
+<pre tabindex="0"><code>#!/usr/bin/env sh
+# Convert one document through the Actor's standby HTTP endpoint (low latency, no run setup).
+# Needs: export APIFY_TOKEN=...   (sent as a header, never in the URL)
+set -eu
+
+# 1) From a public URL
+curl -sS -X POST "https://inkset-labs--document-to-markdown.apify.actor/convert" \
+  -H "Authorization: Bearer ${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{ "url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf", "outputProfile": "agent" }'
+
+# 2) From a local file, sent as base64 (keep it under the size limit)
+FILE="contrato.pdf"
+printf '{"fileName":"%s","base64":"%s","languages":"spa+por"}' \
+  "$(basename "$FILE")" "$(base64 &lt; "$FILE" | tr -d '\n')" &gt; /tmp/convert-request.json
+curl -sS -X POST "https://inkset-labs--document-to-markdown.apify.actor/convert" \
+  -H "Authorization: Bearer ${APIFY_TOKEN}" \
+  -H "Content-Type: application/json" \
+  --data-binary @/tmp/convert-request.json
+</code></pre>
+
+<h2 id="limits">Limites</h2>
+<ul>
+<li>Tamanho: 50 MB por documento por padrão, configurável até 100 MB (<code>maxFileSizeMb</code>).</li>
+<li>Páginas: 200 por documento por padrão, até 2.000 (<code>maxPages</code>).</li>
+<li>Tempo: 120 s por documento por padrão, de 10 a 600 s (<code>timeoutSecs</code>).</li>
+<li>Ordem: os resultados chegam à medida que ficam prontos. Servidores lentos e documentos pesados não atrasam os demais e chegam no final; use <code>url</code> ou <code>fileName</code> para associar cada resultado.</li>
+<li>Concorrência: 4 documentos em paralelo por execução.</li>
+<li>URLs: só <code>http</code>/<code>https</code>, no máximo 5 redirecionamentos, sem endereços privados ou internos.</li>
+<li>O endpoint síncrono da API (<code>run-sync-get-dataset-items</code>) espera até 300 s; para lotes grandes, inicie uma execução assíncrona.</li>
+</ul>
+
+<h2 id="mcp">Uso por agentes de IA (MCP)</h2>
+<p>Não é preciso um servidor MCP próprio: o servidor MCP oficial da Apify expõe o Actor como ferramenta. Configure o seu cliente MCP com <code>https://mcp.apify.com?tools=inkset-labs/document-to-markdown</code>. Veja os <a href="examples.html#mcp">exemplos de configuração MCP</a>.</p>
+<h2 id="errors">Códigos de erro</h2>
+<p>Um item com falha tem <code>status: "error"</code> e um <code>error.code</code> desta tabela. Erros não geram eventos cobrados (a Apify cobra o evento de início, <code>apify-actor-start</code>) e um item com falha não interrompe o resto do lote.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Códigos de erro"><table><caption>Códigos de erro</caption><thead><tr><th scope="col">Código</th><th scope="col">Significado</th></tr></thead><tbody><tr><th scope="row"><code>unsupported_format</code></th><td>O tipo de arquivo não é suportado.</td></tr><tr><th scope="row"><code>too_large</code></th><td>O arquivo excede o tamanho máximo (<code>maxFileSizeMb</code>), no download ou depois dele.</td></tr><tr><th scope="row"><code>encrypted</code></th><td>O documento está protegido por senha.</td></tr><tr><th scope="row"><code>corrupt</code></th><td>O arquivo está danificado ou não pode ser lido.</td></tr><tr><th scope="row"><code>timeout</code></th><td>O download ou a conversão levou mais que o permitido (<code>timeoutSecs</code>), ou o conversor continuou ocupado. Em standby, também quando outras requisições em andamento mantiveram reservado o resto do seu limite de cobrança por mais de 2 minutos, ou quando a resposta não ficou pronta 4,5 minutos após a requisição (HTTP 504; tente de novo), ou quando o corpo da requisição não chegou a tempo (HTTP 408).</td></tr><tr><th scope="row"><code>empty</code></th><td>O arquivo está vazio ou não foi possível extrair texto, nem com OCR.</td></tr><tr><th scope="row"><code>invalid_input</code></th><td>O input ou o corpo da requisição não é válido (por exemplo, sem nenhum documento).</td></tr><tr><th scope="row"><code>invalid_url</code></th><td>A URL está malformada ou não é <code>http</code>/<code>https</code>.</td></tr><tr><th scope="row"><code>blocked_url</code></th><td>A URL aponta para um endereço privado, loopback ou de metadados.</td></tr><tr><th scope="row"><code>robots_disallowed</code></th><td>O <code>robots.txt</code> do site não permite a URL.</td></tr><tr><th scope="row"><code>too_many_redirects</code></th><td>Mais de 5 redirecionamentos.</td></tr><tr><th scope="row"><code>download_failed</code></th><td>Não foi possível baixar o arquivo (erro de rede ou do servidor).</td></tr><tr><th scope="row"><code>not_found</code></th><td>O registro do key-value store não existe ou (standby) o caminho não existe (HTTP 404).</td></tr><tr><th scope="row"><code>charge_limit_reached</code></th><td>O que resta do seu limite de cobrança não cobre este documento, nem sem outros documentos em andamento, então ele não é entregue e não gera eventos. Antes de converter, o Actor verifica o caso mais caro dele (cada página que pode precisar de OCR, ou seja, páginas digitalizadas e imagens, no limite de palavras). Um documento com até 3 dessas páginas cujo caso mais caro não cabe é convertido mesmo assim se o que resta cobre o custo habitual dele (até 500 palavras por página OCR), e depois é verificado pela cobrança exata, como os arquivos sem páginas (DOCX, HTML, TXT/MD, XLSX). Em standby a resposta é HTTP 402. Para convertê-lo, envie-o em uma nova execução com um limite maior: ressuscitar esta execução não tenta de novo.</td></tr><tr><th scope="row"><code>not_attempted</code></th><td>Só em execuções. A execução já tinha gasto seu tempo em servidores que não respondem e documentos que não podem ser entregues, e estava há pelo menos 2 minutos sem entregar nada, então não tentou este. Enquanto documentos continuam sendo entregues, ela segue, e deixa os mais lentos para o final. Não gera cobrança por evento. Envie-o em uma nova execução: ressuscitar esta execução não tenta de novo.</td></tr><tr><th scope="row"><code>internal</code></th><td>Erro interno inesperado. Não gera cobrança por evento; tente de novo ou informe.</td></tr><tr><th scope="row"><code>method_not_allowed</code></th><td>Somente standby: método HTTP errado para o caminho, p. ex. <code>GET /convert</code> (HTTP 405). Não é um item do dataset.</td></tr><tr><th scope="row"><code>server_busy</code></th><td>Somente standby: o servidor já tinha na memória todos os corpos de solicitações que pode guardar, e este não teve lugar em 2 minutos, ou 256 já esperavam, ou o servidor estava fechando (HTTP 503 com <code>Retry-After</code>). Não foi processado e não gera cobrança por evento; envie de novo mais tarde.</td></tr></tbody></table></div>
+<h2 id="billing">O que é cobrado</h2>
+<p>Em uma execução normal você paga só pelos eventos abaixo, aos preços da <a href="pricing.html">página de preços</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Preços por evento (USD)"><table><caption>Preços por evento (USD)</caption><thead><tr><th scope="col">Evento</th><th scope="col">Quando é cobrado</th><th scope="col" class="num">Preço</th><th scope="col" class="num">Por 1.000</th></tr></thead><tbody><tr><th scope="row" class="event"><code>document</code></th><td>Cada documento convertido com sucesso (inclui as primeiras páginas sem OCR).</td><td class="num">US$ 0,003</td><td class="num">US$ 3,00</td></tr><tr><th scope="row" class="event"><code>extra-<wbr>page</code></th><td>Cada página sem OCR além das páginas incluídas em um documento. DOCX, HTML, TXT/Markdown e cada planilha de XLSX contam uma página a cada 3.000 caracteres.</td><td class="num">US$ 0,0003</td><td class="num">US$ 0,30</td></tr><tr><th scope="row" class="event"><code>ocr-<wbr>page</code></th><td>Cada página ou imagem que passou por OCR. Inclui até 500 palavras reconhecidas.</td><td class="num">US$ 0,004</td><td class="num">US$ 4,00</td></tr><tr><th scope="row" class="event"><code>ocr-<wbr>extra-<wbr>250-<wbr>words</code></th><td>Cada bloco iniciado de 250 palavras reconhecidas por OCR em uma página, além das primeiras 500 (páginas densas, como as de um jornal). No máximo 24 por página.</td><td colspan="2" class="price-text">US$ 0,003 a cada 250 palavras (US$ 0,012 a cada 1.000 palavras além das primeiras 500 de uma página)</td></tr></tbody></table></div>
+<p>Cada documento convertido com sucesso é cobrado depois que o item é salvo: um evento <code>document</code> (US$ 0,003, inclui 10 páginas sem OCR), um evento <code>extra-page</code> por página adicional sem OCR, um evento <code>ocr-page</code> por página que passou por OCR (até 500 palavras reconhecidas) e um evento <code>ocr-extra-250-words</code> por bloco iniciado de 250 palavras além delas em páginas densas. DOCX, HTML, TXT/Markdown e cada aba de XLSX contam uma página a cada 3.000 caracteres. A fatura acima custa US$ 0,007. Se você atingir o seu limite de gasto, o Actor para e registra um aviso. Veja os <a href="pricing.html">preços</a>.</p>
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Ferramentas para agentes de IA: documentos difíceis e dados públicos da América Latina e da Península Ibérica, prontos para LLM. Sem rastreadores nem cookies.</p>
+<nav aria-label="Jurídico e contato">
+<ul class="footer-links">
+<li><a href="../../../pt/privacy.html">Privacidade</a></li>
+<li><a href="../../../pt/terms.html">Termos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contato</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

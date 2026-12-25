@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF a Markdown y texto para IA: OCR, Word, Excel e imágenes · Inkset Labs</title>
+<meta name="description" content="Actor de Apify para agentes de IA y pipelines RAG: PDF, Office y escaneos a Markdown y JSON limpios, con OCR en español y portugués, entidades normalizadas y validación de CPF/CNPJ/RUT/CUIT/DNI. Pago por documento.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/actors/document-to-markdown/">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/document-to-markdown/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="PDF a Markdown y texto para IA: OCR, Word, Excel e imágenes · Inkset Labs">
+<meta property="og:description" content="Actor de Apify para agentes de IA y pipelines RAG: PDF, Office y escaneos a Markdown y JSON limpios, con OCR en español y portugués, entidades normalizadas y validación de CPF/CNPJ/RUT/CUIT/DNI. Pago por documento.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/actors/document-to-markdown/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../es/index.html">Inicio</a></li>
+<li><a href="index.html" aria-current="page">Resumen</a></li>
+<li><a href="docs.html">Documentación</a></li>
+<li><a href="pricing.html">Precios</a></li>
+<li><a href="examples.html">Ejemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/document-to-markdown/index.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../../pt/actors/document-to-markdown/index.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="hero-title">
+<h1 id="hero-title">PDF a Markdown y texto para IA</h1>
+<p class="lead">Una llamada a la API convierte PDF, archivos de Office y páginas escaneadas en Markdown limpio, texto plano, chunks y entidades estructuradas para agentes de IA y pipelines RAG. Eliges el perfil de salida, al mismo precio: agent (Markdown y entidades, la menor cantidad de tokens), rag (chunks) o full. OCR afinado para español y portugués, sin GPU y sin modelos que alojar.</p>
+<p class="price-from">Desde US$0,003 por documento</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/document-to-markdown">Probar en Apify<span class="visually-hidden">: PDF a Markdown y texto para IA</span></a>
+<a class="button" href="docs.html">Leer la documentación</a>
+<a class="button" href="examples.html">Ver ejemplos</a>
+<a class="button" href="pricing.html">Precios</a>
+</div>
+</section>
+<section aria-labelledby="why">
+<h2 id="why">Por qué lo usan agentes y pipelines RAG</h2>
+<ul class="grid">
+<li class="card"><h3>Una llamada, muchos formatos</h3><p>PDF con texto, PDF escaneado, DOCX, PPTX, XLSX, HTML, TXT/MD e imágenes JPG/PNG/TIFF/WEBP. El formato se detecta por los bytes del archivo.</p></li>
+<li class="card"><h3>OCR en español y portugués</h3><p>Tesseract con <code>spa+por+eng</code>, aplicado solo a páginas sin capa de texto: no pagas OCR que no necesitas.</p></li>
+<li class="card"><h3>Listo para tu ventana de contexto</h3><p>Markdown con encabezados, listas y tablas, texto plano, texto por página y chunks del tamaño de tus tokens con offsets y número de página.</p></li>
+<li class="card"><h3>Entidades confiables</h3><p>Montos (<code>R$ 1.234,56</code>, <code>$ 12.990</code>), fechas (<code>15 de marzo de 2025</code>) e identificadores con validación de dígito verificador: CPF, CNPJ, RUT, CUIT, DNI/NIE.</p></li>
+<li class="card"><h3>Determinístico primero</h3><p>Los parsers y validadores son código, no un LLM. Mismo archivo, mismo contenido: texto, tablas, chunks y entidades son determinísticos (solo varían los tiempos de <code>stats</code>), con un costo predecible por ejecución.</p></li>
+<li class="card"><h3>API, MCP y no-code</h3><p>Ejecuciones por lote con la API de Apify, un endpoint <code>POST /convert</code> de baja latencia, el servidor MCP oficial de Apify para agentes, y n8n o Make.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">Cómo funciona</h2>
+<ol>
+<li>Envías URLs de documentos (o archivos en base64 al endpoint standby).</li>
+<li>El Actor detecta el formato, extrae texto y tablas, y aplica OCR solo donde una página no tiene texto.</li>
+<li>Recibes un ítem JSON por documento: Markdown, texto, páginas, tablas, chunks, entidades, metadatos y avisos. Revisa la <a href="docs.html#output">referencia de salida</a>.</li>
+</ol>
+</section>
+
+<section aria-labelledby="price-teaser">
+<h2 id="price-teaser">Pagas por documento, no por servidor</h2>
+<p>US$0,003 por documento convertido (incluye hasta 10 páginas sin OCR) y US$0,004 por página que necesita OCR (hasta 500 palabras reconocidas; las páginas más densas suman US$0,003 cada 250 palabras). Los documentos con error no generan cargos por evento; Apify sí cobra su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado.</p>
+<p>Por ejemplo, 1.000 PDF de 5 páginas con texto cuestan US$3,00 y 100 escaneos de 3 páginas cuestan US$1,50. <a href="pricing.html">Todos los precios</a>.</p>
+</section>
+
+<section aria-labelledby="guides">
+<h2 id="guides">Guías de este Actor</h2>
+<ul class="guide-list"><li><a href="../../../es/guides/scanned-pdf-to-text.html">Extraer texto de un PDF escaneado en español</a>. OCR en español con tildes y ñ, sobre una factura escaneada: qué leyó bien, en qué se equivocó y cuánto cuesta.</li><li><a href="../../../es/guides/invoice-pdf-tax-ids-amounts.html">Extraer RUT, CUIT, montos y fechas de facturas PDF</a>. De una factura escaneada a JSON con dígitos verificadores comprobados, montos como números y fechas ISO.</li><li><a href="../../../es/guides/pdf-to-markdown-for-rag.html">Convertir PDF a Markdown para RAG</a>. Chunks con número de página listos para embeddings, o el Markdown completo si prefieres cortarlo tú.</li><li><a href="../../../es/guides/word-excel-to-markdown.html">Convertir Word y Excel a Markdown</a>. Una boleta de Word y una hoja de Excel convertidas de verdad, y la lista de lo que se pierde en el camino.</li></ul>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

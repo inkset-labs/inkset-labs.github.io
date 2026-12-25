@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios · PDF a Markdown y texto para IA · Inkset Labs</title>
+<meta name="description" content="Precios por evento de PDF a Markdown y texto para IA, un Actor de Apify de Inkset Labs, con el precio de cada evento. PDF (también escaneados), archivos de Office e imágenes a Markdown limpio, texto, chunks y entidades validadas, con OCR afinado para español y portugués.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/actors/document-to-markdown/pricing.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/document-to-markdown/pricing.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/document-to-markdown/pricing.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/document-to-markdown/pricing.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/document-to-markdown/pricing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Precios · PDF a Markdown y texto para IA · Inkset Labs">
+<meta property="og:description" content="Precios por evento de PDF a Markdown y texto para IA, un Actor de Apify de Inkset Labs, con el precio de cada evento. PDF (también escaneados), archivos de Office e imágenes a Markdown limpio, texto, chunks y entidades validadas, con OCR afinado para español y portugués.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/actors/document-to-markdown/pricing.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../../es/index.html">Inicio</a></li>
+<li><a href="index.html">Resumen</a></li>
+<li><a href="docs.html">Documentación</a></li>
+<li><a href="pricing.html" aria-current="page">Precios</a></li>
+<li><a href="examples.html">Ejemplos</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../../actors/document-to-markdown/pricing.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../../pt/actors/document-to-markdown/pricing.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Precios: PDF a Markdown y texto para IA</h1>
+<p class="lead">Pago por evento en Apify: en una ejecución normal pagas por los eventos de abajo, no por tiempo de cómputo. Si un Actor tiene servidor en tiempo real (Standby) y lo usas, Apify también te cobra el uso de plataforma, incluido el tiempo ocioso.</p>
+<p class="price-from">Desde US$0,003 por documento</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Precios por evento (USD)"><table><caption>Precios por evento (USD)</caption><thead><tr><th scope="col">Evento</th><th scope="col">Cuándo se cobra</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Por 1.000</th></tr></thead><tbody><tr><th scope="row" class="event"><code>document</code></th><td>Cada documento convertido con éxito (incluye las primeras páginas sin OCR).</td><td class="num">US$0,003</td><td class="num">US$3,00</td></tr><tr><th scope="row" class="event"><code>extra-<wbr>page</code></th><td>Cada página sin OCR por encima de las páginas incluidas en un documento. DOCX, HTML, TXT/Markdown y cada hoja de XLSX cuentan una página cada 3.000 caracteres.</td><td class="num">US$0,0003</td><td class="num">US$0,30</td></tr><tr><th scope="row" class="event"><code>ocr-<wbr>page</code></th><td>Cada página o imagen que pasó por OCR. Incluye hasta 500 palabras reconocidas.</td><td class="num">US$0,004</td><td class="num">US$4,00</td></tr><tr><th scope="row" class="event"><code>ocr-<wbr>extra-<wbr>250-<wbr>words</code></th><td>Cada bloque iniciado de 250 palabras reconocidas por OCR en una página, sobre sus primeras 500 (páginas densas, como las de un diario). Máximo 24 por página.</td><td colspan="2" class="price-text">US$0,003 cada 250 palabras (US$0,012 cada 1.000 palabras sobre las primeras 500 de una página)</td></tr></tbody></table></div>
+<div class="cta"><a class="button primary" href="https://apify.com/inkset-labs/document-to-markdown">Probar en Apify<span class="visually-hidden">: PDF a Markdown y texto para IA</span></a></div>
+<p class="muted">Los precios se leen del mismo <code>pay_per_event.json</code> con que se publica el Actor. La página de Apify Store siempre muestra el precio que pagas.</p>
+<h2 id="examples">Ejemplos de costo</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Ejemplos de costo">
+<table>
+<caption>Costo estimado por lote</caption>
+<thead><tr><th scope="col">Lote</th><th scope="col">Eventos</th><th scope="col" class="num">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.000 PDF con texto, 5 páginas cada uno</th><td>1.000 × <code>document</code></td><td class="num">US$3,00</td></tr>
+<tr><th scope="row">100 PDF escaneados, 3 páginas cada uno</th><td>100 × <code>document</code> + 300 × <code>ocr-page</code></td><td class="num">US$1,50</td></tr>
+<tr><th scope="row">200 informes con texto, 30 páginas cada uno</th><td>200 × <code>document</code> + 4.000 × <code>extra-page</code></td><td class="num">US$1,80</td></tr>
+<tr><th scope="row">1 factura: 1 página con texto + 1 escaneada</th><td>1 × <code>document</code> + 1 × <code>ocr-page</code></td><td class="num">US$0,007</td></tr>
+<tr><th scope="row">1 diario escaneado: 4 páginas densas, unas 9.500 palabras</th><td>1 × <code>document</code> + 4 × <code>ocr-page</code> + 33 × <code>ocr-extra-250-words</code></td><td class="num">US$0,118</td></tr>
+<tr><th scope="row">1 archivo Word de 300.000 caracteres (100 páginas equivalentes)</th><td>1 × <code>document</code> + 90 × <code>extra-page</code></td><td class="num">US$0,03</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="rules">Cómo se cobra</h2>
+<ul>
+<li>El evento <code>document</code> incluye las primeras 10 páginas sin OCR. DOCX, HTML, TXT/Markdown y cada hoja de XLSX no tienen páginas reales, así que cuentan una página cada 3.000 caracteres (mínimo una).</li>
+<li>Cada <code>ocr-page</code> incluye hasta 500 palabras reconocidas, lo que cubre la mayoría de los escaneos y facturas. Las páginas más densas, como las de un diario, suman un <code>ocr-extra-250-words</code> por cada bloque iniciado de 250 palabras sobre esas 500, con un máximo de 24 por página (6.500 palabras).</li>
+<li>El OCR solo corre cuando una página no tiene capa de texto (con <code>ocr: "auto"</code>), así que los PDF digitales nunca pagan OCR.</li>
+<li>Usa <code>maxPages</code> o <code>pageRange</code> para acotar el costo de documentos largos.</li>
+<li>Apify te deja fijar un cobro máximo por ejecución. Antes de convertir un documento, el Actor revisa que lo que queda alcance para su caso más caro: cada página que puede necesitar OCR (páginas escaneadas e imágenes, no las páginas de PDF con capa de texto) al tope de palabras. Si otros documentos en curso tienen reservada parte de lo que queda, espera a que se cobren; solo si el documento no alcanza ni sin otros en curso devuelve <code>charge_limit_reached</code>. Un escaneo chico (hasta 3 páginas que pueden necesitar OCR) cuyo caso más caro no alcanza se convierte igual si lo que queda paga su costo habitual (hasta 500 palabras por página OCR), así que una factura escaneada de 1 página (US$0,007) funciona con un tope muy por debajo de su caso más caro; se entrega y se cobra solo si su cobro exacto alcanza.</li>
+<li>Apify cobra su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado (US$0,0001 por ejecución con la memoria por defecto), aunque fallen todos los documentos; los documentos con error no suman eventos de este Actor.</li>
+</ul>
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extrair texto de PDF digitalizado em português com OCR</title>
+<meta name="description" content="Transforme um PDF digitalizado em texto e Markdown com OCR em português. Resultado real de uma nota fiscal, com os erros, preço por página e limites.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/pt/guides/scanned-pdf-to-text.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/scanned-pdf-to-text.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/scanned-pdf-to-text.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/scanned-pdf-to-text.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/guides/scanned-pdf-to-text.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Extrair texto de PDF digitalizado em português com OCR">
+<meta property="og:description" content="Transforme um PDF digitalizado em texto e Markdown com OCR em português. Resultado real de uma nota fiscal, com os erros, preço por página e limites.">
+<meta property="og:url" content="https://inkset-labs.github.io/pt/guides/scanned-pdf-to-text.html">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../pt/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../pt/index.html">Início</a></li>
+<li><a href="../../pt/index.html#guides">Guias</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../guides/scanned-pdf-to-text.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><a href="../../es/guides/scanned-pdf-to-text.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><span aria-current="true" title="Português">PT</span></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="Trilha de navegação"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../pt/index.html"><span itemprop="name">Início</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../pt/actors/document-to-markdown/index.html"><span itemprop="name">PDF para Markdown e texto para IA</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../pt/guides/scanned-pdf-to-text.html" aria-current="page"><span itemprop="name">Extrair texto de PDF digitalizado em português</span></a><meta itemprop="position" content="3"></li></ol></nav>
+<h1>Extrair texto de PDF digitalizado em português</h1>
+<p class="lead">Um PDF digitalizado é uma foto da página: não dá para buscar nem copiar o texto. Este Actor da Apify lê a imagem com OCR em português, com acentos e cedilha, e devolve texto e Markdown para usar em uma planilha, um buscador ou um modelo de IA.</p>
+<p class="price-from">US$ 0,007 por uma digitalização de uma página, US$ 0,083 por uma de 20</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/document-to-markdown">Testar na Apify<span class="visually-hidden">: PDF para Markdown e texto para IA</span></a>
+<a class="button" href="../../pt/actors/document-to-markdown/docs.html">Ler a documentação</a>
+<a class="button" href="../../pt/actors/document-to-markdown/examples.html">API, n8n e Make</a>
+</div>
+<h2 id="need-ocr">O seu PDF precisa de OCR?</h2>
+<p>Abra o arquivo e tente selecionar uma palavra. Se não conseguir, é uma digitalização e precisa de OCR. Se conseguir, o texto já está no arquivo.</p>
+<p>Você não precisa separá-los antes: com <code>ocr: "auto"</code>, que é o padrão, o Actor decide página por página. Em um contrato digital com um anexo digitalizado, só o anexo passa por OCR e só o anexo paga OCR.</p>
+
+<h2 id="example">Exemplo real: uma nota fiscal digitalizada</h2>
+<p>O documento é <a href="../../samples/nota-fiscal-digitalizada-pt.pdf">nota-fiscal-digitalizada-pt.pdf</a>, uma página inclinada e com ruído, como sai de um scanner de escritório. Os dados são fictícios.</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [{"url": "https://inkset-labs.github.io/samples/nota-fiscal-digitalizada-pt.pdf"}],
+  "outputProfile": "full"
+}</code></pre>
+<h3>Resultado: campo <code>markdown</code></h3>
+<pre class="sample soft-wrap" tabindex="0"><code>Nota fiscal NF-8600
+
+Nota fiscal emitida em 23/03/2023 por Oficina Fictícia ME, CNP)
+99.999.999/0001-91, para Distribuidora de Exemplo Ltda., com vencimento em 6 de outubro de 2023. Valor dos serviços R$ 27.055,86 e impostos retidos R$ 674,86.
+
+Responsável pelo pedido: CPF 123.456.789-09. O CPF 123.456.789-00 e o CNP) 99.999.999/0001-90 foram recusados na conferência.
+
+Produto Quantidade Preço unitário Subtotal
+Cadeira ergonômica 10 R$ 358,88 R$ 3.588,80
+Cabo HDMI dois metros 9 R$ 775,64 R$ 6.980,76
+Resma papel A4 8 R$ 143,59 R$ 1.148,72
+Serviço de manutenção 11 R$ 457,43 R$ 5.031,73
+Total R$ 16.750,01
+
+A importação feita por Laticínios Fictícios S.A. somou US$ 17,172.00 com pagamento em 17-07-2023. Além disso, o fornecedor manterá a confidencialidade das informações recebidas.</code></pre>
+<h3>Dados da leitura (alguns campos)</h3>
+<pre class="sample" tabindex="0"><code>{
+  "status": "ok",
+  "language": "pt",
+  "pageCount": 1,
+  "ocrPageCount": 1,
+  "tables": [],
+  "warnings": [],
+  "pages": [{"number": 1, "ocr": true, "ocrConfidence": 0.9488, "charCount": 788}]
+}</code></pre>
+<p><code>ocrConfidence</code> vai de 0 a 1 e diz o quanto a leitura de cada página foi segura. Abaixo de 0,6 o item traz um aviso em <code>warnings</code>, útil para mandar essas páginas para revisão.</p>
+<ul><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/ocr-portugues-nota-fiscal">Executar na Apify esta nota fiscal digitalizada</a></li><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/scanned-invoice-ocr-spanish">Executar na Apify uma fatura digitalizada em espanhol</a></li></ul>
+<p>É preciso ter uma conta na Apify, e a execução é cobrada nela.</p>
+
+<h2 id="errors">O que leu bem e onde errou</h2>
+<p>Como a nota é nossa, comparamos o resultado com o texto original. Acentos, cedilha, nomes, valores, datas e números de documento saíram certos. A única diferença está na palavra <code>CNPJ</code>, lida as duas vezes como <code>CNP)</code>. Os dois números de CNPJ foram reconhecidos mesmo assim, porque o Actor os encontra pelo formato.</p>
+<p>Além disso, a tabela de produtos saiu como linhas de texto e não como tabela (<code>tables</code> está vazio). É o normal em digitalizações: <strong>se você precisa das linhas e colunas exatas de uma tabela digitalizada, este Actor não garante isso.</strong></p>
+
+<h2 id="options">Opções que vale conhecer</h2>
+<ul>
+<li><code>outputProfile: "full"</code> acrescenta o texto página por página (<code>pages</code>), com a confiança de cada uma. Custa o mesmo que os outros perfis.</li>
+<li><code>languages</code> vem como <code>spa+por+eng</code>. Se tudo está em português, pode deixar só <code>por</code>.</li>
+<li><code>pageRange: "1-5,8"</code> processa só essas páginas, e você paga só por elas.</li>
+<li><code>ocr: "always"</code> serve para PDFs com uma camada de texto ruim, de um OCR anterior.</li>
+</ul>
+
+<h2 id="cost">Quanto custa</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Quanto custa">
+<table>
+<thead><tr><th scope="col">Caso</th><th scope="col" class="num">Custo</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 digitalização de uma página</th><td class="num">US$ 0,007</td></tr>
+<tr><th scope="row">1 digitalização de 20 páginas</th><td class="num">US$ 0,083</td></tr>
+<tr><th scope="row">1.000 notas digitalizadas de uma página</th><td class="num">US$ 7,00</td></tr>
+<tr><th scope="row">1 página de jornal com cerca de 3.000 palavras</th><td class="num">US$ 0,037</td></tr>
+</tbody>
+</table>
+</div>
+<p>Cada página com OCR inclui 500 palavras; as mais densas somam US$ 0,003 por bloco de 250. Os itens que terminam em erro não somam eventos deste Actor. A Apify cobra também o evento padrão de início (<code>apify-actor-start</code>), US$ 0,00005 por GB de memória iniciado: US$ 0,0001 por execução com a memória padrão deste Actor. <a href="../../pt/actors/document-to-markdown/pricing.html">Todos os preços</a>.</p>
+
+<h2 id="limits">Limites</h2>
+<ul>
+<li>Não lê escrita à mão, assinaturas nem carimbos de forma confiável.</li>
+<li>Digitalizações borradas, escuras ou com várias colunas podem sair com erros ou com a ordem de leitura misturada.</li>
+<li>Devolve texto e dados, não um PDF pesquisável.</li>
+<li>O arquivo precisa estar em uma URL pública. Se ele está no seu computador, envie em base64 ao <a href="../../pt/actors/document-to-markdown/docs.html#standby">endpoint <code>POST /convert</code></a>.</li>
+<li>Até 200 páginas e 120 segundos por documento, por padrão; os dois podem ser aumentados.</li>
+</ul>
+<p>O OCR roda dentro do próprio Actor (Tesseract): o documento não é enviado a outra API de OCR ou de IA. Se você tem poucos arquivos e usa o terminal, o OCRmyPDF faz OCR de graça no seu computador; o Actor vale a pena quando são muitos, chegam automaticamente ou quem lê é outro programa.</p>
+
+<h2 id="try">Experimente</h2>
+<p>Abra o Actor na Apify, mude o input para JSON, cole o desta página e inicie a execução: as amostras são públicas, então você obtém este mesmo resultado antes de usar os seus arquivos. Para automatizar, há <a href="../../pt/actors/document-to-markdown/examples.html">exemplos prontos para copiar</a> com a API, Python, JavaScript, MCP, n8n e Make.</p>
+<h2 id="related">Guias relacionados</h2>
+<ul class="guide-list"><li><a href="../../pt/guides/invoice-pdf-tax-ids-amounts.html">Extrair CNPJ, CPF, valores e datas de notas fiscais em PDF</a>. De uma nota fiscal em PDF a JSON com dígitos verificadores conferidos, valores como números e datas ISO.</li><li><a href="../../pt/guides/pdf-to-markdown-for-rag.html">Converter PDF para Markdown para RAG</a>. Chunks com número da página prontos para embeddings, ou o Markdown completo se você prefere dividir por conta própria.</li><li><a href="../../pt/guides/download-pdfs-from-url-list.html">Baixar vários PDFs de uma lista de links</a>. De uma coluna de links aos arquivos e a um ZIP, com o motivo de cada link que falhou.</li></ul>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Ferramentas para agentes de IA: documentos difíceis e dados públicos da América Latina e da Península Ibérica, prontos para LLM. Sem rastreadores nem cookies.</p>
+<nav aria-label="Jurídico e contato">
+<ul class="footer-links">
+<li><a href="../../pt/privacy.html">Privacidade</a></li>
+<li><a href="../../pt/terms.html">Termos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contato</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

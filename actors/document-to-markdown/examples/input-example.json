@@ -1,0 +1,12 @@
+{
+  "urls": [
+    { "url": "https://inkset-labs.github.io/samples/factura-escaneada-es.pdf" },
+    { "url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf" }
+  ],
+  "outputProfile": "agent",
+  "ocr": "auto",
+  "languages": "spa+por+eng",
+  "maxPages": 200,
+  "extractTables": true,
+  "extractEntities": true
+}

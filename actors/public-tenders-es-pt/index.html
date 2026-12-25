@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Tenders Spain &amp; Brazil: PLACSP, PNCP, Editais · Inkset Labs</title>
+<meta name="description" content="Apify Actor for AI agents and bid teams: search official open data from Spain (PLACSP) and Brazil (PNCP), normalized to one JSON schema with ISO dates, amounts with currency and source attribution. Pay per tender.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/public-tenders-es-pt/">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/public-tenders-es-pt/">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/public-tenders-es-pt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Public Tenders Spain &amp; Brazil: PLACSP, PNCP, Editais · Inkset Labs">
+<meta property="og:description" content="Apify Actor for AI agents and bid teams: search official open data from Spain (PLACSP) and Brazil (PNCP), normalized to one JSON schema with ISO dates, amounts with currency and source attribution. Pay per tender.">
+<meta property="og:url" content="https://inkset-labs.github.io/actors/public-tenders-es-pt/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../index.html">Inkset Labs</a>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="../../index.html">Home</a></li>
+<li><a href="index.html" aria-current="page">Overview</a></li>
+<li><a href="docs.html">Docs</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="examples.html">Examples</a></li>
+</ul>
+</nav>
+<nav aria-label="Language">
+<ul class="langs">
+<li><span aria-current="true" title="English">EN</span></li>
+<li><a href="../../es/actors/public-tenders-es-pt/index.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><a href="../../pt/actors/public-tenders-es-pt/index.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<section aria-labelledby="hero-title">
+<h1 id="hero-title">Public Tenders Spain &amp; Brazil</h1>
+<p class="lead">One call searches the official open data of Spain and Brazil and returns every tender in the same JSON shape: buyer, object, CPV, amounts with currency, ISO dates, status, deadline and document links. Monitor mode sends only what is new since the last run.</p>
+<p class="price-from">From $0.002 per tender</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/public-tenders-es-pt">Try it on Apify<span class="visually-hidden">: Public Tenders Spain &amp; Brazil</span></a>
+<a class="button" href="docs.html">Read the docs</a>
+<a class="button" href="examples.html">See examples</a>
+<a class="button" href="pricing.html">Pricing</a>
+</div>
+</section>
+<section aria-labelledby="why">
+<h2 id="why">What it does for you</h2>
+<ul class="grid">
+<li class="card"><h3>One shape for two countries</h3><p>Buyer, object, amounts with their currency, ISO dates, status, deadline and links come in the same fields for Spain and Brazil, with the source's own codes next to the normalized ones.</p></li>
+<li class="card"><h3>Keywords in Spanish and Portuguese</h3><p>They are searched in the title, the description and the buyer, ignoring accents and case: <code>manutencao</code> finds <code>manutenção</code>.</p></li>
+<li class="card"><h3>Filters for real searches</h3><p>Amount, region, status and dates in both countries. In Spain also by CPV code, the European classification of contracts; Brazil does not publish it.</p></li>
+<li class="card"><h3>Only what is new, if you ask</h3><p>With monitor mode and an Apify schedule, each run delivers only the tenders that earlier runs did not. The state stays in your own Apify account.</p></li>
+<li class="card"><h3>Brazilian editais as Markdown</h3><p>With <code>includeDocuments</code> it also converts the documents of each tender. By default it does not download the Spanish ones, because their hosts disallow it in robots.txt: you get the links.</p></li>
+<li class="card"><h3>Official open data, with its license</h3><p>Every tender carries its source, license and attribution text. If you republish the data, keep them.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Where the data comes from</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Where the data comes from">
+<table>
+<thead><tr><th scope="col">Country</th><th scope="col">Source</th><th scope="col">How fresh it is</th></tr></thead>
+<tbody>
+<tr><th scope="row">Spain</th><td>PLACSP, open data of the Ministerio de Hacienda</td><td>The official feed is rebuilt about once a day and sometimes stops for days. We check it every 4 hours, and each run says until when it is up to date</td></tr>
+<tr><th scope="row">Brazil</th><td>PNCP, public query API</td><td>What is on the portal at the time of the run</td></tr>
+</tbody>
+</table>
+</div>
+<p>Inkset Labs has no link with either government, and neither of them endorses this Actor.</p>
+</section>
+
+<section aria-labelledby="example">
+<h2 id="example">Example</h2>
+<p>Open cleaning tenders in both countries, from 50,000 euros or reais:</p>
+<pre tabindex="0"><code>{
+  "countries": ["ES", "BR"],
+  "keywords": ["limpieza", "limpeza"],
+  "statuses": ["open"],
+  "minAmount": 50000,
+  "maxItems": 50
+}</code></pre>
+<p>What a tender looks like: part of a real one from Brazil, from another search.</p>
+<pre tabindex="0"><code>{
+  "source": "pncp",
+  "country": "BR",
+  "status": "ok",
+  "title": "contratação a contratação de emissora de rádio FM, com disponibilização simultânea…",
+  "tenderStatus": "open",
+  "procedureType": "open",
+  "procedureTypeRaw": "Pregão - Eletrônico",
+  "buyer": { "name": "MUNICIPIO DE DIAMANTE DO SUL", "region": "PR" },
+  "estimatedValue": { "amount": 129526.8, "currency": "BRL", "taxIncluded": null },
+  "dates": { "published": "2026-12-15T00:00:02-03:00", "submissionDeadline": "2026-12-28T08:00:01-03:00" },
+  "attribution": { "text": "Fonte: Portal Nacional de Contratações Públicas (PNCP)" }
+}
+</code></pre>
+<p>Every field is in the <a href="docs.html#output">output reference</a>.</p>
+<ul><li><a href="https://apify.com/inkset-labs/public-tenders-es-pt/examples/licitaciones-limpieza-espana">Search open cleaning tenders in Spain on Apify</a></li><li><a href="https://apify.com/inkset-labs/public-tenders-es-pt/examples/obras-madrid-licitaciones">Search open construction tenders in Madrid on Apify</a></li><li><a href="https://apify.com/inkset-labs/public-tenders-es-pt/examples/licitacoes-ti-brasil">Search open tenders in Brazil that mention software or informática on Apify</a></li></ul>
+<p>You need an Apify account, and the run is charged to it.</p>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Only Spain and Brazil. Without <code>dateFrom</code>, a search covers what was published in the last 7 days.</li>
+<li>In Spain you can search open tenders updated in the last 90 days, or the last 30 with any other status.</li>
+<li>In Brazil, <code>open</code> also brings the tenders already published that open for bids later. They come as <code>announced</code>, with their opening date and deadline.</li>
+<li>The Brazilian API can only be read slowly: about 20 pages a minute, with 50 tenders each. A search reads at most 60 pages. That is about one quiet working day of all of Brazil, or a week of almost any state; split São Paulo into a few days at a time.</li>
+<li>A monitor of all of Brazil needs 2 runs a day to keep up. For one state, 1 is enough.</li>
+<li>Some days the Brazilian API is very slow or does not answer. A search can take several minutes, or end with a warning before reading everything.</li>
+<li>A search can find nothing: it depends on what buyers publish.</li>
+<li>Amounts are not converted between euros and reais. A tender without a published value is left out if you filter by amount.</li>
+<li>There is no OCR: scanned pages of an edital give no text.</li>
+</ul>
+</section>
+
+<section aria-labelledby="price-teaser">
+<h2 id="price-teaser">Pay per tender delivered</h2>
+<p>$0.002 per tender: 1,000 tenders cost $2.00. A search that finds nothing adds no <code>tender</code> event, and converting documents is charged apart. Items that end in an error add no events of this Actor. Apify also charges its standard run-start event (<code>apify-actor-start</code>), $0.00005 per started GB of memory: $0.00005 per run with the default memory of this Actor. <a href="pricing.html">Full pricing</a>.</p>
+</section>
+
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Tools for AI agents: hard documents and public data from Latin America and Iberia, ready for LLMs. No trackers, no cookies.</p>
+<nav aria-label="Legal and contact">
+<ul class="footer-links">
+<li><a href="../../privacy.html">Privacy</a></li>
+<li><a href="../../terms.html">Terms</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contact</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

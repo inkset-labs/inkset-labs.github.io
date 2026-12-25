@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir PDF a Markdown para RAG: chunks con su página</title>
+<meta name="description" content="De PDF a Markdown o a chunks listos para embeddings, con número de página, idioma y OCR en español. Salida real, código Python, precio y límites.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/guides/pdf-to-markdown-for-rag.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/pdf-to-markdown-for-rag.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/pdf-to-markdown-for-rag.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/pdf-to-markdown-for-rag.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/guides/pdf-to-markdown-for-rag.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Convertir PDF a Markdown para RAG: chunks con su página">
+<meta property="og:description" content="De PDF a Markdown o a chunks listos para embeddings, con número de página, idioma y OCR en español. Salida real, código Python, precio y límites.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/guides/pdf-to-markdown-for-rag.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../es/index.html">Inicio</a></li>
+<li><a href="../../es/index.html#guides">Guías</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../guides/pdf-to-markdown-for-rag.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../pt/guides/pdf-to-markdown-for-rag.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="Ruta de navegación"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/index.html"><span itemprop="name">Inicio</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/actors/document-to-markdown/index.html"><span itemprop="name">PDF a Markdown y texto para IA</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/guides/pdf-to-markdown-for-rag.html" aria-current="page"><span itemprop="name">Convertir PDF a Markdown para RAG</span></a><meta itemprop="position" content="3"></li></ol></nav>
+<h1>Convertir PDF a Markdown para RAG</h1>
+<p class="lead">Para que un modelo responda con tus PDF primero hay que sacar el texto en orden, cortarlo en trozos del tamaño adecuado y recordar de qué página salió cada uno. Este Actor de Apify hace los tres pasos en una llamada, también con PDF escaneados en español o portugués.</p>
+<p class="price-from">US$0,003 por PDF con texto de hasta 10 páginas</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/document-to-markdown">Probar en Apify<span class="visually-hidden">: PDF a Markdown y texto para IA</span></a>
+<a class="button" href="../../es/actors/document-to-markdown/docs.html">Leer la documentación</a>
+<a class="button" href="../../es/actors/document-to-markdown/examples.html">API, n8n y Make</a>
+</div>
+<h2 id="profile">¿Markdown completo o chunks?</h2>
+<p>El campo <code>outputProfile</code> decide qué recibes. El precio es el mismo.</p>
+<ul>
+<li><strong><code>agent</code></strong> (por defecto): el documento entero en Markdown, más tablas y entidades. Úsalo si cabe en el contexto del modelo o si ya tienes tu propio código para cortar.</li>
+<li><strong><code>rag</code></strong>: chunks con su número de página, listos para embeddings. No trae el Markdown; si quieres ambos, agrega <code>"outputFormats": ["markdown"]</code>.</li>
+<li><strong><code>full</code></strong>: todo lo anterior y el texto página por página.</li>
+</ul>
+
+<h2 id="example">Ejemplo real: un PDF en cuatro chunks</h2>
+<p>El documento es <a href="../../samples/nota-fiscal-pt.pdf">una nota fiscal brasileña de una página</a>. Con el tamaño por defecto (800 tokens) cabría en un solo chunk, así que aquí pedimos 60 para que se vea el corte.</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [{"url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf"}],
+  "outputProfile": "rag",
+  "chunkSizeTokens": 60,
+  "chunkOverlapTokens": 10
+}</code></pre>
+<p><a href="https://apify.com/inkset-labs/document-to-markdown/examples/pdf-to-rag-chunks">Ejecutar en Apify este mismo PDF y obtener sus chunks</a>. Necesitas una cuenta de Apify, y la ejecución se cobra en ella.</p>
+<h3>Resultado: campo <code>chunks</code></h3>
+<pre class="sample soft-wrap" tabindex="0"><code>[
+  {
+    "index": 0,
+    "page": 1,
+    "tokenEstimate": 60,
+    "text": "Nota fiscal NF-9575\n\nNota fiscal emitida em 23/12/2023 por Papelaria Fictícia Ltda., CNPJ 99.999.999/0001-91, para\nOficina Fictícia ME, com vencimento em 11 de fevereiro de 2023. Valor dos serviços R$ 21.864,49 e impostos retidos R$ 490,64."
+  },
+  {
+    "index": 1,
+    "page": 1,
+    "tokenEstimate": 42,
+    "text": "21.864,49 e impostos retidos R$ 490,64.\n\nResponsável pelo pedido: CPF 123.456.789-09. O CPF 123.456.789-00 e o CNPJ\n99.999.999/0001-90 foram recusados na conferência."
+  },
+  {
+    "index": 2,
+    "page": 1,
+    "tokenEstimate": 67,
+    "text": "foram recusados na conferência.\n\nProduto Quantidade Preço unitário Subtotal\nCabo HDMI dois metros 11 R$ 242,25 R$ 2.664,75\nCadeira ergonômica 3 R$ 693,65 R$ 2.080,95\nResma papel A4 3 R$ 479,53 R$ 1.438,59\nLuminária de mesa 6 R$ 654,39 R$ 3.926,34\nTotal R$ 10.110,63"
+  },
+  {
+    "index": 3,
+    "page": 1,
+    "tokenEstimate": 51,
+    "text": "654,39 R$ 3.926,34\nTotal R$ 10.110,63\n\nA importação feita por Laticínios Fictícios S.A. somou US$ 13,604.70 com pagamento em 06-12-2023. Além disso, qualquer alteração deverá ser formalizada por escrito."
+  }
+]</code></pre>
+<p>Mira el principio de cada chunk: repite el final del anterior. Ese es el solapamiento (<code>chunkOverlapTokens</code>), que evita perder una idea justo en el corte. Los cortes respetan los párrafos cuando caben.</p>
+<p>En la salida completa cada chunk trae también <code>startOffset</code> y <code>endOffset</code>, su posición en el texto.</p>
+
+<h2 id="code">Del Actor a tu base vectorial</h2>
+<p>Este script deja un registro por chunk, con la fuente, la página y el idioma como metadatos. Con eso tu respuesta puede citar “página 7 de contrato.pdf”.</p>
+<pre tabindex="0"><code># pip install "apify-client&gt;=3"
+import os
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("inkset-labs/document-to-markdown").call(
+    run_input={
+        "urls": [{"url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf"}],
+        "outputProfile": "rag",
+    }
+)
+if run is None:
+    raise SystemExit("The Actor run could not be read.")
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    if item["status"] != "ok":
+        print(item["url"], item["error"]["code"])
+        continue
+    for chunk in item["chunks"]:
+        record = {
+            "id": f"{item['fileName']}-{chunk['index']}",
+            "text": chunk["text"],
+            "metadata": {
+                "source": item["url"],
+                "page": chunk["page"],
+                "language": item["language"],
+            },
+        }
+        print(record)  # embed record["text"] and store it in your vector database</code></pre>
+
+<h2 id="quality">Qué esperar de la conversión</h2>
+<ul>
+<li><strong>Encabezados:</strong> en un PDF se deducen por el tamaño de letra. Si el título tiene el mismo tamaño que el texto, sale como párrafo.</li>
+<li><strong>Tablas:</strong> salen como tabla Markdown cuando tienen líneas dibujadas. Una tabla sin bordes, como la de este ejemplo, sale como líneas de texto en orden.</li>
+<li><strong>Páginas escaneadas:</strong> solo ellas pasan por OCR; el resto del PDF no.</li>
+<li><strong>Tokens:</strong> <code>tokenEstimate</code> es una estimación de unos 4 caracteres por token, no el conteo exacto de tu modelo. Un chunk puede pasarse un poco del tamaño pedido por el solapamiento.</li>
+<li><strong>Página:</strong> <code>page</code> es la página donde empieza el chunk, que puede terminar en la siguiente.</li>
+<li><strong>Sin LLM:</strong> con las mismas opciones y la misma versión del Actor, un archivo da el mismo texto y los mismos chunks, así que reprocesarlo no cambia tu índice.</li>
+</ul>
+
+<h2 id="cost">Cuánto cuesta</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Cuánto cuesta">
+<table>
+<thead><tr><th scope="col">Caso</th><th scope="col" class="num">Costo</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.000 PDF con texto, de 5 páginas</th><td class="num">US$3,00</td></tr>
+<tr><th scope="row">1 manual con texto, de 60 páginas</th><td class="num">US$0,018</td></tr>
+<tr><th scope="row">1 PDF mixto: 8 páginas con texto y 2 escaneadas</th><td class="num">US$0,011</td></tr>
+</tbody>
+</table>
+</div>
+<p>Los embeddings y la base vectorial van aparte: el Actor no los incluye. Los ítems que terminan en error no suman eventos de este Actor. Apify cobra además su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado: US$0,0001 por ejecución con la memoria por defecto de este Actor. <a href="../../es/actors/document-to-markdown/pricing.html">Todos los precios</a>.</p>
+
+<h2 id="alternatives">Cuándo no lo necesitas</h2>
+<p>Si ya trabajas en Python y tus PDF tienen texto, una biblioteca de código abierto como PyMuPDF4LLM o MarkItDown corre en tu equipo sin costo por documento. El Actor conviene cuando hay escaneos en español o portugués, varios formatos mezclados, o cuando quien llama es un flujo de n8n, Make o un agente por MCP y no quieres mantener un servidor.</p>
+
+<h2 id="try">Pruébalo</h2>
+<p>Abre el Actor en Apify, cambia el input a JSON, pega el de esta página e inicia la ejecución: las muestras son públicas, así que obtienes este mismo resultado antes de usar tus archivos. Para automatizarlo hay <a href="../../es/actors/document-to-markdown/examples.html">ejemplos listos para copiar</a> con la API, Python, JavaScript, MCP, n8n y Make.</p>
+<h2 id="related">Guías relacionadas</h2>
+<ul class="guide-list"><li><a href="../../es/guides/word-excel-to-markdown.html">Convertir Word y Excel a Markdown</a>. Una boleta de Word y una hoja de Excel convertidas de verdad, y la lista de lo que se pierde en el camino.</li><li><a href="../../es/guides/scanned-pdf-to-text.html">Extraer texto de un PDF escaneado en español</a>. OCR en español con tildes y ñ, sobre una factura escaneada: qué leyó bien, en qué se equivocó y cuánto cuesta.</li><li><a href="../../es/guides/download-pdfs-from-url-list.html">Descargar muchos PDF desde una lista de enlaces</a>. De una columna de enlaces a los archivos y un ZIP, con el motivo de cada enlace que falló.</li></ul>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extraer RUT, CUIT, montos y fechas de facturas PDF a JSON</title>
+<meta name="description" content="Saca RUT, CUIT, DNI, CNPJ, montos y fechas de facturas en PDF, también escaneadas, como JSON con dígito verificador. Ejemplo real, código y límites.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/es/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/guides/invoice-pdf-tax-ids-amounts.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/guides/invoice-pdf-tax-ids-amounts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Extraer RUT, CUIT, montos y fechas de facturas PDF a JSON">
+<meta property="og:description" content="Saca RUT, CUIT, DNI, CNPJ, montos y fechas de facturas en PDF, también escaneadas, como JSON con dígito verificador. Ejemplo real, código y límites.">
+<meta property="og:url" content="https://inkset-labs.github.io/es/guides/invoice-pdf-tax-ids-amounts.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../es/index.html">Inkset Labs</a>
+<nav aria-label="Principal">
+<ul class="nav">
+<li><a href="../../es/index.html">Inicio</a></li>
+<li><a href="../../es/index.html#guides">Guías</a></li>
+</ul>
+</nav>
+<nav aria-label="Idioma">
+<ul class="langs">
+<li><a href="../../guides/invoice-pdf-tax-ids-amounts.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><span aria-current="true" title="Español">ES</span></li>
+<li><a href="../../pt/guides/invoice-pdf-tax-ids-amounts.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="Ruta de navegación"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/index.html"><span itemprop="name">Inicio</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/actors/document-to-markdown/index.html"><span itemprop="name">PDF a Markdown y texto para IA</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../../es/guides/invoice-pdf-tax-ids-amounts.html" aria-current="page"><span itemprop="name">Extraer RUT, CUIT, montos y fechas de facturas PDF</span></a><meta itemprop="position" content="3"></li></ol></nav>
+<h1>Extraer RUT, CUIT, montos y fechas de facturas PDF</h1>
+<p class="lead">Envías la factura y recibes en JSON los identificadores tributarios con su dígito verificador comprobado, los montos que llevan moneda como números y las fechas en formato ISO. Lee PDF digitales y escaneados, sin plantillas ni entrenamiento.</p>
+<p class="price-from">US$0,003 por factura digital de hasta 10 páginas, US$0,007 por factura escaneada de una página</p>
+<div class="cta">
+<a class="button primary" href="https://apify.com/inkset-labs/document-to-markdown">Probar en Apify<span class="visually-hidden">: PDF a Markdown y texto para IA</span></a>
+<a class="button" href="../../es/actors/document-to-markdown/docs.html">Leer la documentación</a>
+<a class="button" href="../../es/actors/document-to-markdown/examples.html">API, n8n y Make</a>
+</div>
+<h2 id="example">Ejemplo real</h2>
+<p>La entrada es <a href="../../samples/factura-escaneada-es.pdf">una factura escaneada de una página</a>, con datos ficticios y tres identificadores incorrectos a propósito.</p>
+<h3>Input</h3>
+<pre class="sample" tabindex="0"><code>{
+  "urls": [{"url": "https://inkset-labs.github.io/samples/factura-escaneada-es.pdf"}],
+  "outputProfile": "agent"
+}</code></pre>
+<ul><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/scanned-invoice-ocr-spanish">Ejecutar esta misma factura escaneada en Apify</a></li><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/nota-fiscal-pdf-to-json">Ejecutar en Apify la nota fiscal de muestra y ver sus CNPJ y CPF</a></li><li><a href="https://apify.com/inkset-labs/document-to-markdown/examples/leer-facturas-y-boletas">Ejecutar en Apify una factura escaneada y una boleta en Word</a></li></ul>
+<p>Necesitas una cuenta de Apify, y la ejecución se cobra en ella.</p>
+<h3>Resultado: campo <code>entities</code> (los primeros cuatro montos)</h3>
+<pre class="sample" tabindex="0"><code>{
+  "ids": [
+    {"raw": "66.666.666-6", "type": "RUT", "normalized": "66666666-6", "valid": true},
+    {"raw": "23-00000000-0", "type": "CUIT", "normalized": "23000000000", "valid": true},
+    {"raw": "23-00000000-1", "type": "CUIT", "normalized": "23000000001", "valid": false},
+    {"raw": "00000000T", "type": "DNI", "normalized": "00000000T", "valid": true},
+    {"raw": "X0000000T", "type": "NIE", "normalized": "X0000000T", "valid": true},
+    {"raw": "00000000A", "type": "DNI", "normalized": "00000000A", "valid": false},
+    {"raw": "55.555.555-4", "type": "RUT", "normalized": "55555555-4", "valid": false}
+  ],
+  "amounts": [
+    {"raw": "$ 2.571.365", "value": 2571365.0, "currency": null},
+    {"raw": "$ 288.516", "value": 288516.0, "currency": null},
+    {"raw": "$ 56.521,34", "value": 56521.34, "currency": null},
+    {"raw": "4.146,75 €", "value": 4146.75, "currency": "EUR"}
+  ],
+  "dates": [
+    {"raw": "23/09/2023", "iso": "2023-09-23"},
+    {"raw": "19 de julio de 2026", "iso": "2026-07-19"},
+    {"raw": "2026-09-05", "iso": "2026-09-05"}
+  ]
+}</code></pre>
+<p>Los tres incorrectos aparecen con <code>valid: false</code>. En este escaneo el OCR leyó bien los siete. Si en otro lee mal un carácter, ese identificador puede faltar en la lista o salir como no válido: trátala como lo que se pudo leer, no como todo lo que había.</p>
+
+<h2 id="types">Qué reconoce</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Identificadores que reconoce">
+<table>
+<thead><tr><th scope="col">Tipo</th><th scope="col">País</th><th scope="col">Qué comprueba <code>valid</code></th></tr></thead>
+<tbody>
+<tr><th scope="row">RUT</th><td>Chile</td><td>Dígito verificador</td></tr>
+<tr><th scope="row">CUIT</th><td>Argentina</td><td>Dígito verificador</td></tr>
+<tr><th scope="row">DNI y NIE</th><td>España</td><td>Letra de control</td></tr>
+<tr><th scope="row">CNPJ y CPF</th><td>Brasil</td><td>Dígitos verificadores (solo CNPJ numérico)</td></tr>
+<tr><th scope="row">RFC</th><td>México</td><td>Solo el formato</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Formatos que reconoce y formatos que no</h3>
+<p>Lo que no coincide queda fuera de la lista sin aviso; sigue estando en el texto.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Formatos que reconoce y formatos que no">
+<table class="formats">
+<thead><tr><th scope="col">Dato</th><th scope="col">Lo reconoce</th><th scope="col">No lo reconoce</th></tr></thead>
+<tbody>
+<tr><th scope="row">Montos</th><td><code>$ 12.990</code>, <code>4.146,75 €</code>, <code>R$ 1.234,56</code>, <code>USD 1,234.56</code>, <code>12.990 pesos</code></td><td><code>1.234,56</code> (sin moneda)</td></tr>
+<tr><th scope="row">Fechas</th><td><code>31/12/2023</code>, <code>31-12-2023</code>, <code>2023-12-31</code>, <code>19 de julio de 2026</code></td><td><code>31/12/23</code>, <code>15 mar 2025</code>, <code>March 15, 2025</code>, <code>12/31/2023</code></td></tr>
+<tr><th scope="row">CNPJ y CPF</th><td><code>99.999.999/0001-91</code>, <code>99999999000191</code>, <code>123.456.789-09</code>, <code>12345678909</code></td><td>—</td></tr>
+<tr><th scope="row">RUT</th><td><code>66.666.666-6</code>, <code>66666666-6</code></td><td><code>666666666</code></td></tr>
+<tr><th scope="row">CUIT</th><td><code>23-00000000-0</code></td><td><code>23000000000</code></td></tr>
+<tr><th scope="row">DNI y NIE</th><td><code>00000000T</code>, <code>00000000-T</code>, <code>X0000000T</code></td><td><code>00.000.000-T</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Montos:</strong> quedan como números. Un <code>$</code> sin más puede ser peso chileno, argentino, mexicano o colombiano, así que en ese caso <code>currency</code> es <code>null</code> y no se adivina.</li>
+<li><strong>Fechas:</strong> el día va primero: <code>03/04/2025</code> es el 3 de abril y sale como <code>2025-04-03</code>.</li>
+<li>Cada dato trae también <code>offset</code>, su posición en el texto (en el ejemplo la quitamos para abreviar).</li>
+</ul>
+
+<h2 id="code">Separar lo que hay que revisar</h2>
+<p>Este script en Python marca con <code>REVIEW</code> los identificadores cuyo dígito verificador no cuadra, por error de lectura o del propio documento:</p>
+<pre tabindex="0"><code># pip install "apify-client&gt;=3"
+import os
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("inkset-labs/document-to-markdown").call(
+    run_input={
+        "urls": [
+            {"url": "https://inkset-labs.github.io/samples/factura-escaneada-es.pdf"},
+            {"url": "https://inkset-labs.github.io/samples/nota-fiscal-pt.pdf"},
+        ]
+    }
+)
+if run is None:
+    raise SystemExit("The Actor run could not be read.")
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    if item["status"] != "ok":
+        print(item["url"], item["error"]["code"])
+        continue
+    for tax_id in item["entities"]["ids"]:
+        label = "ok" if tax_id["valid"] else "REVIEW"
+        print(item["fileName"], tax_id["type"], tax_id["normalized"], label)</code></pre>
+
+<h2 id="not">Qué no hace</h2>
+<ul>
+<li><strong>No etiqueta los campos.</strong> No dice cuál monto es el neto, cuál el IVA o cuál el número de factura: entrega los montos e identificadores que reconoce, y el texto completo, para que tu código o un modelo decida.</li>
+<li><strong>No consulta ningún registro tributario.</strong> <code>valid: true</code> significa que el número está bien formado, no que la empresa exista o esté activa.</li>
+<li>No reconoce el CNPJ alfanumérico ni el NIF de empresas españolas.</li>
+<li>Si tienes el XML de la factura electrónica (DTE, CFDI, NF-e), úsalo: es el dato original y no necesita OCR.</li>
+</ul>
+
+<h2 id="cost">Cuánto cuesta</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Cuánto cuesta">
+<table>
+<thead><tr><th scope="col">Caso</th><th scope="col" class="num">Costo</th></tr></thead>
+<tbody>
+<tr><th scope="row">100 facturas digitales de una página</th><td class="num">US$0,30</td></tr>
+<tr><th scope="row">100 facturas escaneadas de una página</th><td class="num">US$0,70</td></tr>
+<tr><th scope="row">1.000 facturas escaneadas de una página</th><td class="num">US$7,00</td></tr>
+</tbody>
+</table>
+</div>
+<p>Extraer los datos no tiene costo aparte: vienen en los tres perfiles de salida. Los ítems que terminan en error no suman eventos de este Actor. Apify cobra además su evento estándar de inicio (<code>apify-actor-start</code>), US$0,00005 por cada GB de memoria iniciado: US$0,0001 por ejecución con la memoria por defecto de este Actor. <a href="../../es/actors/document-to-markdown/pricing.html">Todos los precios</a>.</p>
+
+<h2 id="try">Pruébalo</h2>
+<p>Abre el Actor en Apify, cambia el input a JSON, pega el de esta página e inicia la ejecución: las muestras son públicas, así que obtienes este mismo resultado antes de usar tus archivos. Para automatizarlo hay <a href="../../es/actors/document-to-markdown/examples.html">ejemplos listos para copiar</a> con la API, Python, JavaScript, MCP, n8n y Make.</p>
+<h2 id="related">Guías relacionadas</h2>
+<ul class="guide-list"><li><a href="../../es/guides/scanned-pdf-to-text.html">Extraer texto de un PDF escaneado en español</a>. OCR en español con tildes y ñ, sobre una factura escaneada: qué leyó bien, en qué se equivocó y cuánto cuesta.</li><li><a href="../../es/guides/word-excel-to-markdown.html">Convertir Word y Excel a Markdown</a>. Una boleta de Word y una hoja de Excel convertidas de verdad, y la lista de lo que se pierde en el camino.</li></ul>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Herramientas para agentes de IA: documentos difíciles y datos públicos de Latinoamérica e Iberia, listos para LLM. Sin trackers ni cookies.</p>
+<nav aria-label="Legal y contacto">
+<ul class="footer-links">
+<li><a href="../../es/privacy.html">Privacidad</a></li>
+<li><a href="../../es/terms.html">Términos</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contacto</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

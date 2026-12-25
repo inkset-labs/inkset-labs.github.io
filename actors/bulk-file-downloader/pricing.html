@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · Bulk File &amp; Image Downloader · Inkset Labs</title>
+<meta name="description" content="Pay-per-event pricing of Bulk File &amp; Image Downloader, an Apify Actor by Inkset Labs, with the price of every event. Download images, PDFs, Office files and more from the links in a CSV, a Google Sheet, an Apify dataset or a list. Each file gets a link, its real type, size and SHA-256.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://inkset-labs.github.io/actors/bulk-file-downloader/pricing.html">
+<link rel="alternate" hreflang="en" href="https://inkset-labs.github.io/actors/bulk-file-downloader/pricing.html">
+<link rel="alternate" hreflang="es" href="https://inkset-labs.github.io/es/actors/bulk-file-downloader/pricing.html">
+<link rel="alternate" hreflang="pt" href="https://inkset-labs.github.io/pt/actors/bulk-file-downloader/pricing.html">
+<link rel="alternate" hreflang="x-default" href="https://inkset-labs.github.io/actors/bulk-file-downloader/pricing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inkset Labs">
+<meta property="og:title" content="Pricing · Bulk File &amp; Image Downloader · Inkset Labs">
+<meta property="og:description" content="Pay-per-event pricing of Bulk File &amp; Image Downloader, an Apify Actor by Inkset Labs, with the price of every event. Download images, PDFs, Office files and more from the links in a CSV, a Google Sheet, an Apify dataset or a list. Each file gets a link, its real type, size and SHA-256.">
+<meta property="og:url" content="https://inkset-labs.github.io/actors/bulk-file-downloader/pricing.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="brand" href="../../index.html">Inkset Labs</a>
+<nav aria-label="Main">
+<ul class="nav">
+<li><a href="../../index.html">Home</a></li>
+<li><a href="index.html">Overview</a></li>
+<li><a href="docs.html">Docs</a></li>
+<li><a href="pricing.html" aria-current="page">Pricing</a></li>
+<li><a href="examples.html">Examples</a></li>
+</ul>
+</nav>
+<nav aria-label="Language">
+<ul class="langs">
+<li><span aria-current="true" title="English">EN</span></li>
+<li><a href="../../es/actors/bulk-file-downloader/pricing.html" hreflang="es" lang="es" title="Español">ES</a></li>
+<li><a href="../../pt/actors/bulk-file-downloader/pricing.html" hreflang="pt" lang="pt" title="Português">PT</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<h1>Pricing: Bulk File &amp; Image Downloader</h1>
+<p class="lead">Pay per event on Apify: in a normal run you pay for the events below, not for compute time. If an Actor has a real-time server (Standby) and you use it, Apify also bills you its platform usage, including idle time.</p>
+<p class="price-from">From $0.002 per file</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Pay-per-event prices (USD)"><table><caption>Pay-per-event prices (USD)</caption><thead><tr><th scope="col">Event</th><th scope="col">When it is charged</th><th scope="col" class="num">Price</th><th scope="col" class="num">Per 1,000</th></tr></thead><tbody><tr><th scope="row" class="event"><code>file</code></th><td>Each file downloaded and saved. Includes its first 2 MB.</td><td class="num">$0.002</td><td class="num">$2.00</td></tr><tr><th scope="row" class="event"><code>extra-<wbr>5mb</code></th><td>Each started block of 5 MB of a file beyond its first 2 MB.</td><td class="num">$0.0007</td><td class="num">$0.70</td></tr><tr><th scope="row" class="event"><code>zip-<wbr>10mb</code></th><td>Only if you ask for the ZIP: each started block of 10 MB. From 5 files, the first 10 MB of the ZIP are included.</td><td class="num">$0.001</td><td class="num">$1.00</td></tr></tbody></table></div>
+<div class="cta"><a class="button primary" href="https://apify.com/inkset-labs/bulk-file-downloader">Try it on Apify<span class="visually-hidden">: Bulk File &amp; Image Downloader</span></a></div>
+<p class="muted">Prices are read from the same <code>pay_per_event.json</code> the Actor is published with. The Apify Store page always shows the price you pay.</p>
+<h2 id="rules">How charges work</h2>
+<ul>
+<li>The <code>file</code> event is charged once for each file delivered with <code>status: "ok"</code>. It includes the first 2 MB (1 MB = 1,048,576 bytes).</li>
+<li><code>extra-5mb</code> is charged for each started block of 5 MB beyond those 2 MB. A 10 MB file adds two.</li>
+<li><code>zip-10mb</code> is only charged if you ask for the ZIP: once for each started block of 10 MB. From 5 files, the first 10 MB of the ZIP are included. With 1 to 4 files, they are charged too.</li>
+<li>Files with repeated content are charged like the others, because they have to be downloaded to compare them. A URL repeated in the list is downloaded and charged once.</li>
+<li>Failed downloads add no events of this Actor.</li>
+<li>Apify charges its standard run-start event (<code>apify-actor-start</code>), $0.00005 per started GB of memory ($0.00005 per run with the default memory), even if every download fails.</li>
+<li>Apify lets you set a maximum cost per run; when it is reached, the Actor stops cleanly.</li>
+</ul>
+<h2 id="responsibility">Your responsibility</h2>
+<p>Only download files that are yours, that are public for reuse or that you have permission to use. <strong>You are responsible for having the right to download and use them.</strong></p>
+
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Inkset Labs · Tools for AI agents: hard documents and public data from Latin America and Iberia, ready for LLMs. No trackers, no cookies.</p>
+<nav aria-label="Legal and contact">
+<ul class="footer-links">
+<li><a href="../../privacy.html">Privacy</a></li>
+<li><a href="../../terms.html">Terms</a></li>
+<li><a href="mailto:inkset-labs@proton.me">Contact</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

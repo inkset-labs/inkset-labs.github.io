@@ -1,0 +1,4 @@
+sku,name,images
+A-100,Desk lamp,"https://inkset-labs.github.io/samples/product-lamp-front.jpg, https://inkset-labs.github.io/samples/product-lamp-side.jpg"
+B-200,Office chair,https://inkset-labs.github.io/samples/product-chair.jpg
+C-300,Bookshelf,https://inkset-labs.github.io/samples/product-missing.jpg
